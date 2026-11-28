@@ -65,7 +65,6 @@ Seed users used below: Student A1, A2 (Team A), B1 (Team B), C1 (Team C); Superv
 | TEST-41 | AC-41 | API + E2E | Student and Supervisor sessions | Inspect role UI; call forbidden endpoints directly | Actions hidden; API denies |
 | TEST-42 | AC-17, AC-21, AC-35 | E2E | Seeded S1 and A1, Team A | S1 logs in, creates milestone; A1 logs in, submits, reloads | Milestone and submission persist; status `SUBMITTED`; A1 sees own team only |
 | TEST-43 | AC-27, AC-28, AC-32 | E2E | Seeded S1, A1, B1; submission exists | S1 sends short comment (blocked), then valid; A1 views; B1 attempts | Invalid blocked with no state change; feedback persists; A1 sees it; B1 cannot |
-
 | TEST-100 | AC-100 | DB integration | Database with pre-migration milestone and linked records | Apply migration, run seed and try an unsupported duration directly | Old/seeded rows default to zero, linked data remains readable, SQL rejects unsupported value. |
 | TEST-101 | AC-101 | E2E | Scoped supervisor and student, deterministic time | Create with grace, open milestone detail, submit within grace and reload | Scheduled due and final cutoff shown. Work persists. |
 

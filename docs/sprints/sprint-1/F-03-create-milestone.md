@@ -15,7 +15,7 @@ Failure cases: bad length, missing title, invalid or past `dueAt`, malformed tea
 
 ## UI
 
-Team detail page, supervisor view: "New milestone" form with title, description, due date and time, a grace duration selector (None, 15, 30, or 60 minutes), inline validation, pending state, visible API errors. Students never see the form.
+Team detail page, supervisor view: "New milestone" form with title, description, due date and time, a grace duration selector (None, 15, 30, or 60 minutes), inline validation, pending state, visible API errors. Students never see the form. The selector has a default option of None, which stores zero minutes.
 
 ## API
 
@@ -38,9 +38,11 @@ Creates a `Milestone` row using the table, team foreign key and `(teamId, dueAt)
 - **AC-19:** A `dueAt` that is in the past or equal to now returns 400 with no creation.
 - **AC-20:** A Student calling the endpoint gets 403 with no creation (BR-07).
 
+- **AC-100:** The additive migration defaults pre-existing and seeded milestones to zero, preserves linked data, and rejects unsupported grace values in SQL (TEST-100).
+
 A Supervisor of another team gets the uniform 404 (AC-11).
 
-Tests: TEST-17 to TEST-20 and TEST-42 (E2E) in the [STS](sts.md).
+Tests: TEST-17 to TEST-20, TEST-42 (E2E), and TEST-100 (migration) in the [STS](sts.md).
 
 ## Version history
 

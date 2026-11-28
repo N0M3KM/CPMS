@@ -13,7 +13,7 @@ Rules:
 - BR-09 (new, decisions D-18 and D-19): only the team's supervisor may edit an open milestone and may close it at any time. Closing is not reversible in Sprint 2. A closed milestone rejects edits, first submissions and revisions. Reads, feedback and grades stay allowed.
 - BR-03 (field limits, reused): title trimmed, 5 to 100 characters; description 0 to 1000; `dueAt` an ISO date-time with offset, strictly in the future at the time of the edit. A `dueAt` equal to now is rejected. The new `dueAt` may be earlier or later than the old one. A PATCH needs at least one field, and unknown fields return 400. `gracePeriodMinutes` is rejected on PATCH, even when other fields are valid.
 - Status is computed on every read and never stored. Precedence: `REVIEWED` (the current revision has feedback), `SUBMITTED` (a submission exists), `CLOSED` (`closedAt` is set), `OVERDUE` (`submissionClosesAt` has passed), `NOT_SUBMITTED`. A closed milestone with a submission keeps `SUBMITTED` or `REVIEWED`. A closed milestone with no submission is `CLOSED` even when its `dueAt` has passed.
-- Deadline change: extending the `dueAt` of an overdue milestone with no submission makes it `NOT_SUBMITTED` again, so BR-02 accepts a submission through the recalculated cutoff using the stored grace duration. For a milestone that already has a submission the status does not change; revisions (F-08) read the new `dueAt` on their next request.
+- Deadline change: extending the `dueAt` of an overdue milestone with no submission makes it `NOT_SUBMITTED` again, so BR-02 accepts a submission through the recalculated cutoff using the stored grace duration. For a milestone that already has a submission the status does not change; revisions (F-08) use the cutoff recomputed from the edited `dueAt` and stored grace.
 - Close: allowed at any time while open, including when the milestone is overdue or already has a submission or feedback. `closedAt` comes from one read of the injectable server clock, and that same value is stored and returned. It is set once and never cleared. No route reopens a milestone.
 - Closed effects: edit returns 409 `MILESTONE_CLOSED`; a first submission (F-04) and a revision (F-08, AC-47) return 409 `MILESTONE_CLOSED`. Feedback (F-05) and grades (F-10) carry no closed check and stay accepted. Milestone, team, submission, revision, feedback and grade reads stay allowed.
 - BR-06 and BR-07: Students cannot edit or close (403). A Supervisor of another team and an unknown ID get the uniform 404, so the two cases cannot be told apart.
@@ -39,7 +39,7 @@ After a close the form and button are replaced by a "Closed" badge and the closi
 
 Request: `{ "title"?: string, "description"?: string, "dueAt"?: ISO datetime }`, at least one field.
 
-200 response: `{ "id", "teamId", "title", "description", "dueAt", "closedAt": null }`. The status is not in this response; it is recomputed on the next read of the milestone or team.
+200 response: `{ "id", "teamId", "title", "description", "dueAt", "gracePeriodMinutes", "submissionClosesAt", "closedAt": null }`. The team and milestone reads recompute status.
 
 Errors: 400 `VALIDATION_ERROR`, 401, 403, 404, 409 `MILESTONE_CLOSED`, 429.
 
