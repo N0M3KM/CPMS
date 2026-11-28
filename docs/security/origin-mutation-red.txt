@@ -1,0 +1,12 @@
+# Mutation check for SEC-03b, 2026-11-28 22:10 +07: origin check disabled temporarily (if (false && ...)); the new tests must fail
+$ npm test -w server -- origin-new-routes
+     × SEC-03b refuses PATCH milestone (F-09) from a foreign Origin and from no Origin, and changes nothing 365ms
+     × SEC-03b refuses close milestone (F-09) from a foreign Origin and from no Origin, and changes nothing 295ms
+     × SEC-03b refuses grade (F-10) from a foreign Origin and from no Origin, and changes nothing 306ms
+     × SEC-03b refuses first submission (F-04) from a foreign Origin and from no Origin, and changes nothing 295ms
+     × SEC-03b refuses a revision (F-08) from a foreign Origin and keeps one version 311ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ 200, undefined ] to deeply equal [ 403, 'FORBIDDEN' ]
+AssertionError: expected [ 201, undefined ] to deeply equal [ 403, 'FORBIDDEN' ]
+AssertionError: expected [ 201, undefined ] to deeply equal [ 403, 'FORBIDDEN' ]
+      Tests  5 failed | 1 passed (6)
