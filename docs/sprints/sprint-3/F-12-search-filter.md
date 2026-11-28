@@ -90,7 +90,8 @@ No new entities, columns, migrations or indexes. Read queries only. The plan pro
 - **AC-86:** Unauthenticated 401. No stack or SQL in errors (NFR-03).
 
 - **AC-96:** The first 1,000 scoped, title-matching milestones in due date and ID order are the search window. Status, totals and paging use that window. The 1,001st row remains outside it.
-- **AC-97:** A signed-in student or supervisor can search, filter, page and open permitted milestones in the browser. Zero matches show an empty state. The browser shows a recoverable error with retry and redirects on session expiry.
+- **AC-97:**** A signed-in student or supervisor can search, filter, page and open permitted milestones in the browser. Zero matches show an empty state. The browser shows a recoverable error with retry and redirects on session expiry.
+- **AC-99:** Search uses the same cutoff-aware status as milestone detail. An open unsubmitted milestone stays `NOT_SUBMITTED` through the cutoff and becomes `OVERDUE` afterward. Scope, ordering and scan cap still apply.
 
 ### No change needed
 
@@ -105,5 +106,6 @@ Tests: TEST-79 to TEST-86 and TEST-96 to TEST-97 in the [STS](sts.md). Red and g
 
 | Version | Date | Change |
 |---|---|---|
+| 1.2 proposed | 2026-11-28 | CR-01 adds AC-99 and TEST-99. Integrate PR #67 before CR-01 implementation. |
 | 1.1 | 2026-11-26 | Added cap and browser acceptance criteria AC-96 and AC-97. Preserved endpoint and scope. |
 | 1.0 | 2026-11-25 | Initial contract for Deliverable 2. AC-79 to AC-86. States the in-memory status filter and the 1000-milestone scan cap as limits. |
