@@ -77,12 +77,11 @@ it('TEST-37 computes status and enforces ownership and manual closure during gra
 
 it('TEST-36 chooses the next outstanding milestone by cutoff, then ID', async () => {
   await setGrace();
-  await prisma.milestone.createMany({
-    data: [id(220), id(219)].map(milestone => ({
-      id: milestone, title: 'Cutoff order fixture', teamId: id(101), createdById: id(1),
-      dueAt: new Date(dueAt.getTime() + 15 * 60_000),
-    })),
-  });
+  const fixture = { title: 'Cutoff order fixture', teamId: id(101), createdById: id(1) };
+  await prisma.milestone.createMany({ data: [
+    { ...fixture, id: id(220), dueAt, gracePeriodMinutes: 15 },
+    { ...fixture, id: id(219), dueAt: new Date(dueAt.getTime() + 15 * 60_000) },
+  ] });
   const supervisor = fx.as(await fx.login('supervisor1@example.test'));
   const result = await supervisor.get('/api/teams').expect(200);
   expect(result.body.teams).toEqual(expect.arrayContaining([
@@ -128,4 +127,24 @@ it('TEST-100 defaults synthetic seed rows to zero and rejects an invalid databas
     where: { id: milestoneId }, data: { gracePeriodMinutes: 45 },
   })).rejects.toThrow(/Milestone_gracePeriodMinutes_check/);
   expect(await prisma.submission.count()).toBeGreaterThan(0);
+});
+
+it('TEST-99 search uses the same cutoff and keeps out-of-scope milestones out', async () => {
+  await setGrace();
+  await prisma.milestone.create({
+    data: {
+      id: id(240), teamId: id(102), createdById: id(1), title: 'Prototype demo foreign',
+      dueAt, gracePeriodMinutes: 30,
+    },
+  });
+  const student = fx.as(await fx.login('student.a1@example.test'));
+  const query = (status: string) => student.get('/api/search').query({ q: 'Prototype demo', status });
+  fx.clock.advance(cutoff.getTime() - dueAt.getTime());
+  const atCutoff = await query('NOT_SUBMITTED').expect(200);
+  expect(atCutoff.body).toMatchObject({ total: 1, items: [{ id: milestoneId, status: 'NOT_SUBMITTED' }] });
+  expect((await query('OVERDUE').expect(200)).body.total).toBe(0);
+  fx.clock.advance(1);
+  expect((await query('NOT_SUBMITTED').expect(200)).body.total).toBe(0);
+  const expired = await query('OVERDUE').expect(200);
+  expect(expired.body).toMatchObject({ total: 1, items: [{ id: milestoneId, status: 'OVERDUE' }] });
 });

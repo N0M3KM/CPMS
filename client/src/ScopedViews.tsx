@@ -23,7 +23,7 @@ type TeamSummary = {
   id: string;
   name: string;
   progress: { notSubmitted: number; submitted: number; reviewed: number; overdue: number; closed: number };
-  nextDue: MilestoneLink | null;
+  nextDue: (MilestoneLink & { submissionClosesAt: string }) | null;
 };
 type Team = {
   id: string;
@@ -44,6 +44,7 @@ type Revision = {
 };
 const MAX_REVISIONS = 5;
 type Milestone = MilestoneSummary & {
+  submissionClosesAt: string;
   teamId: string;
   description: string;
   closedAt: string | null;
@@ -221,7 +222,10 @@ export function ScopedHome({ role }: { role: User['role'] }) {
                       <li>{statusLabels.OVERDUE}: {team.progress.overdue}</li>
                       <li>{statusLabels.CLOSED}: {team.progress.closed}</li>
                     </ul>
-                    <p>Next due: {team.nextDue ? <MilestoneItem milestone={team.nextDue} /> : 'No upcoming work.'}</p>
+                    <p>Next submission cutoff: {team.nextDue ? (
+                      <><Link to={`/milestones/${team.nextDue.id}`}>{team.nextDue.title}</Link>{' · '}
+                        <DateTime value={team.nextDue.submissionClosesAt} /></>
+                    ) : 'No upcoming work.'}</p>
                   </li>
                 ))}
               </ul>
@@ -320,6 +324,9 @@ export function MilestoneView({ canSubmit = false, canReview = false }: { canSub
           <p>Due <DateTime value={milestone.dueAt} />{' '}
             <span className="status-badge">{statusLabels[milestone.status]}</span>
           </p>
+          {milestone.submissionClosesAt !== milestone.dueAt && (
+            <p>Submissions close <DateTime value={milestone.submissionClosesAt} /></p>
+          )}
           {milestone.closedAt && (
             <p>
               {milestone.status !== 'CLOSED' && <><span className="status-badge">Closed</span>{' '}</>}
@@ -348,7 +355,7 @@ export function MilestoneView({ canSubmit = false, canReview = false }: { canSub
               ) : canReview ? <FeedbackForm submissionId={milestone.submission.id} onSaved={reload} onStale={refresh} />
                 : <p>No feedback yet.</p>}
               {milestone.revisions.length > 1 && <RevisionHistory revisions={milestone.revisions} />}
-              {canSubmit && !milestone.closedAt && Date.now() <= Date.parse(milestone.dueAt)
+              {canSubmit && !milestone.closedAt && Date.now() <= Date.parse(milestone.submissionClosesAt)
                 && milestone.revisions.length < MAX_REVISIONS
                 && <ReviseWorkForm milestoneId={milestone.id} onRevised={reload} />}
             </>

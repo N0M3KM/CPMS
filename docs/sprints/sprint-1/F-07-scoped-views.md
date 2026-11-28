@@ -10,14 +10,14 @@ Computed milestone status precedence is `REVIEWED`, `SUBMITTED`, `CLOSED`, `OVER
 
 Boundary cases: a Student with no team, or a Supervisor with no teams, sees an empty state; an open unsubmitted milestone at exactly `submissionClosesAt` is still `NOT_SUBMITTED`.
 
-Next due is the open unsubmitted milestone with the earliest `submissionClosesAt`, with ties broken by ID. It is `null` when no milestone qualifies.
+Next due is the `NOT_SUBMITTED` milestone with the earliest `submissionClosesAt`, with ties broken by ID. It is `null` when no milestone qualifies.
 
 ## UI
 
 - Student home: team name, members, supervisor name, milestone list with status badges and due dates.
 - Supervisor home: assigned teams, each with counts per status and next due milestone.
 - Team detail: milestones list; supervisors see the create form (F-03).
-- Milestone detail: description, due date, submission (F-04), feedback (F-05).
+- Milestone detail: description, scheduled due time, final cutoff when grace is enabled, submission (F-04), feedback (F-05).
 - Loading, empty, error and success states on every data view.
 
 ## API
@@ -44,7 +44,9 @@ No new entities. Read queries only.
 - **AC-40:** Local seeded response timing is recorded and typical responses are under 500 ms (NFR-05).
 - **AC-41:** Role-inappropriate actions are hidden in the UI and direct API calls remain denied.
 
-Tests: TEST-35 to TEST-41, TEST-42, TEST-43 in the [STS](sts.md).
+- **AC-101:** Authorized users see both the scheduled due time and the final cutoff on milestone detail when grace is enabled. Work submitted during grace remains visible after reload.
+
+Tests: TEST-35 to TEST-41, TEST-42, TEST-43, and TEST-101 in the [STS](sts.md).
 
 ## Version history
 

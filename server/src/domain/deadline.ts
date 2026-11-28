@@ -1,5 +1,7 @@
-// One deadline rule shared by milestone status (F-07) and submission (F-04):
-// work is on time up to and including dueAt, and late one instant after.
-export function isPastDue(dueAt: Date, now: Date): boolean {
-  return dueAt.getTime() < now.getTime();
+export function submissionClosesAt({ dueAt, gracePeriodMinutes }: { dueAt: Date; gracePeriodMinutes: number }): Date {
+  return new Date(dueAt.getTime() + gracePeriodMinutes * 60_000);
+}
+
+export function isPastDue(cutoff: Date, now: Date): boolean {
+  return cutoff.getTime() < now.getTime();
 }

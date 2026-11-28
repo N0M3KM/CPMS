@@ -1,5 +1,6 @@
 import type { PrismaClient } from '@prisma/client';
 import type { Express } from 'express';
+import { submissionClosesAt } from '../domain/deadline.js';
 import type { Clock } from '../platform/clock.js';
 import type { SecurityKit } from '../security/kit.js';
 import { principalOf } from '../security/principal.js';
@@ -27,14 +28,17 @@ export function mountSearch(app: Express, security: SecurityKit, prisma: PrismaC
       orderBy: [{ dueAt: 'asc' }, { id: 'asc' }],
       take: MAX_SCANNED,
       select: {
-        id: true, teamId: true, title: true, dueAt: true, closedAt: true,
+        id: true, teamId: true, title: true, dueAt: true, gracePeriodMinutes: true, closedAt: true,
         submissions: { orderBy: { revisionNo: 'desc' }, take: 1, select: { feedback: { select: { id: true } } } },
       },
     });
     const now = clock.now();
-    const matches = rows.map(({ id, teamId, title, dueAt, closedAt, submissions }) => ({
+    const matches = rows.map(({ id, teamId, title, dueAt, gracePeriodMinutes, closedAt, submissions }) => ({
       id, teamId, title, dueAt,
-      status: milestoneStatus({ dueAt, closedAt, submission: submissions[0] ?? null }, now),
+      status: milestoneStatus({
+        submissionClosesAt: submissionClosesAt({ dueAt, gracePeriodMinutes }),
+        closedAt, submission: submissions[0] ?? null,
+      }, now),
     })).filter(item => !status || item.status === status);
     const offset = (page - 1) * limit;
     res.json({ items: matches.slice(offset, offset + limit), total: matches.length, page, limit });
