@@ -17,8 +17,8 @@
 | FR-06 | F-06 | 1 | AC-33, AC-34 | TEST-33, TEST-34 |
 | FR-07 | F-07 | 1 | AC-35 to AC-38, AC-41 | TEST-35 to TEST-38, TEST-41, TEST-42, TEST-43 |
 | BR-01 | F-04 | 1 | AC-23 | TEST-23 |
-| BR-02 | F-04 | 1 | AC-24 | TEST-24 |
-| BR-03 | F-03 | 1 | AC-17, AC-18, AC-19 | TEST-17 to TEST-19 |
+| BR-02 | F-04, F-08 | 1, 2 (CR-01 proposed) | AC-24, AC-46 | TEST-24, TEST-46 |
+| BR-03 | F-03, F-09 | 1, 2 (CR-01 proposed) | AC-17 to AC-19, AC-98, AC-100 | TEST-17 to TEST-19, TEST-98, TEST-100 |
 | BR-04 | F-04 | 1 | AC-21, AC-22, AC-25 | TEST-21, TEST-22, TEST-25 |
 | BR-05 | F-05 | 1 | AC-27 to AC-30 | TEST-27 to TEST-30 |
 | BR-06 | F-02, F-07 | 1 | AC-10, AC-11, AC-35, AC-36 | TEST-10, TEST-11, TEST-35, TEST-36 |
@@ -62,7 +62,18 @@ BR-01 is revised in SRS 3.0 (unique revision numbers); AC-23 and TEST-23 stay va
 - SRS decisions D-05 to D-08, D-10 to D-13 and D-16 to D-23 are proposed answers to ambiguities and need instructor or TA confirmation (D-16 to D-23 also need Drarun's confirmation).
 - NFR-05 needs its measurement environment recorded when run; F-12 adds a timing check to the remaining work.
 
+## CR-01 traceability
+
+| Impact | Criteria | Planned tests |
+| --- | --- | --- |
+| Scoped progress and cutoff | AC-36/37 | TEST-36/37 |
+| Revision policy (D-16 / BR-08) | AC-46 | TEST-46 |
+| Sprint 3 search status | AC-99 | TEST-99 |
+| Grace UI and persisted submission | AC-101 | TEST-101 |
+
 ## Version note
+
+3.1 proposed (2026-11-28). CR-01 changes and mappings are pending teammate review in PR #68.
 
 3.0 (2026-11-25): added FR-08 to FR-12 AC and planned tests, BR-08 to BR-11, cross-feature checks. BR-01 revised. 2.1 (2026-11-07): status text updated after implementation; no requirement, rule or acceptance-criteria change.
 

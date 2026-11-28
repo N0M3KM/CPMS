@@ -1,12 +1,13 @@
 # CPMS System-Level Software Design Specification (Part C)
 
-**Version:** 3.0 (Sprint 2 and Sprint 3 design, 2026-11-25)
+**Version:** 3.1 proposed (Lab 7 CR-01, 2026-11-28)
 **Related:** [SRS](srs.md) · [Architecture plan](architecture.md) · [Sprint 1 plan](sprints/sprint-1/plan.md) · [Sprint 2 plan](sprints/sprint-2/plan.md) · [Sprint 3 plan](sprints/sprint-3/plan.md) · [AGENTS.md](../AGENTS.md)
 
 ## Version history
 
 | Version | Date | Change |
 |---|---|---|
+| 3.1 proposed | 2026-11-28 | CR-01 adds persisted grace minutes, the computed cutoff and its use in scoped views. |
 | 3.0 | 2026-11-25 | Data model gains `Submission.revisionNo`, `Milestone.closedAt` and `Grade`; status gains CLOSED; API and role matrix gain revisions, edit, close, grade and search routes. Design for F-08 to F-12; items are planned until built and verified. |
 | 2.1 | 2026-11-07 | Status updated after Sprint 1 implementation; no requirement, rule or acceptance-criteria change. |
 | 2.0 | 2026-11-06 | Data model, API, UI and permission matrix reworked for Theme 6. |
@@ -64,6 +65,7 @@ classDiagram
     string title
     string description
     datetime dueAt
+    int gracePeriodMinutes
     UUID createdById
     datetime createdAt
     datetime closedAt "nullable, Sprint 2"
@@ -109,12 +111,14 @@ classDiagram
 | `Session` | Opaque random `id` (at least 128 bits); FK `userId`; `expiresAt`; `createdAt`. The cookie holds only this ID. |
 | `Team` | `id`; `name` unique; FK `supervisorId` to a Supervisor. |
 | `TeamMember` | Composite key `(teamId, studentId)`; `studentId` unique, so a student belongs to one team (D-05); FK to a Student. |
-| `Milestone` | FK `teamId`; `title` 5 to 100; `description` 0 to 1000; `dueAt`; FK `createdById` (the team's supervisor); `createdAt`; `closedAt` nullable (Sprint 2, BR-09). Title, description and `dueAt` change only while `closedAt` is null. |
+| `Milestone` | FK `teamId`; `title` 5 to 100; `description` 0 to 1000; `dueAt`; FK `createdById` (the team's supervisor); `createdAt`; `closedAt` nullable (Sprint 2, BR-09). `gracePeriodMinutes` is fixed at creation and defaults to zero. The allowed-values CHECK on 0, 15, 30 and 60 is defined in the additive SQL migration. Title, description and `dueAt` change only while `closedAt` is null. |
 | `Submission` | (`milestoneId`, `revisionNo`) unique (BR-01 revised, BR-08); `revisionNo` 1 to 5 (database CHECK); `title` 5 to 100; `description` 20 to 2000; `link` http or https, at most 500; FK `submittedById` (a team member); `submittedAt`. Never updated or deleted; a new version is a new row. |
 | `Feedback` | `submissionId` unique (BR-05); FK `supervisorId`; `comment` 10 to 2000 trimmed; `createdAt`. Never updated or deleted. |
 | `Grade` (Sprint 2) | `submissionId` unique (BR-10); FK `supervisorId`; `score` integer 0 to 100 (database CHECK); `createdAt`. Never updated or deleted. |
 
-Milestone status is computed, not stored, from the current revision (the highest `revisionNo`): `REVIEWED` if it has feedback, else `SUBMITTED` if any revision exists, else `CLOSED` if `closedAt` is set, else `OVERDUE` if `dueAt` has passed, else `NOT_SUBMITTED`.
+The server computes `submissionClosesAt` from scheduled `dueAt` plus the stored duration and returns it on scoped milestone reads. Milestone detail shows both times when grace applies. The browser uses the cutoff for display and controls, and the server enforces it.
+
+Milestone status is computed, not stored, from the current revision (the highest `revisionNo`): `REVIEWED` if it has feedback, else `SUBMITTED` if any revision exists, else `CLOSED` if `closedAt` is set, else `OVERDUE` if `submissionClosesAt` has passed, else `NOT_SUBMITTED`.
 
 Concurrency: the first submission is revision 1, and the unique index on (`milestoneId`, `revisionNo`) makes a concurrent second first-submission fail with 409 (BR-01). Submit and revise lock the milestone row inside the transaction, so two concurrent revisions get numbers 2 and 3 and a concurrent close cannot be bypassed; edit and close are conditional writes on `closedAt` being null. BR-05 and BR-10 are the unique indexes on `Feedback.submissionId` and `Grade.submissionId`.
 
@@ -145,7 +149,7 @@ Theme tokens: background `#F8FAFC`, surface white, text `#0F172A`, muted `#47556
 | `GET /api/auth/me` | Authenticated | `{id,email,name,role}`. |
 | `GET /api/teams` | Authenticated | Student: own team. Supervisor: assigned teams. Each with milestone progress summary. |
 | `GET /api/teams/:teamId` | Team member or team supervisor | Team, members, supervisor, milestones with status. |
-| `POST /api/teams/:teamId/milestones` | Team supervisor | `{title,description?,dueAt}`. |
+| `POST /api/teams/:teamId/milestones` | Team supervisor | `{title,description?,dueAt,gracePeriodMinutes?}`. |
 | `GET /api/milestones/:milestoneId` | Team member or team supervisor | Milestone with `closedAt`, `submission` (current revision, six Sprint 1 keys), `revisions[]` (each with `revisionNo`, feedback, grade). |
 | `POST /api/milestones/:milestoneId/submission` | Team student | `{title,description,link}`; first version only. |
 | `POST /api/submissions/:submissionId/feedback` | Team supervisor | `{comment}`; current revision only (Sprint 2). |
