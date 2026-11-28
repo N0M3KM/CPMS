@@ -2,7 +2,7 @@
 $ npm test -w server
  Test Files  34 passed (34)
       Tests  364 passed (364)
-$ npm run test:e2e (the browser journeys load the built client under the new CSP)
+$ npm run test:e2e (regression only: Playwright serves the client HTML through Vite, so these journeys do NOT receive the production CSP; they show the header change broke no journey. The production CSP is checked in headers-browser-check.txt against the built client served by Express)
   ✓  1 e2e/f08-revisions.spec.ts:32:1 › TEST-55 a student revises reviewed work and both versions stay listed after a reload (3.4s)
   ✓  2 e2e/f08-revisions.spec.ts:90:1 › TEST-54c a supervisor drafting feedback while the student sends a new version keeps the draft and is told to review the new version (2.1s)
   ✓  3 e2e/f09-manage.spec.ts:27:1 › TEST-64 supervisor extends a deadline, a student submits, the supervisor closes it and the student sees Closed with no submit form (3.0s)

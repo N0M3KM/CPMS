@@ -1,6 +1,6 @@
 # CPMS STRIDE threat review: Sprint 2 and Sprint 3 surface
 
-**Version:** 1.0 · **Date:** 2026-11-28 · **Scope:** the routes and data added after Sprint 1: revisions (F-08), milestone edit and close (F-09), grades (F-10), search (F-12, PR #67), and the Lab 7 grace period (CR-01, PR #68, not implemented yet). Sprint 1 threats are in the [security test plan](../security-test-plan.md) (SEC-01 to SEC-20).
+**Version:** 1.1 · **Date:** 2026-11-28 (1.1: review of PR #69: SEC-03b revision case covers a missing Origin, production CSP check made reproducible, scan cap cites AC-96 / TEST-96 pending PR #67) · **Scope:** the routes and data added after Sprint 1: revisions (F-08), milestone edit and close (F-09), grades (F-10), search (F-12, PR #67), and the Lab 7 grace period (CR-01, PR #68, not implemented yet). Sprint 1 threats are in the [security test plan](../security-test-plan.md) (SEC-01 to SEC-20).
 **Related:** [SRS](../srs.md) NFR-01 to NFR-12 · [Sprint 2 STS](../sprints/sprint-2/sts.md) · [Sprint 3 STS](../sprints/sprint-3/sts.md) · [Change register](../sprints/sprint-2/change-register.md)
 
 Method: STRIDE per data flow (browser to API, API to PostgreSQL), each threat mapped to the control that stops it and the test that proves it. A row without a test is a known limitation, not a pass. Tested on `sprint-3-staging` (`14e129b`) plus this branch.
@@ -26,7 +26,7 @@ Method: STRIDE per data flow (browser to API, API to PostgreSQL), each threat ma
 | Information disclosure | Another team reads milestones, revisions or grades | Team scope inside every query; uniform 404 identical to a missing ID | TEST-51, TEST-58, TEST-69, TEST-70, TEST-95 | Covered |
 | Information disclosure | Search totals or pages reveal other teams | Scope is part of the query before filters, counts and paging | TEST-81, TEST-83 (PR #67) | Covered once PR #67 merges |
 | Information disclosure | Errors leak stack traces or SQL; private pages cached | Safe error envelope; `Cache-Control: no-store` on reads | AC-12; acceptance script check 5; ZAP baseline (no leak alerts) | Covered |
-| Denial of service | Request bursts, huge search scans, unbounded versions | 100 requests per minute per address (production cannot raise it), search scans at most 1000 rows, 5 versions per milestone, body size cap | Config tests (BASE-07), AC-91 (scan cap), TEST-48, AC-16 | Covered |
+| Denial of service | Request bursts, huge search scans, unbounded versions | 100 requests per minute per address (production cannot raise it), search scans at most 1000 rows, 5 versions per milestone, body size cap | Config tests (BASE-07), AC-96 / TEST-96 (1,000-row scan cap, in PR #67), TEST-48, AC-16 | Covered for versions, request rate and body size; the search scan cap is covered once PR #67 merges |
 | Elevation of privilege | Student edits, closes or grades; supervisor revises | Role guard before the team check on every route | Route matrix in `security.test.ts`, TEST-51, TEST-58, TEST-70 | Covered |
 | (CR-01, planned) Tampering | Client sends `gracePeriodMinutes` on edit to extend its own cutoff | Value fixed at creation; PATCH schema must reject the field | To add with the CR-01 implementation | Open: review comment on PR #68 |
 
@@ -38,7 +38,7 @@ Result before the header fix: **0 failures, 7 warnings, 61 rules passed.** After
 
 | ZAP alert | Risk | Assessment | Action |
 |---|---|---|---|
-| CSP: wildcard directive (`font-src 'self' https: data:`) and `style-src 'unsafe-inline'` (10055) | Medium | Real but low impact. The values were the Helmet defaults. The client has no inline styles and no external fonts | **Fixed:** `font-src 'self'`, `style-src 'self'` (SEC-17b, red then green: `headers-red.txt`, `headers-green.txt`; browser check `headers-browser-check.txt`) |
+| CSP: wildcard directive (`font-src 'self' https: data:`) and `style-src 'unsafe-inline'` (10055) | Medium | Real but low impact. The values were the Helmet defaults. The client has no inline styles and no external fonts | **Fixed:** `font-src 'self'`, `style-src 'self'` (SEC-17b, red then green: `headers-red.txt`, `headers-green.txt`). The production CSP was checked against the built client served by Express with `tools/security/csp-browser-check.mjs` (`headers-browser-check.txt`, exact commands included); the Playwright journeys run through Vite and do not receive it |
 | Permissions-Policy header not set (10063) | Low | The app needs no camera, microphone or location | **Fixed:** `camera=(), microphone=(), geolocation=(), payment=(), usb=()` (SEC-17b) |
 | Cross-Origin-Embedder-Policy missing (90004) | Low | Needed only for cross-origin isolation, which the app does not use | Accept, recorded |
 | Timestamp disclosure (10096) | Low | A number inside the minified React bundle, not a server time | False positive |

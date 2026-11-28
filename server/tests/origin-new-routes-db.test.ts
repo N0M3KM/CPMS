@@ -48,11 +48,14 @@ describe('STRIDE tampering: foreign or missing Origin on the Sprint 2 write rout
     });
   }
 
-  it('SEC-03b refuses a revision (F-08) from a foreign Origin and keeps one version', async () => {
+  it('SEC-03b refuses a revision (F-08) from a foreign Origin and from no Origin, and keeps only the original version', async () => {
     await fx.as(a1).post(`/api/milestones/${OPEN}/submission`).send(validSubmission).expect(201);
-    const res = await fx.api.post(`/api/milestones/${OPEN}/revisions`).set('Cookie', a1).set('Origin', FOREIGN).send(validSubmission);
-    expect([res.status, res.body.error?.code]).toEqual([403, 'FORBIDDEN']);
-    expect(await prisma.submission.count({ where: { milestoneId: OPEN } })).toBe(1);
+    const foreign = await fx.api.post(`/api/milestones/${OPEN}/revisions`).set('Cookie', a1).set('Origin', FOREIGN).send(validSubmission);
+    const missing = await fx.api.post(`/api/milestones/${OPEN}/revisions`).set('Cookie', a1).send(validSubmission);
+    expect([foreign.status, foreign.body.error?.code]).toEqual([403, 'FORBIDDEN']);
+    expect([missing.status, missing.body.error?.code]).toEqual([403, 'FORBIDDEN']);
+    const stored = await prisma.submission.findMany({ where: { milestoneId: OPEN }, select: { revisionNo: true, title: true } });
+    expect(stored).toEqual([{ revisionNo: 1, title: validSubmission.title }]);
   });
 
   it('SEC-03b accepts the same requests from the app origin (control case)', async () => {
