@@ -1,6 +1,6 @@
 # CPMS Sprint 1 Software Test Specification and Definition of Done
 
-**Version:** 2.1
+**Version:** 2.2 proposed (Lab 7 CR-01)
 **Related:** [Sprint 1 plan](plan.md) · [Traceability](../../traceability.md) · [Security test plan](../../security-test-plan.md) · feature contracts `F-01` to `F-07` in this folder
 
 ## Version history

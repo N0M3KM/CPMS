@@ -15,7 +15,7 @@ Failure cases: bad length, missing title, invalid or past `dueAt`, malformed tea
 
 ## UI
 
-Team detail page, supervisor view: "New milestone" form with title, description, due date and time, inline validation, pending state, visible API errors. Students never see the form.
+Team detail page, supervisor view: "New milestone" form with title, description, due date and time, a grace duration selector (None, 15, 30, or 60 minutes), inline validation, pending state, visible API errors. Students never see the form.
 
 ## API
 

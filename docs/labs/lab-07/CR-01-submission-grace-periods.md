@@ -12,7 +12,7 @@ Sprint 1 BR-02 accepts a first submission at or before the scheduled milestone d
 | --- | --- | --- |
 | Sprint 1 tagged baseline | `49fdd15` (`sprint-1-release`) | BR-02 closes first submissions at `dueAt`, inclusive. |
 | Lab 6 corrective release | `94aeba7` | PR #47 and corrective deployment recorded. Final independent acceptance was not documented in the available Lab 6 evidence. |
-| Sprint 2 release and deployed pre-change reference | `9178d840c2433f6e0e648db6c9981077faf250c0` | PR #63 added revisions, due-date edits, manual closure and grades. Live `/api/version` matched on 28 November. `sprint-2-release` is the local release tag, pending publication. |
+| Sprint 2 release and deployed pre-change reference | `9178d840c2433f6e0e648db6c9981077faf250c0` | PR #63 added revisions, due-date edits, manual closure and grades. Live `/api/version` matched on 28 November. [`sprint-2-release`](https://github.com/N0M3KM/CPMS/tree/sprint-2-release) pins this release. |
 | Contract branch base | `14e129beab440321cfbde6a0161c67d26f23887a` | Sprint 3 contracts from PR #66. Merge F-12 PR #67 into staging before CR-01 application work. Capture the exact resulting implementation base and deployed SHA again for RED evidence. |
 
 ## Proposed contract

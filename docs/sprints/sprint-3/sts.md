@@ -1,6 +1,6 @@
 # CPMS Sprint 3 Software Test Specification and Definition of Done
 
-**Version:** 1.2 (Deliverable 2)
+**Version:** 1.3 proposed (Lab 7 CR-01)
 
 
 **Approval status:** F-12 local implementation and verification authorized on 2026-11-26. Peer review and release acceptance are pending. F-11 remains scoped for later implementation.
@@ -10,8 +10,8 @@
 
 | Version | Date | Change |
 |---|---|---|
+| 1.3 proposed | 2026-11-28 | Added planned TEST-99 for CR-01 shared status. |
 | 1.2 | 2026-11-26 | Recorded local green results for F-12 on 1679d54. Staging and deployment remain open. |
-| 1.2 proposed | 2026-11-28 | Added planned TEST-99 for CR-01 shared status. |
 | 1.1 | 2026-11-26 | Added TEST-96 for the bounded search window and TEST-97 for the browser workflow. Resolved provisional F-11 test inputs. |
 | 1.0 | 2026-11-25 | Initial Sprint 3 STS for Deliverable 2. TEST-79 to TEST-86 verify AC-79 to AC-86 (F-12). TEST-73 to TEST-78 are listed for AC-73 to AC-78 (F-11) as planned only. |
 

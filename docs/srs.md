@@ -1,6 +1,6 @@
 # CPMS Software Requirements Specification (Part A)
 
-**Version:** 3.0 (Sprint 2 requirements approved 2026-11-25; Sprint 3 requirements proposed, approval pending)
+**Version:** 3.1 proposed (Lab 7 CR-01, 2026-11-28)
 **Product:** Course Project Management System (CPMS), CPE 334, Theme 6
 **Related:** [Features](features.md) · [Traceability](traceability.md) · [System SDS](system-sds.md) · [Sprint plan](sprints/plan.md) · [Security test plan](security-test-plan.md) · [Change register](sprints/sprint-2/change-register.md)
 

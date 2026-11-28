@@ -1,6 +1,6 @@
 # CPMS Sprint 2 Software Test Specification and Definition of Done
 
-**Version:** 1.0
+**Version:** 1.1 proposed (Lab 7 CR-01)
 
 
 **Approval status:** proposed on 2026-11-25, not yet approved. Needs Drarun's approval on PR #50 and confirmation from the instructor or TA. No implementation starts before that is recorded here.
