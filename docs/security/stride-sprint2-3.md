@@ -34,12 +34,12 @@ Method: STRIDE per data flow (browser to API, API to PostgreSQL), each threat ma
 
 Run on 2026-11-28 against a local build of this branch (`http://localhost:3060`, built client, synthetic data), not the live site. Unauthenticated spider only, so it covers the public pages, the built assets and response headers, not the signed-in routes. Reports: `zap/zap-baseline.html`, `zap/zap-baseline.json`.
 
-Result: **0 failures, 7 warnings, 61 rules passed.**
+Result before the header fix: **0 failures, 7 warnings, 61 rules passed.** After the fix (`zap/zap-baseline-after.*`): **0 failures, 5 warnings, 63 passed**; the remaining warnings are the accepted or false-positive rows below.
 
 | ZAP alert | Risk | Assessment | Action |
 |---|---|---|---|
-| CSP: wildcard directive (`font-src 'self' https: data:`) and `style-src 'unsafe-inline'` (10055) | Medium | Real but low impact. The values are the Helmet defaults. The client has no inline styles and no external fonts, so `font-src 'self'` and `style-src 'self'` would work | **Fix proposed** (small header change with a test) |
-| Permissions-Policy header not set (10063) | Low | The app needs no camera, microphone or location | **Fix proposed** together with the CSP |
+| CSP: wildcard directive (`font-src 'self' https: data:`) and `style-src 'unsafe-inline'` (10055) | Medium | Real but low impact. The values were the Helmet defaults. The client has no inline styles and no external fonts | **Fixed:** `font-src 'self'`, `style-src 'self'` (SEC-17b, red then green: `headers-red.txt`, `headers-green.txt`; browser check `headers-browser-check.txt`) |
+| Permissions-Policy header not set (10063) | Low | The app needs no camera, microphone or location | **Fixed:** `camera=(), microphone=(), geolocation=(), payment=(), usb=()` (SEC-17b) |
 | Cross-Origin-Embedder-Policy missing (90004) | Low | Needed only for cross-origin isolation, which the app does not use | Accept, recorded |
 | Timestamp disclosure (10096) | Low | A number inside the minified React bundle, not a server time | False positive |
 | Suspicious comments (10027) | Informational | Text inside React's own bundle | False positive |
@@ -48,4 +48,4 @@ Result: **0 failures, 7 warnings, 61 rules passed.**
 
 ## Summary
 
-No STRIDE category is uncovered for the Sprint 2 and Sprint 3 surface except repudiation of milestone edits and closes (L-S1), recorded as a known limitation for the readiness review. New evidence: SEC-03b with a mutation check, and the ZAP baseline. Two header improvements (CSP, Permissions-Policy) are proposed; they are not yet made.
+No STRIDE category is uncovered for the Sprint 2 and Sprint 3 surface except repudiation of milestone edits and closes (L-S1), recorded as a known limitation for the readiness review. New evidence: SEC-03b with a mutation check, and the ZAP baseline. The two header findings (CSP, Permissions-Policy) are fixed with test SEC-17b and confirmed in a browser and by a second ZAP run.

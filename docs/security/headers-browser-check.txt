@@ -1,0 +1,7 @@
+# Built client under the tightened headers, 2026-11-28, local server (Express serving client/dist), Chrome via Playwright
+Response headers on GET /:
+  Content-Security-Policy: default-src 'self';base-uri 'self';font-src 'self';form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self'
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+Browser check: login page rendered; stylesheet applied (body margin 0px, .card border radius 16px, 1 stylesheet);
+sign-in as a seeded student and navigation to a milestone page worked; 0 Content Security Policy violations in the console.
+ZAP baseline after the change: 0 failures, 5 warnings, 63 passed (CSP 10055 and Permissions-Policy 10063 no longer reported).
