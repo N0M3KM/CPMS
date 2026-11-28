@@ -11,9 +11,9 @@ A Supervisor opens a milestone of a team they supervise and either edits it or c
 
 Rules:
 - BR-09 (new, decisions D-18 and D-19): only the team's supervisor may edit an open milestone and may close it at any time. Closing is not reversible in Sprint 2. A closed milestone rejects edits, first submissions and revisions. Reads, feedback and grades stay allowed.
-- BR-03 (field limits, reused): title trimmed, 5 to 100 characters; description 0 to 1000; `dueAt` an ISO date-time with offset, strictly in the future at the time of the edit. A `dueAt` equal to now is rejected. The new `dueAt` may be earlier or later than the old one. A PATCH needs at least one field, and unknown fields return 400.
-- Status is computed on every read and never stored. Precedence: `REVIEWED` (the current revision has feedback), `SUBMITTED` (a submission exists), `CLOSED` (`closedAt` is set), `OVERDUE` (`dueAt` has passed), `NOT_SUBMITTED`. A closed milestone with a submission keeps `SUBMITTED` or `REVIEWED`. A closed milestone with no submission is `CLOSED` even when its `dueAt` has passed.
-- Deadline change: extending the `dueAt` of an overdue milestone with no submission makes it `NOT_SUBMITTED` again, so BR-02 accepts a submission until the new `dueAt`. For a milestone that already has a submission the status does not change; revisions (F-08) read the new `dueAt` on their next request.
+- BR-03 (field limits, reused): title trimmed, 5 to 100 characters; description 0 to 1000; `dueAt` an ISO date-time with offset, strictly in the future at the time of the edit. A `dueAt` equal to now is rejected. The new `dueAt` may be earlier or later than the old one. A PATCH needs at least one field, and unknown fields return 400. `gracePeriodMinutes` is rejected on PATCH, even when other fields are valid.
+- Status is computed on every read and never stored. Precedence: `REVIEWED` (the current revision has feedback), `SUBMITTED` (a submission exists), `CLOSED` (`closedAt` is set), `OVERDUE` (`submissionClosesAt` has passed), `NOT_SUBMITTED`. A closed milestone with a submission keeps `SUBMITTED` or `REVIEWED`. A closed milestone with no submission is `CLOSED` even when its `dueAt` has passed.
+- Deadline change: extending the `dueAt` of an overdue milestone with no submission makes it `NOT_SUBMITTED` again, so BR-02 accepts a submission through the recalculated cutoff using the stored grace duration. For a milestone that already has a submission the status does not change; revisions (F-08) read the new `dueAt` on their next request.
 - Close: allowed at any time while open, including when the milestone is overdue or already has a submission or feedback. `closedAt` comes from one read of the injectable server clock, and that same value is stored and returned. It is set once and never cleared. No route reopens a milestone.
 - Closed effects: edit returns 409 `MILESTONE_CLOSED`; a first submission (F-04) and a revision (F-08, AC-47) return 409 `MILESTONE_CLOSED`. Feedback (F-05) and grades (F-10) carry no closed check and stay accepted. Milestone, team, submission, revision, feedback and grade reads stay allowed.
 - BR-06 and BR-07: Students cannot edit or close (403). A Supervisor of another team and an unknown ID get the uniform 404, so the two cases cannot be told apart.
@@ -77,6 +77,8 @@ Adds the nullable column `Milestone.closedAt` through the Sprint 2 foundation mi
 - **AC-88:** Feedback and grades are still accepted on a closed milestone (D-18).
 - **AC-89:** A first submission that is waiting on the milestone row lock while a close commits gets 409 `MILESTONE_CLOSED` and stores no row. The test holds the lock in a separate transaction that sets `closedAt`, starts the submission, then commits the close. A second test starts a close and a submission together 10 times and checks that each run ends as submission 201 then close 200, or close 200 then submission 409 with no row.
 
+- **AC-98:** PATCH containing `gracePeriodMinutes` returns `400 VALIDATION_ERROR` and leaves all fields intact, including when a valid editable field is present (TEST-98).
+
 E2E row, **TEST-64** (`e2e/f09-manage.spec.ts`): the supervisor extends the deadline, a student submits, the supervisor closes the milestone, and the student sees `Closed` and cannot submit.
 
 ### No change needed
@@ -86,7 +88,7 @@ E2E row, **TEST-64** (`e2e/f09-manage.spec.ts`): the supervisor extends the dead
 - Scope and role middleware, session handling, the uniform 404 and the error envelope.
 - The `submission` key set in the milestone detail (D-23); `revisions[]` belongs to F-08.
 - Team, member, feedback and grade tables; `Milestone.createdById` and `createdAt`.
-- The status boundary: a milestone at exactly `dueAt` is not yet overdue.
+- The status boundary: an open unsubmitted milestone remains `NOT_SUBMITTED` through `submissionClosesAt`.
 
 Tests: TEST-56 to TEST-63, TEST-88, TEST-89 and TEST-64 (E2E) in the Sprint 2 [STS](sts.md), plus the cross-feature rows TEST-92 to TEST-94. TDD evidence (red, then green) is required for the closed-milestone rule, the check order and the close race.
 
@@ -95,3 +97,4 @@ Tests: TEST-56 to TEST-63, TEST-88, TEST-89 and TEST-64 (E2E) in the Sprint 2 [S
 | Version | Date | Change |
 |---|---|---|
 | 1.0 | 2026-11-25 | Initial contract for F-09 with BR-09 and the baseline changes from D-23. |
+| 1.1 proposed | 2026-11-28 | CR-01 adds AC-98 and recalculates the cutoff on due-date edits. |

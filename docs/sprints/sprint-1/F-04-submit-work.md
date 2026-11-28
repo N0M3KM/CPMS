@@ -8,7 +8,7 @@ A Student who is a member of the milestone's team opens the milestone and submit
 
 Rules:
 - BR-04: only a member of the milestone's team; title 5 to 100; description 20 to 2000; link must parse as an absolute URL with scheme `http` or `https`, at most 500 characters. `javascript:`, `data:`, `file:`, `ftp:` and relative links return 400. The link is stored as text and never fetched by the server.
-- BR-02: accepted when `now <= dueAt`; later requests return 409 `DEADLINE_PASSED`. `now` comes from an injectable clock.
+- BR-02: accepted when `now <= submissionClosesAt` (scheduled `dueAt` plus stored grace minutes); later requests return 409 `DEADLINE_PASSED`. `now` comes from an injectable clock.
 - BR-01: one submission per milestone. The unique index on `milestoneId` makes concurrent submits by two members safe; the loser gets 409 `DUPLICATE_SUBMISSION`.
 - BR-07: Supervisors cannot submit.
 
@@ -41,7 +41,7 @@ Creates a `Submission` row. The migration adds the table, unique index on `miles
 - **AC-21:** A team member submits valid title (5 and 100 inclusive), description (20 and 2000 inclusive) and an `https` link before the deadline; it is persisted with the session student as `submittedById` and a timestamp, and is readable after reload.
 - **AC-22:** Title or description out of range, missing fields, a link with a non-http(s) scheme or over 500 characters, or a malformed milestone ID returns 400 with no creation.
 - **AC-23:** A second submission for the same milestone returns 409 and keeps the first; two concurrent submissions create exactly one record (BR-01).
-- **AC-24:** A submission after `dueAt` returns 409 `DEADLINE_PASSED` and stores nothing; one exactly at `dueAt` is accepted (BR-02).
+- **AC-24:** A valid first submission to an open milestone is accepted at the final cutoff (scheduled `dueAt` plus grace) and rejected with 409 `DEADLINE_PASSED` and no insert one millisecond later. Zero grace makes the cutoff `dueAt` (BR-02).
 - **AC-25:** A Student who is not a member of the milestone's team gets the uniform 404 and nothing is stored (BR-04).
 - **AC-26:** A Supervisor attempting to submit gets 403 and nothing is stored (BR-07).
 
@@ -53,3 +53,4 @@ Tests: TEST-21 to TEST-26 and TEST-42 (E2E) in the [STS](sts.md). TDD evidence i
 |---|---|
 | 2026-11-06 | Recorded the order of checks, control-character and embedded-credential rules, and trimming. |
 | 2026-11-25 | Sprint 2 revises this contract without changing its routes: the order of checks becomes 404, closed (409 `MILESTONE_CLOSED`, F-09), duplicate, deadline; BR-01 is now "revision numbers are unique per milestone" with the first submission as revision 1 (AC-23 unchanged). See [F-08](../sprint-2/F-08-revisions.md) and [F-09](../sprint-2/F-09-milestone-management.md). |
+| 2026-11-28 | CR-01 proposed. Revised BR-02 and AC-24 to use the final cutoff. |

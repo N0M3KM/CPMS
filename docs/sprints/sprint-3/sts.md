@@ -11,6 +11,7 @@
 | Version | Date | Change |
 |---|---|---|
 | 1.2 | 2026-11-26 | Recorded local green results for F-12 on 1679d54. Staging and deployment remain open. |
+| 1.2 proposed | 2026-11-28 | Added planned TEST-99 for CR-01 shared status. |
 | 1.1 | 2026-11-26 | Added TEST-96 for the bounded search window and TEST-97 for the browser workflow. Resolved provisional F-11 test inputs. |
 | 1.0 | 2026-11-25 | Initial Sprint 3 STS for Deliverable 2. TEST-79 to TEST-86 verify AC-79 to AC-86 (F-12). TEST-73 to TEST-78 are listed for AC-73 to AC-78 (F-11) as planned only. |
 
@@ -55,6 +56,7 @@ Dependencies: F-07 (scope and status), F-08 (newest revision), F-09 (`closedAt`,
 
 | TEST-96 | AC-96 | API + DB | 1,001 same-title Team A milestones ordered by due date and ID, plus an earlier foreign row | Request page 20 and 21 with limit 50, then filter for a status found only beyond the bound | Page 20 ends on scoped row 1,000, page 21 is empty with total 1,000, and the status filter returns zero. The foreign row never consumes capacity. | green (local) |
 | TEST-97 | AC-97 | E2E | A1 and S1 signed in with seed data | Search, filter, page results and open a milestone. Exercise zero matches, a recoverable read error and a 401 | Appropriate role sees scoped matches and can open a result. Empty, retry and sign-in states are visible. | green (local) |
+| TEST-99 | AC-99 | API + DB | Fixed clock, scoped and foreign grace milestones | Filter by `NOT_SUBMITTED` and `OVERDUE` at cutoff and 1 ms later | Scoped milestone flips after cutoff. Foreign data remains absent. | planned |
 
 ### F-11 Progress board and reports (contract only in Deliverable 2)
 

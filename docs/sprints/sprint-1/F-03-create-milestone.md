@@ -8,7 +8,7 @@ A logged-in Supervisor opens a team they supervise and creates a milestone with 
 
 Rules (BR-03):
 - Only the team's supervisor may create it.
-- Title 5 to 100 characters; description 0 to 1000; `dueAt` an ISO date-time strictly in the future at creation.
+- Title 5 to 100 characters; description 0 to 1000; `dueAt` an ISO date-time strictly in the future at creation. Optional `gracePeriodMinutes` is `0`, `15`, `30` or `60`, defaults to `0`, and is fixed at creation.
 - The creator is recorded from the session.
 
 Failure cases: bad length, missing title, invalid or past `dueAt`, malformed team ID (400); Student (403); team not supervised by this user or nonexistent (uniform 404); no session (401). Nothing is created on failure.
@@ -21,9 +21,9 @@ Team detail page, supervisor view: "New milestone" form with title, description,
 
 `POST /api/teams/:teamId/milestones` (team supervisor)
 
-Request: `{ "title": string, "description"?: string, "dueAt": ISO datetime }`
+Request: `{ "title": string, "description"?: string, "dueAt": ISO datetime, "gracePeriodMinutes"?: 0 | 15 | 30 | 60 }`
 
-201 response: `{ "id", "teamId", "title", "description", "dueAt", "createdAt", "status": "NOT_SUBMITTED" }`
+201 response: `{ "id", "teamId", "title", "description", "dueAt", "gracePeriodMinutes", "submissionClosesAt", "createdAt", "status": "NOT_SUBMITTED" }`
 
 Errors: 400 `VALIDATION_ERROR`, 401, 403, 404, 429.
 
@@ -33,8 +33,8 @@ Creates a `Milestone` row using the table, team foreign key and `(teamId, dueAt)
 
 ## Acceptance criteria
 
-- **AC-17:** A team's supervisor creates a milestone with title at 5 and 100 characters, description up to 1000, and a future `dueAt`; it is persisted with the session user as creator and appears in the team's list.
-- **AC-18:** Title outside 5 to 100, description over 1000, missing title, invalid date, or malformed team ID returns 400 with no creation.
+- **AC-17:** A team's supervisor creates a milestone with title at 5 and 100 characters, description up to 1000, and a future `dueAt`. Each allowed grace duration is persisted with the session user as creator and the milestone appears in the team list. An omitted duration is stored as zero.
+- **AC-18:** Title outside 5 to 100, description over 1000, missing title, invalid date, malformed team ID, or invalid grace value returns 400 with no creation. Reject strings, `null`, and numbers outside the allowed set.
 - **AC-19:** A `dueAt` that is in the past or equal to now returns 400 with no creation.
 - **AC-20:** A Student calling the endpoint gets 403 with no creation (BR-07).
 
@@ -47,3 +47,4 @@ Tests: TEST-17 to TEST-20 and TEST-42 (E2E) in the [STS](sts.md).
 | Date | Change |
 |---|---|
 | 2026-11-06 | Recorded that F-03 uses the milestone schema already installed by F-06. |
+| 2026-11-28 | CR-01 proposed. Versioned BR-03, create API and AC-17/18 for configurable grace. |
