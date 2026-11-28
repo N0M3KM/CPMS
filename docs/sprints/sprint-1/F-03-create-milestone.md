@@ -42,7 +42,7 @@ Creates a `Milestone` row using the table, team foreign key and `(teamId, dueAt)
 
 A Supervisor of another team gets the uniform 404 (AC-11).
 
-Tests: TEST-17 to TEST-20 and TEST-42 (E2E) in the [STS](sts.md).
+Tests: TEST-17 to TEST-20, TEST-42 (E2E), and TEST-100 (migration) in the [STS](sts.md).
 
 ## Version history
 

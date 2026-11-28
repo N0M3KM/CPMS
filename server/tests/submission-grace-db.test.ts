@@ -31,6 +31,21 @@ it('TEST-24 accepts an authorized first submission one millisecond after dueAt d
   });
 });
 
+it.each([
+  { gracePeriodMinutes: 30, offset: 0, status: 201, errorCode: undefined, rows: 1 },
+  { gracePeriodMinutes: 0, offset: 0, status: 201, errorCode: undefined, rows: 1 },
+  { gracePeriodMinutes: 0, offset: 1, status: 409, errorCode: 'DEADLINE_PASSED', rows: 0 },
+])('TEST-24 with $gracePeriodMinutes minutes of grace at dueAt + $offset ms returns $status', async ({
+  gracePeriodMinutes, offset, status, errorCode, rows,
+}) => {
+  await setGrace(gracePeriodMinutes);
+  const student = fx.as(await fx.login('student.a1@example.test'));
+  fx.clock.advance(offset);
+  const result = await student.post(`${milestoneUrl}/submission`).send(validSubmission);
+  expect([result.status, result.body.error?.code]).toEqual([status, errorCode]);
+  expect(await prisma.submission.count({ where: { milestoneId } })).toBe(rows);
+});
+
 it.each([0, 1])('TEST-24 applies the inclusive final cutoff at cutoff + %i ms', async offset => {
   await setGrace();
   const student = fx.as(await fx.login('student.a1@example.test'));

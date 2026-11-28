@@ -1,6 +1,6 @@
 # CPMS Lab 7 CR-01 Configurable submission grace periods
 
-**Status.** Selected on 28 November 2026. The course announcement waived instructor and TA approval for Lab 7 change requests. See private course evidence L7-A01, supplied 28 November 2026. The exact posting time is unavailable. Jinnakan approved the revised contract and D-16 on 28 November 2026. [Renewed peer review](https://github.com/N0M3KM/CPMS/pull/68#pullrequestreview-6098743966) [Issue #57](https://github.com/N0M3KM/CPMS/issues/57)
+**Status.** Selected on 28 November 2026. The course announcement waived instructor and TA approval for Lab 7 change requests. Private course evidence L7-A01 was supplied on 28 November 2026. The exact posting date and time are unknown. Jinnakan approved the revised contract and D-16 on 28 November 2026. [Renewed peer review](https://github.com/N0M3KM/CPMS/pull/68#pullrequestreview-6098743966) · [Issue #57](https://github.com/N0M3KM/CPMS/issues/57)
 
 ## Baseline and purpose
 
@@ -13,7 +13,10 @@ Sprint 1 BR-02 accepts a first submission at or before the scheduled milestone d
 | Sprint 1 tagged baseline | `49fdd15` (`sprint-1-release`) | BR-02 closes first submissions at `dueAt`, inclusive. |
 | Lab 6 corrective release | `94aeba7` | PR #47 and corrective deployment recorded. Final independent acceptance was not documented in the available Lab 6 evidence. |
 | Sprint 2 release and deployed pre-change reference | `9178d840c2433f6e0e648db6c9981077faf250c0` | PR #63 added revisions, due-date edits, manual closure and grades. Live `/api/version` matched on 28 November. [`sprint-2-release`](https://github.com/N0M3KM/CPMS/tree/sprint-2-release) pins this release. |
-| Contract branch base | `14e129beab440321cfbde6a0161c67d26f23887a` | Sprint 3 contracts from PR #66. The changes since the Sprint 2 release at this point were documentation only. Merge F-12 PR #67 into staging before CR-01 application work. Capture the exact resulting implementation base and deployed SHA again for RED evidence. |
+| Contract branch base | `14e129b` | Sprint 3 contracts from PR #66. Changes since the Sprint 2 release were documentation only. |
+| Actual pre-change source for RED | `416f248` | PR #68 had merged the approved CR-01 contract. The server, client, and E2E files match the deployed `9178d84`. The test and fixture migration were then committed in `337ddb0` with the original application logic. |
+| Lab 7 staging base | `4de11b4` | Includes F-12 PR #67 and the other work identified in the release notes. |
+| GREEN reference | `80f6936` | PR #70 head at the original review. The designated TEST-24 case passed and was also covered by the local and CI suites. [Implementation evidence](CR-01-implementation-evidence.md) |
 
 ## Proposed contract
 
@@ -55,9 +58,11 @@ Sprint 1 BR-02 accepts a first submission at or before the scheduled milestone d
 | AC-36/37, TEST-36/37 | Scope progress to authorized teams. An open, unsubmitted milestone becomes overdue just after `dueAt`. | Align progress, overdue status and next due with the final cutoff. |
 | D-16, BR-08, AC-46, TEST-46 | A team member can revise on an open milestone through `dueAt`, subject to the five-version limit. | Use the final cutoff and retain the limit. Renewed teammate approval recorded in PR #68 on 28 November 2026. |
 
-**RED/GREEN evidence.** Use a seeded milestone with a 30-minute duration and an eligible student with otherwise valid input at `dueAt + 1 ms`. The fixture may provision the additive schema and populate it directly while leaving the old submission implementation in place. RED must show the old deadline rule returning `409 DEADLINE_PASSED` where the new case expects `201`, rather than a rejected create field or a broken fixture. Run the same test after the rule change and verify persistence. Record commits, commands and outcomes separately.
+**RED/GREEN evidence.** The designated TEST-24 case uses a 30-minute grace period and a valid submission from a team member at `dueAt + 1 ms`. With the fixture migration and original application logic it returned `409 DEADLINE_PASSED`. The same assertion passed on the implementation and verified persistence. [Commands, version chain, and run output](CR-01-implementation-evidence.md)
 
 **Release scope.** The changes apply to a single per-milestone deadline policy. The scheduled due date and configurable buffer cover both the original first submission and current revisions. Changes to grace after creation, new revision or grading policies, and new notification or reporting features are outside this request.
+
+A release from `lab7-staging` to `main`, after PR #70 is integrated, would include Sprint 3 documentation (#66), the CR-01 contract (#68), separate security work (#69), F-12 search (#67), and the CR-01 implementation (#70). F-12 is an AC-99 dependency. PR #69 is independent of CR-01. [Lab 7 release notes](release-notes.md)
 
 ## Version history
 
@@ -67,3 +72,4 @@ Sprint 1 BR-02 accepts a first submission at or before the scheduled milestone d
 | 28 November 2026 | Replaced the alternatives with one submission deadline change. |
 | 28 November 2026 | PR #68 review revision. Recorded the waiver, baseline versions, cross-feature impacts and traceable verification. |
 | 28 November 2026 | Recorded renewed peer approval of D-16 in PR #68, clarified `nextDue` and aligned AC-100/101 with the feature specifications. |
+| 28 November 2026 | Recorded the RED and GREEN versions and separated the CR-01 change from other work in the Lab 7 release candidate. |
