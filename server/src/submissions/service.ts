@@ -1,5 +1,6 @@
 import { Prisma, type PrismaClient } from '@prisma/client';
 import { assertMilestoneOpen, lockMilestone } from '../domain/closed.js';
+import { submissionClosesAt } from '../domain/deadline.js';
 import type { Clock } from '../platform/clock.js';
 import { AppError } from '../platform/errors.js';
 import type { Principal } from '../security/principal.js';
@@ -27,11 +28,11 @@ export async function submitWork(
       await lockMilestone(tx, milestoneId);
       const milestone = await tx.milestone.findUniqueOrThrow({
         where: { id: milestoneId },
-        select: { closedAt: true, dueAt: true, submissions: { select: { id: true }, take: 1 } },
+        select: { closedAt: true, dueAt: true, gracePeriodMinutes: true, submissions: { select: { id: true }, take: 1 } },
       });
       assertMilestoneOpen(milestone);
       if (milestone.submissions.length > 0) throw duplicateSubmission();
-      assertBeforeDeadline(milestone.dueAt, now);
+      assertBeforeDeadline(submissionClosesAt(milestone), now);
       return tx.submission.create({
         data: {
           milestoneId,

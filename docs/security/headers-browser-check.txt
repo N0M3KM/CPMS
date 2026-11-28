@@ -1,0 +1,24 @@
+# Production CSP checked in a browser against the built client served by Express, 2026-11-28 22:44 +07, branch feature/security-stride at 23c8106
+#
+# Why a separate check: npm run test:e2e serves the client HTML through Vite (playwright.config.ts), so the journeys never
+# receive the CSP that Express sets on production HTML. This check loads the built client from Express instead.
+# Server mode: NODE_ENV=development with CLIENT_DIST set (same static serving path and the same helmet headers as production;
+# production adds upgrade-insecure-requests only for an https ALLOWED_ORIGIN).
+#
+# Exact commands (database: a local seeded scratch database; passwords from the environment, never printed):
+$ npm run build
+$ PORT=3060 NODE_ENV=development ALLOWED_ORIGIN=http://localhost:3060 CLIENT_DIST="$PWD/client/dist" DATABASE_URL=<local scratch database> npx tsx server/src/server.ts &
+$ SEED_STUDENT_PASSWORD=<from .env> node tools/security/csp-browser-check.mjs http://localhost:3060
+# exit code: 0 (the script exits 1 if any CSP violation is logged)
+{
+  "page": "http://localhost:3060/login",
+  "csp": "default-src 'self';base-uri 'self';font-src 'self';form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self'",
+  "permissionsPolicy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
+  "bodyMargin": "0px",
+  "cardRadius": "16px",
+  "stylesheets": 1,
+  "signInAndMilestonePage": "ok",
+  "cspViolations": []
+}
+
+# ZAP baseline after the change (same server): 0 failures, 5 warnings, 63 passed (zap/zap-baseline-after.*).

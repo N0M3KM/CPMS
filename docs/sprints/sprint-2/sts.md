@@ -1,6 +1,6 @@
 # CPMS Sprint 2 Software Test Specification and Definition of Done
 
-**Version:** 1.0
+**Version:** 1.1 proposed (Lab 7 CR-01)
 
 
 **Approval status:** proposed on 2026-11-25, not yet approved. Needs Drarun's approval on PR #50 and confirmation from the instructor or TA. No implementation starts before that is recorded here.
@@ -10,6 +10,7 @@
 
 | Version | Date | Change |
 |---|---|---|
+| 1.1 proposed | 2026-11-28 | CR-01 revises TEST-46 and adds TEST-98 for immutable grace. |
 | 1.0 | 2026-11-25 | Initial Sprint 2 test specification for AC-44 to AC-72, AC-87 to AC-89 and the cross-feature checks TEST-91 to TEST-95. |
 
 ## Software Test Specification
@@ -24,7 +25,7 @@ Seed users (as in the [Sprint 1 STS](../sprint-1/sts.md)): Student A1, A2 (Team 
 |---|---|---|---|---|---|
 | TEST-44 | AC-44 | API + DB | A1 submitted version 1 | A1 posts a valid revision | 201, `revisionNo` 2; version 1 row unchanged |
 | TEST-45 | AC-45 | API + DB | No submission yet | A1 posts a revision | 409 `NO_SUBMISSION`; no row |
-| TEST-46 | AC-46 | unit + API | Version 1 exists; clock set before, at and after `dueAt` | Post a revision each time | Before and at: 201. After: 409 `DEADLINE_PASSED`; no row |
+| TEST-46 | AC-46 | Unit + API + DB | Open milestone with version 1, fixed clock | Revise during grace, at cutoff and 1 ms later. Repeat the boundary with zero grace. | 201 through cutoff. After: 409 `DEADLINE_PASSED`, no row. |
 | TEST-47 | AC-47 | API + DB | Version 1 exists; milestone closed | A1 posts a revision | 409 `MILESTONE_CLOSED`; no row |
 | TEST-48 | AC-48 | unit + API + DB | Latest `revisionNo` 4, then 5 | Post a revision; insert `revisionNo` 6 directly | From 4: 201 (becomes 5). From 5: 409 `REVISION_LIMIT`. Direct insert of 6 is rejected by the database |
 | TEST-49 | AC-49 | DB integration | Version 1 exists; A1 and A2 logged in | Both post a revision at once | Both 201; numbers 2 and 3; no gap, no duplicate |
@@ -43,6 +44,7 @@ Seed users (as in the [Sprint 1 STS](../sprint-1/sts.md)): Student A1, A2 (Team 
 | TEST-56 | AC-56 | API + DB | Open milestone | S1 patches title and description; reload | 200; values persisted and returned after reload |
 | TEST-57 | AC-57 | unit + API | Open milestone; clock fixed | S1 patches `dueAt` to the past, then to a later and an earlier future time | Past: 400. Future (either direction): 200 and status recomputed |
 | TEST-58 | AC-58 | API | Open milestone | A1 patches; S2 patches; no session; S1 patches with an unknown field | 403; uniform 404; 401; 400 |
+| TEST-98 | AC-98 | API + DB regression guard | S1 owns an open milestone with stored grace | PATCH grace alone and with a valid title | 400 `VALIDATION_ERROR`, no field changes. |
 | TEST-59 | AC-59 | API + DB | Open milestone | S1 closes; S1 closes again | First: 200, returned `closedAt` equals the stored value. Second: 409 `ALREADY_CLOSED` |
 | TEST-60 | AC-60 | API + DB | Closed milestone | S1 patches; A1 submits the first version | Both 409 `MILESTONE_CLOSED`. Order of checks: 404, closed, duplicate, deadline |
 | TEST-61 | AC-61 | API | Closed milestone with a submission, feedback and a grade | A1 and S1 read it | 200; submission, feedback, grade and revisions all returned |

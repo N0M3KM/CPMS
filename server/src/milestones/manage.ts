@@ -1,5 +1,6 @@
 import type { PrismaClient } from '@prisma/client';
 import { z } from 'zod';
+import { submissionClosesAt } from '../domain/deadline.js';
 import { milestoneClosed } from '../domain/closed.js';
 import type { Clock } from '../platform/clock.js';
 import { AppError } from '../platform/errors.js';
@@ -17,7 +18,7 @@ export const closeBody = z.strictObject({});
 
 export type PatchInput = z.output<typeof patchBody>;
 
-const select = { id: true, teamId: true, title: true, description: true, dueAt: true, closedAt: true } as const;
+const select = { id: true, teamId: true, title: true, description: true, dueAt: true, gracePeriodMinutes: true, closedAt: true } as const;
 
 // The supervisor filter comes from the session, so an unknown id and another team's milestone look the same.
 const mine = (milestoneId: string, principal: Principal) => ({ id: milestoneId, team: { supervisorId: principal.userId } });
@@ -36,7 +37,8 @@ export async function updateMilestone(
   // One conditional write: only an open milestone of this supervisor's team changes.
   const changed = await prisma.milestone.updateMany({ where: { ...mine(milestoneId, principal), closedAt: null }, data: input });
   if (changed.count === 0) return failedWrite(prisma, principal, milestoneId, milestoneClosed);
-  return prisma.milestone.findUniqueOrThrow({ where: { id: milestoneId }, select });
+  const milestone = await prisma.milestone.findUniqueOrThrow({ where: { id: milestoneId }, select });
+  return { ...milestone, submissionClosesAt: submissionClosesAt(milestone) };
 }
 
 // Order of checks: not in scope or missing (404), already closed (409 ALREADY_CLOSED).

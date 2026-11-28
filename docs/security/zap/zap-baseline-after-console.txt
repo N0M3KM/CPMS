@@ -1,0 +1,16 @@
+WARN-NEW: Information Disclosure - Suspicious Comments [10027] x 4 
+	http://host.docker.internal:3060/assets/index-C9CII4Pi.js (200 OK)
+	http://host.docker.internal:3060/assets/index-C9CII4Pi.js (200 OK)
+	http://host.docker.internal:3060/assets/index-C9CII4Pi.js (200 OK)
+	http://host.docker.internal:3060/assets/index-C9CII4Pi.js (200 OK)
+WARN-NEW: Storable and Cacheable Content [10049] x 3 
+	http://host.docker.internal:3060/assets/index-C9CII4Pi.js (200 OK)
+	http://host.docker.internal:3060/assets/index-DgPfaESG.css (200 OK)
+	http://host.docker.internal:3060 (200 OK)
+WARN-NEW: Timestamp Disclosure - Unix [10096] x 1 
+	http://host.docker.internal:3060/assets/index-C9CII4Pi.js (200 OK)
+WARN-NEW: Modern Web Application [10109] x 1 
+	http://host.docker.internal:3060 (200 OK)
+WARN-NEW: Cross-Origin-Embedder-Policy Header Missing or Invalid [90004] x 1 
+	http://host.docker.internal:3060 (200 OK)
+FAIL-NEW: 0	FAIL-INPROG: 0	WARN-NEW: 5	WARN-INPROG: 0	INFO: 0	IGNORE: 0	PASS: 63

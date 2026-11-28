@@ -1,0 +1,8 @@
+# SEC-17b RED, 2026-11-28 22:22 +07: stricter CSP and Permissions-Policy before the header change
+$ npm test -w server -- security
+     × SEC-17b tightens the CSP (no https: font source, no inline styles) and sets a Permissions-Policy (ZAP 10055, 10063) 56ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected '\'self\' https: data:' to be '\'self\'' // Object.is equality
+Expected: "'self'"
+Received: "'self' https: data:"
+      Tests  1 failed | 34 passed (35)

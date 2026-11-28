@@ -1,6 +1,6 @@
 # CPMS Software Requirements Specification (Part A)
 
-**Version:** 3.0 (Sprint 2 requirements approved 2026-11-25; Sprint 3 requirements proposed, approval pending)
+**Version:** 3.1 proposed (Lab 7 CR-01, 2026-11-28)
 **Product:** Course Project Management System (CPMS), CPE 334, Theme 6
 **Related:** [Features](features.md) · [Traceability](traceability.md) · [System SDS](system-sds.md) · [Sprint plan](sprints/plan.md) · [Security test plan](security-test-plan.md) · [Change register](sprints/sprint-2/change-register.md)
 
@@ -8,6 +8,7 @@
 
 | Version | Date | Change |
 |---|---|---|
+| 3.1 proposed | 2026-11-28 | CR-01 revises BR-02, BR-03, BR-08 and D-16. Prior text is summarized in the [change record](labs/lab-07/CR-01-submission-grace-periods.md). |
 | 3.0 | 2026-11-25 | FR-08 to FR-10 approved for Sprint 2; FR-11 and FR-12 proposed for Sprint 3 (not yet approved). BR-01 revised (revision numbers unique per milestone, at most 5 versions). Added BR-08 to BR-11, decisions D-16 to D-23, and the terms Revision, Grade and Closed. Milestone status gains CLOSED. Sprint 2 approvals: D-16, D-17, D-23 and FR-08 (Drarun, PR #59 review), D-18, D-19 and FR-09 (PR #60 review), D-20 and FR-10 (PR #61 review), all 2026-11-25. D-21, D-22, FR-11 and FR-12 (Sprint 3) are still proposed. Instructor or TA confirmation was not received for any decision. No Sprint 1 requirement text removed. |
 | 2.1 | 2026-11-07 | Status updated after Sprint 1 implementation; no requirement, rule or acceptance-criteria change. |
 | 2.0 | 2026-11-06 | Reworked from a proposal approve/reject product to the Theme 6 domain in `group_work_specs_v1.pdf`: teams, milestones, submissions, feedback, progress. Requirement, rule, AC and test IDs renumbered. Closes D-07. |
@@ -73,13 +74,13 @@ FR-08 to FR-12 now have contracts: [F-08](sprints/sprint-2/F-08-revisions.md), [
 | ID | Applies when | Required enforcement | Outcome when violated |
 |---|---|---|---|
 | BR-01 One first submission per milestone; unique revision numbers (revised in 3.0) | A team member submits to a milestone. | Unique constraint on (`Submission.milestoneId`, `revisionNo`) plus a transaction. The first submission is revision 1, so a second first-submission still fails. Further versions go through BR-08. | 409 `DUPLICATE_SUBMISSION`; no new record. |
-| BR-02 Deadline | A submission is created. | Accept at or before `dueAt`; compare against an injectable server clock. | 409 `DEADLINE_PASSED`; no record. |
-| BR-03 Milestone creation | A Supervisor creates a milestone. | Only the team's supervisor; title 5 to 100 chars; description 0 to 1000; `dueAt` must be a valid date in the future at creation. | 400 for bad fields; unassigned team returns the uniform 404; no record. |
+| BR-02 Deadline | A first submission or revision is created. | Accept through `submissionClosesAt` inclusive, calculated as `dueAt` plus the stored grace minutes. Compare against an injectable server clock. | 409 `DEADLINE_PASSED`; no record. |
+| BR-03 Milestone creation | A Supervisor creates a milestone. | Only the team's supervisor; title 5 to 100 chars; description 0 to 1000; `dueAt` must be a valid future date. Creation accepts optional `gracePeriodMinutes` of `0`, `15`, `30` or `60`, default `0`, fixed at creation. | 400 for bad fields; unassigned team returns the uniform 404; no record. |
 | BR-04 Submission authorization and data | Any submission. | Only a Student who is a member of the milestone's team. `submittedById` comes from the session. Title 5 to 100; description 20 to 2000; link is `http` or `https`, at most 500 chars, stored as text and never fetched. | 400 invalid data (including `javascript:`, `data:`, `ftp:` links); non-member gets the uniform 404; no record. |
 | BR-05 Feedback | A Supervisor records feedback. | Only the team's supervisor, on an existing submission; comment trimmed has 10 to 2000 chars; one feedback per submission; feedback is immutable and linked by foreign key. | 400 invalid comment; 409 `FEEDBACK_EXISTS`; unassigned supervisor gets the uniform 404. |
 | BR-06 Private team data | Every read. | Students read only data of teams they belong to; Supervisors only data of teams they supervise. Scope is applied in the query. | Uniform 404 for another team's data and for nonexistent IDs; lists omit out-of-scope records. |
 | BR-07 Role separation | Milestone, submission and feedback routes. | Students submit but cannot create milestones or feedback. Supervisors create milestones and feedback but cannot submit. | 403 with a safe error; no change. |
-| BR-08 Revisions (3.0) | A team member resubmits a milestone that already has a submission. | Milestone open (BR-09), `now <= dueAt`, at most 5 versions in total (the first submission counts), same field rules as BR-04, session student recorded. The milestone row is locked so two concurrent revisions get numbers 2 and 3. Earlier revisions and their feedback and grades are never changed. Feedback and grades are accepted only on the current revision. | 409 `NO_SUBMISSION`, `MILESTONE_CLOSED`, `DEADLINE_PASSED`, `REVISION_LIMIT` (in that order); 409 `REVISION_SUPERSEDED` for feedback or a grade on an older revision; no change. |
+| BR-08 Revisions (3.0) | A team member resubmits a milestone that already has a submission. | Milestone open (BR-09), `now <= submissionClosesAt`, at most 5 versions in total (the first submission counts), same field rules as BR-04, session student recorded. The milestone row is locked so two concurrent revisions get numbers 2 and 3. Earlier revisions and their feedback and grades are never changed. Feedback and grades are accepted only on the current revision. | 409 `NO_SUBMISSION`, `MILESTONE_CLOSED`, `DEADLINE_PASSED`, `REVISION_LIMIT` (in that order); 409 `REVISION_SUPERSEDED` for feedback or a grade on an older revision; no change. |
 | BR-09 Milestone lifecycle (3.0) | A supervisor edits or closes a milestone of a team they supervise. | Edit title (5 to 100), description (0 to 1000) and `dueAt` (must be in the future, earlier or later) only while open. Close sets `closedAt` once and is not reversible in Sprint 2. A closed milestone accepts no edits, first submissions or revisions; reads, feedback and grades stay allowed. | 409 `MILESTONE_CLOSED`, 409 `ALREADY_CLOSED`, 400 for a past `dueAt`; other team's milestone returns the uniform 404. |
 | BR-10 Grades (3.0) | A supervisor grades a revision. | Team's supervisor only; integer 0 to 100; feedback must already exist on that revision; the revision must be the current one; one grade per revision; immutable. Visible only to the team's members and supervisor. | 400 invalid score; 409 `FEEDBACK_REQUIRED`, `REVISION_SUPERSEDED`, `GRADE_EXISTS`; other team gets the uniform 404. |
 | BR-11 Scoped search (3.0) | A user searches or filters milestones. | The team scope is part of every query, including counts and pagination. At most 1000 in-scope milestones are scanned. `teamId` outside scope returns the uniform 404. | 400 for bad parameters; uniform 404 for an out-of-scope `teamId`; no cross-team data or counts. |
@@ -117,7 +118,7 @@ The spec says to resolve theme ambiguities and record decisions. Items marked Pr
 | D-04 | Another team's data and a nonexistent ID return the same 404 body. Wrong role returns 403. | Decided 2026-11-06 |
 | D-05 | Each student belongs to exactly one team; each team has exactly one supervisor; a supervisor may supervise several teams. | Proposed |
 | D-06 | A milestone belongs to one team and is created per team. | Proposed |
-| D-07 | Deadline policy: submissions at or before `dueAt` are accepted; later ones are rejected with 409. | Proposed |
+| D-07 | Original deadline decision: accept submissions through `dueAt` inclusive. CR-01 specifies the final submission cutoff in BR-02. | Proposed. Revised by CR-01. |
 | D-08 | Revision policy for Sprint 1: one submission per milestone, no edit or resubmit. Revisions with history move to Sprint 2 (F-08). | Proposed; superseded for Sprint 2 by D-16 |
 | D-09 | Supervision scope: a supervisor sees and acts only on teams assigned to them. | Decided (spec Theme 6) |
 | D-10 | Feedback visibility: the team's members and the team's supervisor only. No other team and no grades in Sprint 1. | Proposed |
@@ -126,7 +127,7 @@ The spec says to resolve theme ambiguities and record decisions. Items marked Pr
 | D-13 | Email is unique and compared case-insensitively. | Proposed |
 | D-14 | Password change is out of scope. | Decided |
 | D-15 | `group_work_specs_v1.pdf` was reviewed; the earlier proposal-approval slice is removed. | Decided 2026-11-06 |
-| D-16 | Revision policy: any team member may resubmit while the milestone is open and `now <= dueAt`; at most 5 versions in total (first submission is revision 1, so 4 resubmissions); current revision is the highest number. | Approved 2026-11-25 (Drarun, approving review on PR #59) |
+| D-16 | Revision policy: any team member may resubmit while the milestone is open and `now <= submissionClosesAt`; at most 5 versions in total (first submission is revision 1, so 4 resubmissions); current revision is the highest number. | Revised cutoff approved by Jinnakan on 28 November 2026 in [PR #68](https://github.com/N0M3KM/CPMS/pull/68#pullrequestreview-6098743966). Original revision policy approved 2026-11-25 in PR #59. |
 | D-17 | Feedback attaches to one revision and only the current revision can receive it (409 `REVISION_SUPERSEDED`); older feedback stays visible. | Approved 2026-11-25 (Drarun, approving review on PR #59) |
 | D-18 | Milestone lifecycle: supervisor edits title, description and due date while open and may close at any time; closed blocks edits, first submissions and revisions; reads, feedback and grades stay allowed; closing is not reversible in Sprint 2. | Approved 2026-11-25 (Drarun, approving review on PR #60) |
 | D-19 | Deadline change: new `dueAt` must be in the future, earlier or later; status is recomputed, so extending an overdue milestone with no submission opens it again. | Approved 2026-11-25 (Drarun, approving review on PR #60) |

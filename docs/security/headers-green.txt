@@ -1,0 +1,13 @@
+# SEC-17b GREEN, 2026-11-28 22:22 +07
+$ npm test -w server
+ Test Files  34 passed (34)
+      Tests  364 passed (364)
+$ npm run test:e2e (regression only: Playwright serves the client HTML through Vite, so these journeys do NOT receive the production CSP; they show the header change broke no journey. The production CSP is checked in headers-browser-check.txt against the built client served by Express)
+  ✓  1 e2e/f08-revisions.spec.ts:32:1 › TEST-55 a student revises reviewed work and both versions stay listed after a reload (3.4s)
+  ✓  2 e2e/f08-revisions.spec.ts:90:1 › TEST-54c a supervisor drafting feedback while the student sends a new version keeps the draft and is told to review the new version (2.1s)
+  ✓  3 e2e/f09-manage.spec.ts:27:1 › TEST-64 supervisor extends a deadline, a student submits, the supervisor closes it and the student sees Closed with no submit form (3.0s)
+  ✓  4 e2e/f10-grades.spec.ts:21:1 › TEST-90 supervisor gives feedback and a grade, the team sees both, another team sees nothing (2.2s)
+  ✓  5 e2e/journeys.spec.ts:29:1 › TEST-42 supervisor creates a milestone, a student submits it and sees it after reload (1.7s)
+  ✓  6 e2e/journeys.spec.ts:67:1 › TEST-43 invalid feedback is blocked, valid feedback is saved and other teams cannot see it (2.4s)
+  ✓  7 e2e/session-ended.spec.ts:8:1 › CF-01 a page that loads after the session ended returns to Sign in (709ms)
+  7 passed (18.8s)

@@ -279,6 +279,22 @@ describe('AC-16 headers, CORS and size limits (NFR-12)', () => {
     }
   });
 
+  it('SEC-17b tightens the CSP (no https: font source, no inline styles) and sets a Permissions-Policy (ZAP 10055, 10063)', async () => {
+    const { api } = await createFixture();
+    for (const path of ['/api/health', '/api/auth/me']) {
+      const res = await api.get(path);
+      const csp = Object.fromEntries((res.get('Content-Security-Policy') ?? '').split(';').map(d => d.trim()).filter(Boolean)
+        .map(d => { const [name, ...values] = d.split(/\s+/); return [name, values.join(' ')]; }));
+      expect(csp['default-src']).toBe("'self'");
+      expect(csp['font-src']).toBe("'self'");
+      expect(csp['style-src']).toBe("'self'");
+      expect(csp['object-src']).toBe("'none'");
+      expect(csp['frame-ancestors']).toBe("'self'");
+      expect(Object.values(csp).join(' ')).not.toMatch(/'unsafe-inline'|https:|\*/);
+      expect(res.get('Permissions-Policy')).toBe('camera=(), microphone=(), geolocation=(), payment=(), usb=()');
+    }
+  });
+
   it('grants no cross-origin access, even for a foreign Origin or preflight', async () => {
     const { api } = await createFixture({ mountRoutes });
     const get = await api.get('/api/health').set('Origin', 'https://evil.example');
@@ -330,6 +346,7 @@ describe('route matrix (SEC-06): every route is accounted for', () => {
       'GET /api/teams/:teamId': 'protected',
       'POST /api/teams/:teamId/milestones': 'protected',
       'GET /api/milestones/:milestoneId': 'protected',
+      'GET /api/search': 'protected',
       'PATCH /api/milestones/:milestoneId': 'protected',
       'POST /api/milestones/:milestoneId/close': 'protected',
       'POST /api/milestones/:milestoneId/submission': 'protected',

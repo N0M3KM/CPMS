@@ -42,7 +42,7 @@ describe('F-09 patch body (BR-03, strict schema)', () => {
 describe('F-09 deadline boundary (AC-57)', () => {
   function stubPrisma(updated = 1) {
     const updateMany = vi.fn().mockResolvedValue({ count: updated });
-    const findUniqueOrThrow = vi.fn().mockResolvedValue({ id: MILESTONE });
+    const findUniqueOrThrow = vi.fn().mockResolvedValue({ id: MILESTONE, dueAt: NOW, gracePeriodMinutes: 0 });
     return { prisma: { milestone: { updateMany, findUniqueOrThrow, findFirst: vi.fn() } } as unknown as PrismaClient, updateMany };
   }
 

@@ -1,5 +1,6 @@
 import { Prisma, type PrismaClient } from '@prisma/client';
 import { assertMilestoneOpen, lockMilestone } from '../domain/closed.js';
+import { submissionClosesAt } from '../domain/deadline.js';
 import type { Clock } from '../platform/clock.js';
 import { AppError } from '../platform/errors.js';
 import type { Principal } from '../security/principal.js';
@@ -37,6 +38,7 @@ export async function reviseWork(
         where: { id: milestoneId },
         select: {
           dueAt: true,
+          gracePeriodMinutes: true,
           closedAt: true,
           submissions: { orderBy: { revisionNo: 'desc' }, take: 1, select: { revisionNo: true } },
         },
@@ -44,7 +46,7 @@ export async function reviseWork(
       const latest = milestone.submissions[0];
       if (!latest) throw AppError.conflict('NO_SUBMISSION', 'Submit the first version before revising.');
       assertMilestoneOpen(milestone);
-      assertBeforeDeadline(milestone.dueAt, now);
+      assertBeforeDeadline(submissionClosesAt(milestone), now);
       assertRevisionAllowed(latest.revisionNo);
       const row = await tx.submission.create({
         data: {
