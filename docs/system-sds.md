@@ -2,6 +2,8 @@
 
 ## Final Sprint 3 design addendum (2026-12-02)
 
+F-13 adds the shared client visual system and responsive layouts for the complete screen inventory in its [contract](sprints/sprint-3/F-13-ui-refresh.md). Use existing React/TypeScript/Router and CSS variables/modules; agree labelled visual references before implementation. It adds no endpoint, permission, database migration or domain rule. Preserve route behavior, server-derived identity, accessible workflow states and the shared cutoff calculation. F-11 continues to own Progress board data and reporting; F-13 styles and integrates its interface. Version addition: F-13 requested 2026-12-02, design/implementation pending.
+
 This user-requested revision adds the final design targets to the baseline below. Reconcile the complete SDS with released Sprint 2/CR-01 before embedding it in the final PDF; do not describe planned F-11 as deployed. Exact reviewed source versions are in the [Sprint 3 plan](sprints/sprint-3/plan.md).
 
 - F-11 adds authenticated GET /api/progress for both roles, a Progress navigation page, scoped team rows and report totals. Apply session-derived team scope in the database before aggregation. Count every scoped milestone once using the newest revision and shared status helper. No search-window cap and no new F-11 tables/migration. DTO/error shapes and query rejection are defined in the [contract](sprints/sprint-3/F-11-progress-board.md).

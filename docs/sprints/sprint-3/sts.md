@@ -1,6 +1,6 @@
 # CPMS Sprint 3 Software Test Specification and Definition of Done
 
-**Version:** 1.4 (final-delivery documentation revision for review, 2026-12-02)
+**Version:** 1.5 (F-13 UI refresh specification for review, 2026-12-02)
 
 
 **Approval status:** user requested this documentation revision. F-12 has historical local verification and staging integration. F-11 implementation approval and final integrated acceptance remain pending. The final-delivery section below governs final completion; earlier Deliverable 2 status tables are historical.
@@ -10,6 +10,7 @@
 
 | Version | Date | Change |
 |---|---|---|
+| 1.5 | 2026-12-02 | Add F-13 AC/TEST-105 to 110; execution remains incomplete. |
 | 1.4 | 2026-12-02 | Add final F-11 integration/browser/security checks and final release DoD. Preserve earlier results as historical; no final pass claimed. |
 | 1.3 proposed | 2026-11-28 | Added planned TEST-99 for CR-01 shared status. |
 | 1.2 | 2026-11-26 | Recorded local green results for F-12 on 1679d54. Staging and deployment remain open. |
@@ -161,3 +162,18 @@ Run final typecheck/build, unit/API/DB suite, browser journeys, dependency audit
 | Submission | One self-contained final PDF with Parts A-E and complete appendices; joint video link and timestamps; no secrets | OPEN |
 
 See [final delivery](../../final-delivery.md) for the evidence matrix and PDF contents. Editing this document does not close a gate.
+
+### F-13 UI refresh verification
+
+These are planned test targets for the [F-13 contract](F-13-ui-refresh.md). All final results are INCOMPLETE. Add the new feature to the final Product DoD: all F-01 to F-13 and approved changes must be accounted for.
+
+| Test / AC | Level and proposed file/record | Action and assertions | Final result |
+|---|---|---|---|
+| TEST-105 / AC-105 | E2E, e2e/f13-ui-refresh.spec.ts; screen checklist | Both roles navigate Home/Search/Progress/team/milestone; every contract screen uses reviewed components with working links/actions | INCOMPLETE |
+| TEST-106 / AC-106 | Browser + manual, same spec and UI review record | Inspect every screen at widths 360/768/1440 and 200% zoom; no overlap/page overflow; labelled scrollable tables permitted | INCOMPLETE |
+| TEST-107 / AC-107 | Browser/manual + contrast calculation | Keyboard through workflows; labels/headings/focus/announcements and retained invalid inputs; text contrast >=4.5:1; meaning without color | INCOMPLETE |
+| TEST-108 / AC-108 | E2E, same spec | Exercise loading/empty/success; intercept expected errors/401; retry works; pending prevents duplicate request; sign-out failure recoverable | INCOMPLETE |
+| TEST-109 / AC-109 | Existing API/DB/E2E regression plus same spec | Repeat create/submit/reload/revise/review/grade/edit/close/progress/search; assert cutoff/history/counts/cap and API role/ownership denial | INCOMPLETE |
+| TEST-110 / AC-110 | Final evidence + independent UAT record | All screen rows and both roles covered with versioned results/screenshots; external tester retests affected journeys; failures/skips disclosed | INCOMPLETE |
+
+Presentation-only changes need useful browser/visual checks; meaningful rule changes still require root TDD evidence. Keep existing API assertions enabled. Review visual references and record the agreed design before implementation; no mockup is claimed approved here.

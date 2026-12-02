@@ -1,6 +1,6 @@
 # Sprint 3 Plan — Progress Visibility and Product Hardening
 
-**Version:** 1.3 (final-delivery documentation revision for review, 2026-12-02)
+**Version:** 1.4 (F-13 UI refresh added for review, 2026-12-02)
 **Product:** CPMS, Theme 6  
 **Team:** Drarun Yookphan (67070501016), Jinnakan Chaviengpob (67070501010)  
 **Related:** [Three-sprint plan](../plan.md) · [Feature inventory](../../features.md) · [SRS](../../srs.md) · [System SDS](../../system-sds.md) · [Traceability](../../traceability.md)
@@ -9,6 +9,7 @@
 
 | Version | Date | Change |
 |---|---|---|
+| 1.4 | 2026-12-02 | User requested missing F-13 UI refresh. Add its contract, requirement and verification scope; retain F-11 for Progress board and reports. |
 | 1.3 | 2026-12-02 | User requested final-delivery documentation. Require F-11 implementation, CR-01 integration, final verification and Parts A-E evidence. Preserve separate implementation/release gates. |
 | 1.2 | 2026-11-26 | Authorize the local F-12 increment and verification. Add AC-96 for the scan cap and AC-97 for the browser journey. F-11 stays contract-only. |
 | 1.1 | 2026-11-25 | Proposed F-11 and F-12 contracts and STS. Targeted F-12 for Deliverable 2 and planned remaining work through 13 December. |
@@ -16,7 +17,7 @@
 
 ## Goal and scope
 
-Complete F-11 and F-12, integrate the accepted Sprint 1/2 and Lab 7 behavior, verify and release the whole product. This request authorizes documentation updates. Implementation still follows the approval gates in AGENTS.md. Contracts: [F-11](F-11-progress-board.md), [F-12](F-12-search-filter.md); acceptance: [STS](sts.md); final submission: [final delivery](../../final-delivery.md).
+Complete F-11, F-12 and the user-requested F-13 UI refresh, integrate the accepted Sprint 1/2 and Lab 7 behavior, verify and release the whole product. This request authorizes documentation updates. Implementation still follows the approval gates in AGENTS.md. Contracts: [F-11](F-11-progress-board.md), [F-12](F-12-search-filter.md), [F-13](F-13-ui-refresh.md); acceptance: [STS](sts.md); final submission: [final delivery](../../final-delivery.md).
 
 Reviewed baseline: remote sprint-3-staging at 4de11b41ecd17591cd4a3bacb68211b1d8948967. It contains F-12 but no F-11. The reviewed main release 35a5b1bd78447f549f6e1df26faa7df7e1d9659e includes seven newer commits and released CR-01 grace periods. Reconcile that accepted release into Sprint 3 through the repository review process before feature integration. These are historical reference versions, not a submitted final release.
 
@@ -24,6 +25,7 @@ Reviewed baseline: remote sprint-3-staging at 4de11b41ecd17591cd4a3bacb68211b1d8
 |---|---|---|---|
 | F-11 Progress board and reports | FR-11 | Team and milestone status views and useful summaries within authorized scope. | F-07 scoped views and progress; Sprint 2 milestone and revision semantics. |
 | F-12 Search and filter | FR-12, BR-06, BR-11 | Search permitted milestone titles; filter by status and team; paginate the documented bounded window. | F-07 scope; F-08/09; released CR-01 cutoff. |
+| F-13 Application UI refresh | FR-13 (user-requested addition), NFR-04 | Consistent responsive UI across all Student/Supervisor screens, accessible interactions and complete workflow states. | Existing F-01 to F-12 behavior and released CR-01; F-11 for final integration. |
 | Integration and hardening | Applicable FR, BR and NFR | Resolve defects, improve failure handling and usability, run regression and demonstrate release readiness. | Integrated Sprint 1 and 2 increments; UAT and maintenance results. |
 
 ## Work packages and integration
@@ -37,7 +39,7 @@ Reviewed baseline: remote sprint-3-staging at 4de11b41ecd17591cd4a3bacb68211b1d8
 
 Plan unit and API/database checks for status calculations, report accuracy, search/filter combinations, empty results, pagination and cross-team leakage including counts. Include Student and Supervisor browser journeys, accessibility checks, Sprint 1 and 2 regression, and applicable NFR-01 to NFR-12 security and performance checks. Record actual commands, results, tested commits, CI runs and defect status; detailed AC and test IDs are in the revised contracts and STS.
 
-The [final STS additions](sts.md#final-delivery-acceptance-2026-12-02) now define those AC/test mappings. F-11 is required for final completion even though it was deferred for Deliverable 2. No F-13/UI redesign is added by this revision; final usability checks apply to required workflows.
+The [final STS additions](sts.md#final-delivery-acceptance-2026-12-02) define those AC/test mappings. F-11 remains required despite its Deliverable 2 deferral. F-13 now adds AC/TEST-105 to 110 for the complete UI refresh; review its screen inventory and visual references before implementation. F-11 and F-13 remain distinct feature contracts.
 
 For Deliverable 2, record Sprint 3 contracts and actual working progress, a bounded remaining-work list and the deployed integrated release candidate. Final completion requires all planned features integrated and peer reviewed on `sprint-3-staging`, relevant passing checks, UAT re-tests and known limitations, an accepted release from `main`, deployment evidence, and final report/demo evidence. Follow [AGENTS.md](../../../AGENTS.md).
 
@@ -55,6 +57,7 @@ For Deliverable 2, record Sprint 3 contracts and actual working progress, a boun
 | Reconcile released main/CR-01 with Sprint 3 | Drarun | Jinnakan | 2026-12-03 | Open |
 | F-11 API, board and tests | Drarun | Jinnakan | 2026-12-05 | Incomplete; approval before implementation |
 | F-12 regression, access, accessibility and timing | Jinnakan | Drarun | 2026-12-06 | Historical pass; final results pending |
+| F-13 visual references, UI refresh and cross-feature regression | Drarun (proposed) | Jinnakan (proposed) | Replan against Dec 13 deadline before implementation | Contract only; design and implementation approval pending |
 | Defect fixes and independent UAT/re-tests | Both; external tester identified in records | Teammate plus independent tester | 2026-12-09 | Pending |
 | Final regression, release and deployment proof | Both | Peer reviewer | 2026-12-10 | Pending |
 | Self-contained PDF and joint demonstration video | Both | Both cross-check content | 2026-12-12 | Pending |

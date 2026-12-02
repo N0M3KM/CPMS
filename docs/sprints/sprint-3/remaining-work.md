@@ -12,6 +12,7 @@ Version 1.0, 2026-12-02. Documentation revision requested by the user. Targets a
 | S3-06 | Final regression, security, NFR measurements and DoD | Both | Dec 10 | OPEN: record final commands/counts/skips and compare results to targets |
 | S3-07 | Release, GCP version, durable data and clean setup | Both | Dec 10 | OPEN: reviewed main release, tag/commit, pipeline evidence, authenticated retrieval before/after redeploy |
 | S3-08 | Final PDF and joint demonstration video | Both | Dec 12 | OPEN: compile Parts A-E, full appendices, page navigation, contribution/AI statement, video link/timestamps |
+| S3-09 | F-13 UI refresh across all role screens | Drarun; Jinnakan reviews (proposed) | Replan before implementation against Dec 13 deadline | CONTRACT ONLY: agree visual references, approve scope, implement on feature/13-ui-refresh, verify TEST-105 to 110 and independent retests |
 
 ## Limitations and debt to carry into the final register
 

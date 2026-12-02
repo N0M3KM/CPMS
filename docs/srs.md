@@ -2,6 +2,10 @@
 
 ## Final-delivery reconciliation addendum (2026-12-02)
 
+### User-requested scope addition: FR-13
+
+**FR-13:** Students and Supervisors use a consistent, responsive and accessible interface across all existing workflows: login/session, role homes, team/milestone detail, create/submit/revise, feedback/grades, edit/close, Progress and Search. Required loading/empty/error/success states and existing domain/permission rules are preserved. Owner feature: [F-13 UI refresh](sprints/sprint-3/F-13-ui-refresh.md), Sprint 3, AC/TEST-105 to 110. NFR-04 applies. User requested this addition on 2026-12-02; design approval, implementation and acceptance remain pending. This is additional user scope rather than a requirement inferred from the course rubric. Existing requirement IDs remain stable.
+
 User-requested documentation revision: the baseline below must be reconciled with released Sprint 2 and CR-01 behavior before final publication. The reviewed Sprint 3 plan identifies exact source versions. F-11/FR-11 remains required for final delivery; its earlier deferral applied only to Deliverable 2. F-12 searches milestone titles with status/team filtering and the explicitly documented window, rather than all entity types. Revised contracts: [F-11](sprints/sprint-3/F-11-progress-board.md), [F-12](sprints/sprint-3/F-12-search-filter.md).
 
 Final cutoff policy follows released CR-01: persisted gracePeriodMinutes is 0, 15, 30 or 60 (default 0), fixed at creation. submissionClosesAt is dueAt plus grace minutes. First submissions and revisions are accepted through the cutoff inclusive while open; an open unsubmitted milestone is OVERDUE only afterward. Closed and current-revision status precedence still applies. F-11 and F-12 must use the same helper as submission enforcement and detail views. Preserve the released BR-01/08 revision policy, BR-09 lifecycle and BR-10 grade policy when reconciling the older text below.

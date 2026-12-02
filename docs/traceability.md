@@ -2,6 +2,12 @@
 
 ## Final-delivery revision (2026-12-02)
 
+| Added requirement | Feature / sprint | AC | Planned verification | Final result |
+|---|---|---|---|---|
+| FR-13; NFR-04; regression of FR-01 to FR-12 | F-13 UI refresh / 3 | AC-105 to 110 | TEST-105 to 110; screen checklist, browser/viewport/accessibility checks and independent UAT; actual files/version pending | INCOMPLETE |
+
+Version addition (2026-12-02): user requested missing F-13. F-11 retains its Progress board and reports scope. Add the row above to the final matrix; preserve all earlier IDs.
+
 This file's original table below is a historical planning map. The user-requested [final-delivery ledger](final-delivery.md#final-requirement-to-verification-ledger) extends it to every FR-01 to FR-12, BR-01 to BR-11 and NFR-01 to NFR-12, including released CR-01. Final execution results remain INCOMPLETE until an actual test/file or measurement, outcome and assessed commit are recorded. The [Sprint 3 STS](sprints/sprint-3/sts.md#final-delivery-acceptance-2026-12-02) maps F-11 AC/TEST-73 to 78 and 102 to 104, and F-12 AC/TEST-79 to 86, 96, 97 and 99. This revision supersedes the old coverage-gap statement that later features have no contracts.
 
 Version history addition: 2026-12-02, final assessment coverage and evidence fields added; no historical or final passing results invented. Confirm the released Sprint 2/CR-01 contracts against the remote baseline before assembling the final PDF.

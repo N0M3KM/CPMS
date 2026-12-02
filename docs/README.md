@@ -27,6 +27,8 @@ Status words: planned, in progress, implemented, tested, accepted. Nothing is ma
 
 ## Sprint 3 and final delivery
 
+- [F-13 Application UI refresh](sprints/sprint-3/F-13-ui-refresh.md): whole-interface screen inventory, responsive/accessibility requirements and AC/TEST-105 to 110. Added at the user's request on 2026-12-02; implementation pending. F-11 remains Progress board and reports.
+
 - [Sprint 3 plan](sprints/sprint-3/plan.md), [F-11 progress board/report contract](sprints/sprint-3/F-11-progress-board.md) and [F-12 search/filter contract](sprints/sprint-3/F-12-search-filter.md).
 - [Sprint 3 STS and final DoD](sprints/sprint-3/sts.md); [remaining work](sprints/sprint-3/remaining-work.md).
 - [Final-delivery record](final-delivery.md): final-assessment Parts A-E, submission checklist, complete FR/BR/NFR verification targets and evidence fields.
