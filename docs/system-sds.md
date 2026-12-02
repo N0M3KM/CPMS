@@ -1,12 +1,29 @@
 # CPMS System-Level Software Design Specification (Part C)
 
-**Version:** 3.1 proposed (Lab 7 CR-01, 2026-11-28)
+**Version:** 3.2 (PR #72 review revision, 2026-12-02)
+
+## Final Sprint 3 design addendum (2026-12-02)
+
+F-13 adds the shared client visual system and responsive layouts for the complete screen inventory in its [contract](sprints/sprint-3/F-13-ui-refresh.md). Use existing React/TypeScript/Router and CSS variables/modules; agree labelled visual references before implementation. It adds no endpoint, permission, database migration or domain rule. Preserve route behavior, server-derived identity, accessible workflow states and the shared cutoff calculation. F-11 continues to own Progress board data and reporting; F-13 styles and integrates its interface. Version addition: F-13 requested 2026-12-02, design/implementation pending.
+
+This proposed revision adds the final design targets to the baseline below. Reconcile the complete SDS with released Sprint 2/CR-01 before embedding it in the final PDF; do not describe planned F-11 as deployed. Exact reviewed source versions are in the [Sprint 3 plan](sprints/sprint-3/plan.md).
+
+- F-11 adds authenticated GET /api/progress for both roles, a Progress navigation page, scoped team rows and report totals. Apply session-derived team scope in the database before aggregation. Count every scoped milestone once using the newest revision and shared status helper. No search-window cap and no new F-11 tables/migration. DTO/error shapes and query rejection are defined in the [contract](sprints/sprint-3/F-11-progress-board.md).
+- F-12 GET /api/search matches milestone titles only, filters by computed status/team, and pages within its documented 1,000-row window. Scope precedes filtering/counting/paging; no foreign counts. See its [contract](sprints/sprint-3/F-12-search-filter.md).
+- Released CR-01 persists gracePeriodMinutes with default zero and allowed values 0/15/30/60 through an additive migration. Share submissionClosesAt calculation across writes, detail, board and search. Use the server clock and strict greater-than cutoff for overdue; never let a client-provided identity/role determine scope.
+- Both read endpoints use whitelist DTOs, no-store and backend authentication. Anonymous/expired/revoked sessions return 401; both roles may read their scope. Existing write-role denials and uniform foreign/missing 404 remain required.
+- Release the reviewed final commit on main and deploy the same version with durable PostgreSQL; record image/revision/version and persisted retrieval before/after redeploy. Keep secrets in environment/private handoff and placeholders in examples.
+
+Version history addition: 2026-12-02, final board/search/cutoff/access/deployment targets added for review; final verification and complete-document reconciliation remain open in [final delivery](final-delivery.md).
+
+
 **Related:** [SRS](srs.md) · [Architecture plan](architecture.md) · [Sprint 1 plan](sprints/sprint-1/plan.md) · [Sprint 2 plan](sprints/sprint-2/plan.md) · [Sprint 3 plan](sprints/sprint-3/plan.md) · [AGENTS.md](../AGENTS.md)
 
 ## Version history
 
 | Version | Date | Change |
 |---|---|---|
+| 3.2 | 2026-12-02 | Address PR #72 review: F-13 optional pending design/schedule; clarify decision records. |
 | 3.1 proposed | 2026-11-28 | CR-01 adds persisted grace minutes, the computed cutoff and its use in scoped views. |
 | 3.0 | 2026-11-25 | Data model gains `Submission.revisionNo`, `Milestone.closedAt` and `Grade`; status gains CLOSED; API and role matrix gain revisions, edit, close, grade and search routes. Design for F-08 to F-12; items are planned until built and verified. |
 | 2.1 | 2026-11-07 | Status updated after Sprint 1 implementation; no requirement, rule or acceptance-criteria change. |
@@ -211,3 +228,7 @@ All config comes from the environment. `.env.example` holds placeholders only an
 ## 8. Deployment plan (Lab 5, not Deliverable 1)
 
 One container with Express serving the built client. Cloud Run runs it, Cloud SQL provides PostgreSQL, Secret Manager holds secrets, configuration stays in environment variables. CI runs build, tests and security checks on PRs and blocks failures, then a pipeline deploys accepted releases from `main`. Data must survive restart and redeploy, which the managed database provides. The app is built to be Docker-ready; no cloud command is run now.
+
+## F-13 proposal status and provenance
+
+F-13 provenance: UI improvement proposal discussed in the Codex chat on 2026-12-02. The clarification was "No one requests. I want to improve the UI." No named stakeholder request or public design/schedule approval is claimed. F-13 is optional stretch work, outside the required final DoD and verification ledger until design and schedule are approved. The reviewable public record is PR #72; future acceptance must name the approver, date, visual references and schedule decision.

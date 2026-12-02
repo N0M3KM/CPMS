@@ -1,15 +1,18 @@
 # CPMS Sprint 3 Software Test Specification and Definition of Done
 
-**Version:** 1.3 proposed (Lab 7 CR-01)
+**Version:** 1.6 (PR #72 review revision, 2026-12-02)
 
 
-**Approval status:** F-12 local implementation and verification authorized on 2026-11-26. Peer review and release acceptance are pending. F-11 remains scoped for later implementation.
+**Approval status:** user requested this documentation revision. F-12 has historical local verification and staging integration. F-11 implementation approval and final integrated acceptance remain pending. The final-delivery section below governs final completion; earlier Deliverable 2 status tables are historical.
 **Related:** [Sprint 3 plan](plan.md) · [F-11 contract](F-11-progress-board.md) · [F-12 contract](F-12-search-filter.md) · [Sprint 1 STS](../sprint-1/sts.md) · [Traceability](../../traceability.md) · [Security test plan](../../security-test-plan.md)
 
 ## Version history
 
 | Version | Date | Change |
 |---|---|---|
+| 1.6 | 2026-12-02 | F-13 optional/stretch outside final gate until design/schedule approval; clarify provenance and review records. |
+| 1.5 | 2026-12-02 | Add F-13 AC/TEST-105 to 110; execution remains incomplete. |
+| 1.4 | 2026-12-02 | Add final F-11 integration/browser/security checks and final release DoD. Preserve earlier results as historical; no final pass claimed. |
 | 1.3 proposed | 2026-11-28 | Added planned TEST-99 for CR-01 shared status. |
 | 1.2 | 2026-11-26 | Recorded local green results for F-12 on 1679d54. Staging and deployment remain open. |
 | 1.1 | 2026-11-26 | Added TEST-96 for the bounded search window and TEST-97 for the browser workflow. Resolved provisional F-11 test inputs. |
@@ -17,9 +20,11 @@
 
 ## Software Test Specification
 
+Historical evidence links below belong to the reviewed remote baseline. If an evidence file is absent in this older local checkout, use the immutable [Sprint 3 evidence directory](https://github.com/N0M3KM/CPMS/tree/4de11b41ecd17591cd4a3bacb68211b1d8948967/docs/sprints/sprint-3/evidence). Do not infer a local or final pass from a missing file.
+
 Test IDs are stable identifiers. `TEST-nn` verifies `AC-nn`. Levels: unit, API (Vitest and Supertest on a separate test DB), DB integration, E2E (Playwright), manual. F-12 verification files are `server/tests/search-policy.test.ts`, `server/tests/search-db.test.ts` and `e2e/f12-search.spec.ts`. Update execution status only from versioned evidence.
 
-The Status column is the only place that says whether a row has been run. Allowed values: `planned, not implemented` (no test code and no feature code exist), `planned` (written here, not yet run), `red` (run, fails for the intended reason, output saved), `green` (run and passing, output saved). Version 1.0 records the planned tests. Version 1.2 records local results. Local results and the tested commit are in [F-12 green evidence](evidence/F-12-green.txt). The [red evidence](evidence/F-12-red.txt) records the test-first failures.
+The historical Status column says whether a row had been run at that checkpoint. Allowed values: `planned, not implemented` (no test code and no feature code existed), `planned` (specified, not yet run), `red` (intended failure recorded), `green` (passing output recorded). Version 1.0 records planned tests; version 1.2 records local results. The immutable [F-12 green evidence](https://github.com/N0M3KM/CPMS/blob/4de11b41ecd17591cd4a3bacb68211b1d8948967/docs/sprints/sprint-3/evidence/F-12-green.txt) identifies the historical tested commit. The [red evidence](https://github.com/N0M3KM/CPMS/blob/4de11b41ecd17591cd4a3bacb68211b1d8948967/docs/sprints/sprint-3/evidence/F-12-red.txt) records test-first failures. Final-result rows below remain INCOMPLETE until rerun and evidenced.
 
 ### Seed data used
 
@@ -115,3 +120,61 @@ Starting rows from the Deliverable 2 plan. Adjust them to what actually happened
 | UAT re-tests (Lab 6 findings, partner re-test of CF-01) | pending partner | Run cases, record in the register | Both | 2026-12-09 |
 | Regression, security suite and dependency audit on the final commit | to be run on the final tag | Re-run on the final tag, record counts | Both | 2026-12-10 |
 | Final video, README, clean-clone check, final release tag | not started | Record video, clean-clone run, tag | Both | 2026-12-12 |
+
+## Final-delivery acceptance (2026-12-02)
+
+This section supersedes the Deliverable 2 completion rules for final delivery. All final execution statuses are **INCOMPLETE** until evidence identifies the assessed commit. Earlier green rows describe historical runs only. Keep AC/TEST-73 to 86, 96, 97 and 99 stable. AC/TEST-98, 100 and 101 belong to CR-01; new IDs begin at 102.
+
+### Revised and additional tests
+
+| Test / AC | Level and proposed file | Fixture/action | Required assertions | Final result |
+|---|---|---|---|---|
+| TEST-73 / AC-73 | API/DB, progress-db.test.ts | Sign in S1 then S2; request /api/progress | S1 has Teams A/B only; S2 has C only; all five status counters present | INCOMPLETE |
+| TEST-74 / AC-74 | API/DB, progress-db.test.ts | Sign in A1 then B1 | Only own-team row; no foreign identifiers or counts | INCOMPLETE |
+| TEST-75 / AC-75 | Unit + API/DB, progress-policy.test.ts and progress-db.test.ts | Mixed statuses; more than 1,000 scoped milestones | Each milestone counted once; team totals equal five counters; summary equals sum of rows; no search cap | INCOMPLETE |
+| TEST-76 / AC-76 | Unit + API/DB, same files | Fixed clock, current revision, closed/past-due states | REVIEWED > SUBMITTED > CLOSED > OVERDUE > NOT_SUBMITTED; latest revision controls feedback status; use CR-01 cutoff | INCOMPLETE |
+| TEST-77 / AC-77 | API/DB, progress-db.test.ts | Student with no team; supervisor with none; team with zero milestones | 200; empty collection/zero totals or zero-valued team row; no error | INCOMPLETE |
+| TEST-78 / AC-78 | API/DB, progress-db.test.ts | Create, submit, review and close foreign milestones between reads | Caller-visible board and totals unchanged; no foreign ID/name/count | INCOMPLETE |
+| TEST-99 / AC-99 | API/DB, search-db.test.ts | Grace 0/15/30/60; at dueAt, cutoff, cutoff+1 ms; foreign fixture | Open unsubmitted row stays NOT_SUBMITTED through cutoff then OVERDUE; scope/order/cap retained | INCOMPLETE |
+| TEST-102 / AC-102 | API/DB + deployed acceptance, progress-db.test.ts | Same cutoff fixtures; close/revise/review/extend then reread; restart app with persistent DB | Board agrees with detail/search; current records/counts survive restart for fixed clock; deployment record identifies before/after revisions | INCOMPLETE |
+| TEST-103 / AC-103 | E2E, e2e/f11-progress.spec.ts; manual contrast | Student and supervisor navigation; intercept read failure/401; keyboard | Correct rows/totals and team links; loading/empty/retry/sign-in states; labelled text counts; contrast >=4.5:1 | INCOMPLETE |
+| TEST-104 / AC-104 | API/DB + security matrix, progress-db.test.ts | Missing/expired/revoked cookie; invalid/repeated params; authenticated successful reads | 401 before 400; strict DTO/error fields; no-store; no SQL/stack/hash/session; protected route matrix includes GET /api/progress | INCOMPLETE |
+
+Proposed files above are test targets, not claims they exist. TEST-76's old dueAt equality fixture remains valid at zero grace; test nonzero grace through TEST-102. Run TEST-79 to 86, 96 and 97 against the final integrated version as well; retained historical green statuses do not replace these results.
+
+### TDD and regression evidence
+
+For F-11 domain/access rules and accepted defect fixes, record tests failing for the intended reason before implementation, then passing without weakened assertions. Record red/green commands, commits and excerpts. Rerun after review fixes. Include both a cross-feature/domain assertion and an access assertion in the final PDF. Never reconstruct an unobserved red run as original evidence.
+
+Run final typecheck/build, unit/API/DB suite, browser journeys, dependency audit and Docker/CI checks on the assessed candidate. Record passed/failed/skipped counts, skip reasons, exact commands and environment. Use a separate test database. Destructive reset/seed operations still require the exact-command approval required by AGENTS.md. Review scripts before running them.
+
+### Final Definition of Done
+
+| Gate | Evidence needed | Status |
+|---|---|---|
+| Product | F-01 to F-12 including F-11 and approved changes behave as contracted; all required ACs verified | OPEN |
+| Security and persistence | Both roles, anonymous/expired sessions, forbidden writes, foreign reads/writes, current-revision rules and post-redeploy retrieval | OPEN |
+| Requirements | Final SRS/inventory/SDS/contracts/STS and every FR/BR/important NFR mapped to actual result/version | OPEN |
+| Regression and NFRs | Final build/test/CI outputs, meaningful enabled assertions, NFR-04 contrast, NFR-05 local timing, NFR-12 audit | OPEN |
+| Independent acceptance | Named external tester; relevant Lab 6 cases rerun after changes; expected/actual/version and findings recorded | OPEN |
+| Defects and debt | Critical accepted defects resolved; all remaining items have severity/impact, owner, next action and retest version | OPEN |
+| Review and release | Substantive teammate reviews, staging integration, reviewed release PR to main, immutable tag/commit | OPEN |
+| Deployment and handoff | Same main commit on GCP, pipeline/revision/version records, smoke/acceptance and durable-data checks, clean setup instructions | OPEN |
+| Submission | One self-contained final PDF with Parts A-E and complete appendices; joint video link and timestamps; no secrets | OPEN |
+
+See [final delivery](../../final-delivery.md) for the evidence matrix and PDF contents. Editing this document does not close a gate.
+
+### F-13 UI refresh verification
+
+These are planned test targets for the [F-13 contract](F-13-ui-refresh.md). These optional test targets are outside the required final Product DoD and execution ledger until F-13 design and schedule are approved. Required final scope remains F-01 to F-12 plus approved changes. No F-13 absence blocks that gate.
+
+| Test / AC | Level and proposed file/record | Action and assertions | Final result |
+|---|---|---|---|
+| TEST-105 / AC-105 | E2E, e2e/f13-ui-refresh.spec.ts; screen checklist | Both roles navigate Home/Search/Progress/team/milestone; every contract screen uses reviewed components with working links/actions | INCOMPLETE |
+| TEST-106 / AC-106 | Browser + manual, same spec and UI review record | Inspect every screen at widths 360/768/1440 and 200% zoom; no overlap/page overflow; labelled scrollable tables permitted | INCOMPLETE |
+| TEST-107 / AC-107 | Browser/manual + contrast calculation | Keyboard through workflows; labels/headings/focus/announcements and retained invalid inputs; text contrast >=4.5:1; meaning without color | INCOMPLETE |
+| TEST-108 / AC-108 | E2E, same spec | Exercise loading/empty/success; intercept expected errors/401; retry works; pending prevents duplicate request; sign-out failure recoverable | INCOMPLETE |
+| TEST-109 / AC-109 | Existing API/DB/E2E regression plus same spec | Repeat create/submit/reload/revise/review/grade/edit/close/progress/search; assert cutoff/history/counts/cap and API role/ownership denial | INCOMPLETE |
+| TEST-110 / AC-110 | Final evidence + independent UAT record | All screen rows and both roles covered with versioned results/screenshots; external tester retests affected journeys; failures/skips disclosed | INCOMPLETE |
+
+Presentation-only changes need useful browser/visual checks; meaningful rule changes still require root TDD evidence. Keep existing API assertions enabled. Review visual references and record the agreed design before implementation; no mockup is claimed approved here.

@@ -3,7 +3,9 @@
 **Owner:** Drarun 1016 · **Reviewer:** Jinnakan 1010 · **Requirements:** FR-12, BR-06, BR-11 (new), NFR-01, NFR-03, NFR-11 · **Depends on:** F-07, F-08 and F-09 (Sprint 2)
 
 
-**Approval status:** local implementation and verification authorized on 2026-11-26. Peer review, release acceptance and instructor or TA confirmation are pending.
+**Version:** 1.3 (final-delivery revision for review, 2026-12-02)
+
+**Approval status:** local implementation was authorized on 2026-11-26; PR #67 merged into Sprint 3 staging. Proposal covers this documentation revision. Final acceptance, direct feature peer-review evidence and instructor or TA confirmation remain to be recorded. Historical results do not establish final acceptance.
 
 ## Behavior and workflow
 
@@ -90,7 +92,7 @@ No new entities, columns, migrations or indexes. Read queries only. The plan pro
 - **AC-86:** Unauthenticated 401. No stack or SQL in errors (NFR-03).
 
 - **AC-96:** The first 1,000 scoped, title-matching milestones in due date and ID order are the search window. Status, totals and paging use that window. The 1,001st row remains outside it.
-- **AC-97:**** A signed-in student or supervisor can search, filter, page and open permitted milestones in the browser. Zero matches show an empty state. The browser shows a recoverable error with retry and redirects on session expiry.
+- **AC-97:** A signed-in student or supervisor can search, filter, page and open permitted milestones in the browser. Zero matches show an empty state. The browser shows a recoverable error with retry and redirects on session expiry.
 - **AC-99:** Search uses the same cutoff-aware status as milestone detail. An open unsubmitted milestone stays `NOT_SUBMITTED` through the cutoff and becomes `OVERDUE` afterward. Scope, ordering and scan cap still apply.
 
 ### No change needed
@@ -100,12 +102,27 @@ No new entities, columns, migrations or indexes. Read queries only. The plan pro
 - No change to authentication, sessions, the error envelope, the uniform 404 or the role matrix beyond one new route line, `GET /api/search`, marked `protected` in the route matrix test.
 - No new permission: a Student and a Supervisor see exactly the milestones they could already open one by one.
 
-Tests: TEST-79 to TEST-86 and TEST-96 to TEST-97 in the [STS](sts.md). Red and green evidence for the scope and validation tests is saved as `F-12-red.txt` and `F-12-green.txt`.
+Tests: TEST-79 to TEST-86, TEST-96 to TEST-97 and TEST-99 in the [STS](sts.md). Historical red/green records concern feature commit 1679d54; collect final results on the integrated release.
+
+## Final-delivery integration and acceptance
+
+Released CR-01 defines `submissionClosesAt = dueAt + gracePeriodMinutes * 60,000 ms`. An open unsubmitted milestone becomes overdue only after the cutoff; equality is on time. Use the shared helper used by submission enforcement and milestone detail. AC-99 must cover all four grace values, dueAt, cutoff equality and 1 ms afterward, foreign-team isolation and agreement with F-11. Sprint 3 commit 4de11b4 lacks this implementation; integrate the accepted main release before claiming compliance. Status computation descriptions above are subject to this cutoff rule.
+
+Verify both-role browser journeys and NFR-04 contrast (4.5:1). Measure NFR-05 typical local seeded API responses against the under-500-ms target, recording method, samples, environment and commit. Deployed timing is supplementary.
+
+Disclose the 1,000-row search window in the UI, final PDF and debt register, including impact and next action. Confirm this bounded interpretation of FR-12/D-21 with the reviewer and instructor or TA where required. If full-dataset search is required, visibly revise AC-96 and BR-11 before implementing and testing that change. Do not label the bounded count unrestricted. This limitation does not excuse incomplete F-11 work.
+
+Final release, independent UAT and evidence obligations: [final delivery](../../final-delivery.md).
 
 ## Version history
 
 | Version | Date | Change |
 |---|---|---|
+| 1.3 | 2026-12-02 | Require final-version verification, released cutoff semantics, TEST-99 and explicit search-cap acceptance; correct AC-97 formatting. |
 | 1.2 proposed | 2026-11-28 | CR-01 adds AC-99 and TEST-99. Integrate PR #67 before CR-01 implementation. |
 | 1.1 | 2026-11-26 | Added cap and browser acceptance criteria AC-96 and AC-97. Preserved endpoint and scope. |
 | 1.0 | 2026-11-25 | Initial contract for Deliverable 2. AC-79 to AC-86. States the in-memory status filter and the 1000-milestone scan cap as limits. |
+
+## Final review record
+
+Owner: Drarun (N0M3KM). Peer reviewer: Jinnakan. Final contract acceptance is pending. Record the reviewer, date, exact contract commit and substantive review URL in the [decision register](decisions.md). Record D-21/D-22 approvals there and update their SRS status cells; no pending decision is approved by this text.
