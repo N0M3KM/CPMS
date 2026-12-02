@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CPMS | F-13 design reference</title>
+<style>
+  :root { color-scheme: light; --text:#17243b; --page:#edf2fa; --surface:#fff; --accent:#184995; --pending:#4e6282; --error:#a02032; --border:#bccce3; --input:#637895; font:100%/1.5 system-ui,sans-serif; color:var(--text); background:var(--page); }
+  *, *::before, *::after { box-sizing:border-box; }
+  body { margin:0; }
+  [hidden] { display:none !important; }
+  a { color:var(--accent); text-underline-offset:3px; }
+  :focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+  h1, h2, h3, p { margin:0; }
+  h1 { font-size:clamp(1.75rem,4vw,2.5rem); line-height:1.12; letter-spacing:-.035em; }
+  h2 { font-size:1.2rem; line-height:1.3; }
+  h3 { font-size:1rem; }
+  .bar { background:var(--surface); border-bottom:1px solid var(--border); }
+  .frame { width:min(100% - 2rem,68rem); margin-inline:auto; }
+  .bar .frame { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem 1.25rem; padding-block:.65rem; }
+  .brand { color:var(--accent); font-weight:800; letter-spacing:.08em; }
+  .label, .muted { color:var(--pending); }
+  nav { display:flex; flex-wrap:wrap; gap:.25rem; }
+  nav a { min-height:44px; display:inline-flex; align-items:center; padding:.35rem .7rem; border-radius:.45rem; font-size:.9rem; font-weight:650; }
+  nav a[aria-current="page"], nav a:hover { background:var(--page); }
+  main { padding-block:clamp(1rem,4vw,3rem); }
+  .stack { display:grid; gap:1rem; }
+  .intro { display:grid; gap:.45rem; margin-bottom:.5rem; }
+  .card { min-width:0; padding:clamp(1rem,3vw,1.5rem); border:1px solid var(--border); border-radius:1rem; background:var(--surface); }
+  .compact { max-width:28rem; margin-inline:auto; }
+  .split { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr); gap:1rem; }
+  .pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
+  .rows { list-style:none; margin:0; padding:0; }
+  .rows li { display:flex; flex-wrap:wrap; align-items:center; gap:.4rem 1rem; justify-content:space-between; border-top:1px solid var(--border); padding:.8rem 0; }
+  .rows li:last-child { padding-bottom:0; }
+  .rows a { font-weight:650; }
+  .badge { display:inline-flex; border-radius:.45rem; background:var(--page); padding:.2rem .6rem; font-size:.875rem; }
+  .metrics { display:flex; flex-wrap:wrap; gap:.5rem 1.25rem; padding:0; margin:0; }
+  .metrics dt { font-size:.9rem; color:var(--pending); }
+  .metrics dd { margin:0; font-size:1.25rem; font-weight:750; }
+  .field { display:grid; gap:.3rem; font-weight:650; }
+  input, select, button { font:inherit; min-height:44px; border-radius:.45rem; padding:.45rem .75rem; }
+  input, select { width:100%; min-width:0; border:1px solid var(--input); background:var(--surface); color:var(--text); }
+  button { border:1px solid var(--accent); color:var(--surface); background:var(--accent); font-weight:650; cursor:pointer; }
+  button:hover { background:var(--text); }
+  .filters { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto; align-items:end; gap:.75rem; }
+  .table-scroll { overflow:auto; }
+  table { width:100%; border-collapse:collapse; white-space:nowrap; }
+  th, td { text-align:left; padding:.7rem; border-bottom:1px solid var(--border); }
+  summary { cursor:pointer; min-height:44px; padding:.55rem 0; color:var(--accent); font-weight:650; }
+  @media (max-width:42rem) { .pair, .split, .filters { grid-template-columns:1fr; } .bar .frame { gap:.25rem; } nav { width:100%; } }
+</style>
+<header class="bar">
+  <div class="frame">
+    <span class="brand">CPMS</span><span class="label">F-13 design reference</span>
+    <nav aria-label="Reference screens">
+      <a href="#signin">Sign in</a><a href="#student">Student</a><a href="#supervisor">Supervisor</a><a href="#milestone">Milestone</a><a href="#search">Search</a><a href="#progress">Progress</a>
+    </nav>
+  </div>
+</header>
+<main class="frame">
+  <section id="signin" class="card compact stack" data-screen aria-labelledby="signin-title">
+    <div class="intro"><h1 id="signin-title" tabindex="-1">Sign in</h1><p class="muted">Course Project Management System</p></div>
+    <form class="stack" id="sample-login">
+      <label class="field">Email <input name="email" type="email" autocomplete="off" placeholder="student@example.test" required></label>
+      <label class="field">Password <input name="password" type="password" autocomplete="off" required></label>
+      <button type="submit">Preview student home</button>
+      <p class="muted">Reference only. Enter sample values.</p>
+    </form>
+  </section>
+  <section id="student" class="stack" data-screen aria-labelledby="student-title" hidden>
+    <div class="intro"><p class="label">Student home</p><h1 id="student-title" tabindex="-1">Team Atlas</h1></div>
+    <div class="split">
+      <article class="card stack"><h2>Milestones</h2><ul class="rows"><li><div><a href="#milestone">Prototype walkthrough</a><p class="muted">Due 8 Dec, 16:00</p></div><span class="badge">Submitted</span></li><li><div><strong>Problem statement</strong><p class="muted">Due 1 Dec, 16:00</p></div><span class="badge">Reviewed</span></li></ul></article>
+      <aside class="card stack"><h2>Team details</h2><div><h3>Supervisor</h3><p>Samira Wong</p></div><div><h3>Members</h3><p>Alex Chen and Nara Lim</p></div></aside>
+    </div>
+  </section>
+  <section id="supervisor" class="stack" data-screen aria-labelledby="supervisor-title" hidden>
+    <div class="intro"><h1 id="supervisor-title" tabindex="-1">Supervisor home</h1><p class="muted">Assigned teams</p></div>
+    <div class="pair">
+      <article class="card stack"><h2><a href="#student">Team Atlas</a></h2><dl class="metrics"><div><dt>Submitted</dt><dd>1</dd></div><div><dt>Reviewed</dt><dd>1</dd></div><div><dt>Overdue</dt><dd>0</dd></div></dl><a href="#milestone">View submitted milestone</a></article>
+      <article class="card stack"><h2>Team Cedar</h2><dl class="metrics"><div><dt>Submitted</dt><dd>0</dd></div><div><dt>Reviewed</dt><dd>1</dd></div><div><dt>Overdue</dt><dd>1</dd></div></dl></article>
+    </div>
+  </section>
+  <section id="milestone" class="stack" data-screen aria-labelledby="milestone-title" hidden>
+    <div class="intro"><a href="#student">Back to Team Atlas</a><h1 id="milestone-title" tabindex="-1">Prototype walkthrough</h1><p><span class="badge">Submitted</span></p></div>
+    <div class="split">
+      <article class="card stack"><h2>Current submission</h2><div><h3>Prototype walkthrough, revision 2</h3><p class="muted">Submitted by Alex Chen</p></div><p>The walkthrough covers the team's revised navigation and milestone flow.</p><details><summary>Version history</summary><ul class="rows"><li>Revision 2 <span class="badge">Current</span></li><li>Revision 1 <span class="badge">Previous</span></li></ul></details></article>
+      <aside class="card stack"><h2>Milestone details</h2><div><h3>Scheduled due</h3><p>8 Dec, 16:00</p></div><div><h3>Submission cutoff</h3><p>8 Dec, 16:15</p></div><div><h3>Feedback</h3><p class="muted">Waiting for review</p></div></aside>
+    </div>
+  </section>
+  <section id="search" class="stack" data-screen aria-labelledby="search-title" hidden>
+    <div class="intro"><h1 id="search-title" tabindex="-1">Search milestones</h1></div>
+    <form id="sample-search" class="card filters" role="search">
+      <label class="field">Milestone title <input name="query" type="search" maxlength="100"></label>
+      <label class="field">Status <select name="status"><option value="">All statuses</option><option>Submitted</option><option>Reviewed</option><option>Overdue</option></select></label>
+      <button type="submit">Search</button>
+    </form>
+    <article class="card stack"><h2>Results</h2><p class="muted" id="result-count" role="status">2 results in the sample data.</p><ul class="rows" id="search-results"><li data-title="prototype walkthrough" data-status="Submitted"><a href="#milestone">Prototype walkthrough</a><span class="badge">Submitted</span></li><li data-title="problem statement" data-status="Reviewed"><strong>Problem statement</strong><span class="badge">Reviewed</span></li></ul><p class="muted">Search covers up to the first 1,000 matching milestones within your team scope.</p></article>
+  </section>
+  <section id="progress" class="stack" data-screen aria-labelledby="progress-title" hidden>
+    <div class="intro"><p class="label">F-11 reference with example counts</p><h1 id="progress-title" tabindex="-1">Progress</h1></div>
+    <div class="card stack"><h2 id="progress-teams">Team summary</h2><div class="table-scroll" tabindex="0" role="region" aria-labelledby="progress-teams"><table><thead><tr><th scope="col">Team</th><th scope="col">Not submitted</th><th scope="col">Submitted</th><th scope="col">Reviewed</th><th scope="col">Overdue</th><th scope="col">Closed</th><th scope="col">Total</th></tr></thead><tbody><tr><th scope="row"><a href="#student">Team Atlas</a></th><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>2</td></tr><tr><th scope="row">Team Cedar</th><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>2</td></tr></tbody><tfoot><tr><th scope="row">All assigned teams</th><td>0</td><td>1</td><td>2</td><td>1</td><td>0</td><td>4</td></tr></tfoot></table></div></div>
+  </section>
+</main>
+<script>
+  const screens = [...document.querySelectorAll('[data-screen]')];
+  const links = [...document.querySelectorAll('nav a')];
+  function showScreen(focus) {
+    const active = screens.find(screen => `#${screen.id}` === location.hash) ?? screens[0];
+    for (const screen of screens) screen.hidden = screen !== active;
+    for (const link of links) {
+      if (link.hash === `#${active.id}`) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    }
+    if (focus) active.querySelector('h1').focus();
+  }
+  window.addEventListener('hashchange', () => showScreen(true));
+  showScreen(false);
+
+  document.querySelector('#sample-login').addEventListener('submit', event => {
+    event.preventDefault();
+    event.currentTarget.reset();
+    location.hash = 'student';
+  });
+
+  document.querySelector('#sample-search').addEventListener('submit', event => {
+    event.preventDefault();
+    const criteria = new FormData(event.currentTarget);
+    const query = criteria.get('query').trim().toLowerCase();
+    const status = criteria.get('status');
+    const results = [...document.querySelectorAll('#search-results li')];
+    for (const result of results) {
+      result.hidden = !result.dataset.title.includes(query) || Boolean(status && result.dataset.status !== status);
+    }
+    const count = results.filter(result => !result.hidden).length;
+    document.querySelector('#result-count').textContent = count === 0
+      ? 'No matching milestones.'
+      : `${count} ${count === 1 ? 'result' : 'results'} in the sample data.`;
+  });
+</script>
+</html>

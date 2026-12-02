@@ -54,7 +54,7 @@ export function NewMilestoneForm({ teamId, onCreated }: { teamId: string; onCrea
   }
 
   return (
-    <section aria-labelledby="new-milestone">
+    <section className="card form-panel" aria-labelledby="new-milestone">
       <h3 id="new-milestone">New milestone</h3>
       <form aria-labelledby="new-milestone" onSubmit={submit} noValidate>
         <fieldset className="milestone-fields" disabled={pending}>

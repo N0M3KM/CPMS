@@ -52,4 +52,5 @@ test('TEST-101 creates a grace period and displays and persists work submitted d
   await expect(submission).toBeVisible();
   await page.reload();
   await expect(submission).toBeVisible();
+  await expect(page.getByRole('form', { name: 'Send a new version' })).toBeVisible();
 });
