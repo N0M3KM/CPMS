@@ -80,7 +80,7 @@ export function SubmitWorkForm({ milestoneId, onSubmitted }: { milestoneId: stri
   }
 
   return (
-    <section aria-labelledby="submit-work">
+    <section className="form-panel inset-panel" aria-labelledby="submit-work">
       <h4 id="submit-work">Submit your work</h4>
       <form aria-labelledby="submit-work" onSubmit={submit} noValidate>
         <fieldset className="milestone-fields" disabled={pending}>

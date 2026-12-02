@@ -66,7 +66,7 @@ export function GradeForm({ submissionId, onSaved }: { submissionId: string; onS
   if (saved !== null) return <p>Grade: {saved} / {MAX}</p>;
 
   return (
-    <section aria-labelledby="give-grade">
+    <section className="form-panel inset-panel" aria-labelledby="give-grade">
       <h4 id="give-grade">Give a grade</h4>
       <form aria-labelledby="give-grade" onSubmit={submit} noValidate>
         <fieldset className="milestone-fields" disabled={pending}>

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { BrowserRouter, Link, Navigate, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, NavLink, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { currentUser, signOut, type User } from './auth-api';
 import { Login } from './Login';
 import { MilestoneView, ScopedHome, SearchView, SessionEndedContext, TeamView } from './ScopedViews';
@@ -17,10 +17,11 @@ function SignedInView({ user, onSignOut, title, children }: {
   children: ReactNode;
 }) {
   const heading = useRef<HTMLHeadingElement>(null);
+  const { pathname } = useLocation();
   const [pending, setPending] = useState(false);
   const [error, setError] = useState('');
 
-  useEffect(() => heading.current?.focus(), [title]);
+  useEffect(() => heading.current?.focus(), [pathname, title]);
 
   async function logout() {
     setPending(true);
@@ -37,15 +38,26 @@ function SignedInView({ user, onSignOut, title, children }: {
 
   return (
     <>
-      <h1 ref={heading} tabIndex={-1}>{title}</h1>
-      <p>Signed in as {user.name}.</p>
-      <nav className="account-actions" aria-label="Account">
-        <Link to={homePath(user)}>Home</Link>
-        <Link to="/search">Search milestones</Link>
-        <button type="button" disabled={pending} onClick={logout}>{pending ? 'Signing out…' : 'Sign out'}</button>
-      </nav>
-      {error && <p className="error" role="alert">{error}</p>}
-      {children}
+      <header className="workspace-header">
+        <div className="workspace-width workspace-bar">
+          <span className="brand">CPMS</span>
+          <nav className="workspace-nav" aria-label="Account">
+            <NavLink to={homePath(user)} end>Home</NavLink>
+            <NavLink to="/search">Search milestones</NavLink>
+          </nav>
+          <div className="account-actions">
+            <span className="muted">Signed in as {user.name}.</span>
+            <button className="button-secondary" type="button" disabled={pending} onClick={logout}>
+              {pending ? 'Signing out…' : 'Sign out'}
+            </button>
+          </div>
+        </div>
+      </header>
+      <main className="workspace-width workspace-content">
+        <h1 ref={heading} tabIndex={-1}>{title}</h1>
+        {error && <p className="error notice" role="alert">{error}</p>}
+        {children}
+      </main>
     </>
   );
 }
@@ -87,9 +99,26 @@ function App() {
     );
   }
 
+  if (user) {
+    return (
+      <Routes>
+        <Route path="/student" element={renderHome('/student')} />
+        <Route path="/supervisor" element={renderHome('/supervisor')} />
+        <Route path="/search" element={renderSignedIn('Search milestones', <SearchView />)} />
+        <Route path="/teams/:teamId" element={renderSignedIn(
+          'Team detail', <TeamView canCreate={user.role === 'SUPERVISOR'} />,
+        )} />
+        <Route path="/milestones/:milestoneId" element={renderSignedIn('Milestone detail',
+          <MilestoneView canSubmit={user.role === 'STUDENT'} canReview={user.role === 'SUPERVISOR'} />,
+        )} />
+        <Route path="*" element={<Navigate replace to={destination} />} />
+      </Routes>
+    );
+  }
+
   return (
     <main className="shell">
-      <section className={user ? 'card workspace-card' : 'card'} aria-label="CPMS">
+      <section className="card sign-in-card" aria-label="CPMS">
         <p className="brand">CPMS</p>
         {session.status === 'loading' && <p role="status">Checking your session…</p>}
         {session.status === 'error' && (
@@ -104,14 +133,7 @@ function App() {
         )}
         {session.status === 'ready' && (
           <Routes>
-            <Route path="/login" element={user ? <Navigate replace to={destination} /> : <Login onSignIn={setUser} />} />
-            <Route path="/student" element={renderHome('/student')} />
-            <Route path="/supervisor" element={renderHome('/supervisor')} />
-            <Route path="/search" element={renderSignedIn('Search milestones', <SearchView />)} />
-            <Route path="/teams/:teamId" element={renderSignedIn(
-              'Team detail', <TeamView canCreate={user?.role === 'SUPERVISOR'} />,
-            )} />
-            <Route path="/milestones/:milestoneId" element={renderSignedIn('Milestone detail', <MilestoneView canSubmit={user?.role === 'STUDENT'} canReview={user?.role === 'SUPERVISOR'} />)} />
+            <Route path="/login" element={<Login onSignIn={setUser} />} />
             <Route path="*" element={<Navigate replace to={destination} />} />
           </Routes>
         )}

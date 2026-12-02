@@ -44,7 +44,7 @@ export function Login({ onSignIn }: { onSignIn: (user: User) => void }) {
   return (
     <>
       <h1>Sign in</h1>
-      <p>Use your course account to access your CPMS workspace.</p>
+      <p className="muted">Use your course account to access your CPMS workspace.</p>
       <form onSubmit={submit} noValidate>
         <label htmlFor="email">Email</label>
         <input
