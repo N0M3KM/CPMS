@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 
 type Action = 'save' | 'close';
 type Fields = 'title' | 'description' | 'dueAt';
@@ -43,7 +43,20 @@ export function ManageMilestone({ milestone, onChanged }: Props) {
   const [apiError, setApiError] = useState('');
   const [pending, setPending] = useState<Action | null>(null);
   const [confirming, setConfirming] = useState(false);
+  const closeButton = useRef<HTMLButtonElement>(null);
+  const cancelButton = useRef<HTMLButtonElement>(null);
+  const openedConfirmation = useRef(false);
   const initialDue = localInputValue(milestone.dueAt);
+
+  useEffect(() => {
+    if (confirming) {
+      openedConfirmation.current = true;
+      cancelButton.current?.focus();
+    } else if (openedConfirmation.current) {
+      openedConfirmation.current = false;
+      closeButton.current?.focus();
+    }
+  }, [confirming]);
 
   async function send(path: string, method: 'PATCH' | 'POST', body: object, action: Action) {
     setPending(action);
@@ -92,7 +105,7 @@ export function ManageMilestone({ milestone, onChanged }: Props) {
   }
 
   return (
-    <section aria-labelledby="edit-milestone">
+    <section className="card form-panel" aria-labelledby="edit-milestone">
       <h3 id="edit-milestone">Edit milestone</h3>
       <form aria-labelledby="edit-milestone" onSubmit={save} noValidate>
         <fieldset className="milestone-fields" disabled={pending !== null}>
@@ -116,16 +129,20 @@ export function ManageMilestone({ milestone, onChanged }: Props) {
 
       <h3>Close milestone</h3>
       {confirming ? (
-        <div role="group" aria-label="Confirm close">
+        <div className="close-confirmation flow" role="group" aria-label="Confirm close">
           <p>Closing cannot be undone. Students can no longer submit work for this milestone, and it cannot be edited.</p>
-          <button type="button" disabled={pending !== null}
-            onClick={() => void send(`/api/milestones/${encodeURIComponent(milestone.id)}/close`, 'POST', {}, 'close')}>
-            {pending === 'close' ? 'Closing…' : 'Yes, close this milestone'}
-          </button>
-          {' '}<button type="button" disabled={pending !== null} onClick={() => setConfirming(false)}>Cancel</button>
+          <div className="account-actions">
+            <button type="button" disabled={pending !== null}
+              onClick={() => void send(`/api/milestones/${encodeURIComponent(milestone.id)}/close`, 'POST', {}, 'close')}>
+              {pending === 'close' ? 'Closing…' : 'Yes, close this milestone'}
+            </button>
+            <button ref={cancelButton} className="button-secondary" type="button" disabled={pending !== null}
+              onClick={() => setConfirming(false)}>Cancel</button>
+          </div>
         </div>
       ) : (
-        <button type="button" disabled={pending !== null} onClick={() => setConfirming(true)}>Close milestone</button>
+        <button ref={closeButton} className="button-secondary" type="button" disabled={pending !== null}
+          onClick={() => setConfirming(true)}>Close milestone</button>
       )}
     </section>
   );

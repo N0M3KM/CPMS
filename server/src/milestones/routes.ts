@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { Prisma, type PrismaClient } from '@prisma/client';
 import type { Express } from 'express';
 import { z } from 'zod';
+import { submissionClosesAt } from '../domain/deadline.js';
 import type { Clock } from '../platform/clock.js';
 import { AppError } from '../platform/errors.js';
 import type { SecurityKit } from '../security/kit.js';
@@ -13,6 +14,7 @@ const milestoneBody = z.strictObject({
   title: z.string().trim().min(5).max(100),
   description: z.string().max(1000).optional(),
   dueAt: z.iso.datetime({ offset: true }).transform(value => new Date(value)),
+  gracePeriodMinutes: z.literal([0, 15, 30, 60]).default(0),
 });
 
 async function createMilestone(
@@ -33,7 +35,7 @@ async function createMilestone(
     select: {
       milestones: {
         where: { id },
-        select: { id: true, teamId: true, title: true, description: true, dueAt: true, createdAt: true },
+        select: { id: true, teamId: true, title: true, description: true, dueAt: true, gracePeriodMinutes: true, createdAt: true },
       },
     },
   }).catch((error: unknown) => {
@@ -44,7 +46,7 @@ async function createMilestone(
   });
   const [milestone] = team.milestones;
   if (!milestone) throw new Error('Created milestone missing from write result');
-  return { ...milestone, status: 'NOT_SUBMITTED' as const };
+  return { ...milestone, submissionClosesAt: submissionClosesAt(milestone), status: 'NOT_SUBMITTED' as const };
 }
 
 export function mountMilestoneWrites(

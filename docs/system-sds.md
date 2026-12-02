@@ -167,11 +167,11 @@ Theme tokens: background `#F8FAFC`, surface white, text `#0F172A`, muted `#47556
 | `GET /api/teams` | Authenticated | Student: own team. Supervisor: assigned teams. Each with milestone progress summary. |
 | `GET /api/teams/:teamId` | Team member or team supervisor | Team, members, supervisor, milestones with status. |
 | `POST /api/teams/:teamId/milestones` | Team supervisor | `{title,description?,dueAt,gracePeriodMinutes?}`. |
-| `GET /api/milestones/:milestoneId` | Team member or team supervisor | Milestone with `closedAt`, `submission` (current revision, six Sprint 1 keys), `revisions[]` (each with `revisionNo`, feedback, grade). |
+| `GET /api/milestones/:milestoneId` | Team member or team supervisor | Milestone with `submissionClosesAt`, `closedAt`, `submission` (current revision, six Sprint 1 keys), `revisions[]` (each with `revisionNo`, feedback, grade). |
 | `POST /api/milestones/:milestoneId/submission` | Team student | `{title,description,link}`; first version only. |
 | `POST /api/submissions/:submissionId/feedback` | Team supervisor | `{comment}`; current revision only (Sprint 2). |
 | `POST /api/milestones/:milestoneId/revisions` (F-08) | Team student | `{title,description,link}`; version 2 to 5. |
-| `PATCH /api/milestones/:milestoneId` (F-09) | Team supervisor | `{title?,description?,dueAt?}`, open milestones only. |
+| `PATCH /api/milestones/:milestoneId` (F-09) | Team supervisor | `{title?,description?,dueAt?}`, open milestones only. The PATCH response includes the stored `gracePeriodMinutes` and recomputed `submissionClosesAt`. |
 | `POST /api/milestones/:milestoneId/close` (F-09) | Team supervisor | `{}`; sets `closedAt`. |
 | `POST /api/submissions/:submissionId/grade` (F-10) | Team supervisor | `{score}` integer 0 to 100; current revision with feedback. |
 | `GET /api/search` (F-12, Sprint 3) | Authenticated | `q`, `status`, `teamId`, `page`, `limit`; team scope in every query. |

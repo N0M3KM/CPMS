@@ -1,11 +1,11 @@
 # F-13 Application UI refresh
 
-**Version:** 1.1 (PR #72 review revision, 2026-12-02)
+**Version:** 1.2 (PR #74 review revision, 2026-12-02)
 **Owner:** Drarun 1016. **Reviewer:** Jinnakan 1010 (proposed assignments).
 **Requirements:** FR-13 (new UI requirement), NFR-04, FR-01 to FR-12 regression, NFR-01/03/11.
-**Depends on:** existing F-01 to F-12 contracts and released CR-01; F-11 board integration for final acceptance.
-**Branch:** feature/13-ui-refresh, based on sprint-3-staging.
-**Status:** optional / stretch proposal; outside the required final DoD and ledger until design and schedule approval. Specification only. Proposal covers adding F-13; design review, implementation approval, execution and peer acceptance remain pending.
+**Depends on:** existing app workflows and released CR-01.
+**Branch:** feature/13-ui-change, targeting sprint-3-staging.
+**Status:** optional stretch feature implemented in draft PR #74. Design direction authorized on 2026-12-02. Schedule and peer acceptance are pending. F-13 remains outside the required final DoD and ledger.
 
 ## Goal and boundaries
 
@@ -24,13 +24,13 @@ Refresh the entire Student and Supervisor interface with a consistent visual sys
 | Submit/revise | Title, description, safe link, revision limit/conflicts, pending/validation/success and current/history selection |
 | Feedback/grades | Current revision target, historical values, immutable feedback/grade, valid role actions and clear conflicts |
 | Edit/close milestone | Editable fields, deadline/grace policy, closed state and clear confirmation before irreversible close |
-| Progress | F-11 team/status counts, total/summary, team links, empty/loading/failure/session states |
+| Progress | Not applicable to F-13. The project decision excludes the standalone F-11 screen from this implementation. |
 | Search | F-12 query/status filters, results/paging, empty/retry/session states and visible 1,000-row limit |
 | Shared states | Not found/unavailable, forbidden actions, transient failures, keyboard focus and validation messages |
 
 ## Design and interaction decisions
 
-Before implementation, attach labelled reference screens or wireframes for login, both role homes, milestone detail, Progress and Search to the Issue. Record reviewer agreement on colors, typography, spacing, components and mobile navigation. No final palette or visual reference has been approved in this contract.
+The selected layout retains the existing CPMS colors and system typography, with shared controls, role home cards, milestone panels and responsive navigation. Approval and outstanding schedule decisions are in the [decision register](decisions.md). The [captioned screen evidence](evidence/F-13-ui.md) links the selected design reference and shows the implementation at each required viewport.
 
 Use the existing React/TypeScript/Router stack and CSS variables or modules. Reuse form, button, card, table/list, badge and notification styles. Preserve meaningful route links and browser back/forward behavior. Display statuses with text as well as color. Date labels distinguish scheduled dueAt from submissionClosesAt; server rules remain authoritative.
 
@@ -38,11 +38,11 @@ Do not introduce placeholder counts, invented reports, dead controls, new roles,
 
 ## Acceptance criteria
 
-- **AC-105:** Every screen/interaction in the inventory is recorded in a before/after checklist and uses the reviewed shared visual system. Both roles can navigate Home, Search and Progress, open permitted team/milestone detail and return without broken routes or dead controls.
+- **AC-105:** Every applicable screen and interaction in the inventory is recorded in a before/after checklist and uses the reviewed shared visual system. Both roles can navigate Home and Search, open permitted team and milestone detail, and return without broken routes or dead controls.
 - **AC-106:** At viewport widths 360, 768 and 1440 CSS pixels, required controls/content remain usable without page-level horizontal scrolling or overlap. Tables may use a labelled internal horizontal scroll region. At 200% browser zoom, forms, navigation and error messages remain readable and operable.
 - **AC-107:** All workflows are keyboard operable with visible focus, labelled inputs, meaningful headings and accessible status/error announcements. Validation identifies the affected field and retains entered values after recoverable failure. Body/button text contrast is at least 4.5:1. Status and error meaning is available without color alone.
 - **AC-108:** Data views and forms cover loading/pending, empty, success and recoverable failure/retry states. Pending submission prevents duplicate requests. An API 401 leads to sign-in; a sign-out failure displays recovery feedback. Expected 400/403/404/409/429 responses show safe actionable messages without stack/SQL/private information.
-- **AC-109:** Existing domain and access journeys remain correct: create, submit, reload, revise/history, feedback, grade, edit/close, board and search. Grace/cutoff, revision/grade rules, scoped counts and F-12 limit remain accurate. Hidden role controls do not replace API role/ownership tests. Foreign records stay absent.
+- **AC-109:** Existing domain and access journeys remain correct for create, submit, reload, revision history, feedback, grading, edit, close, and Search. Grace cutoffs, revision and grade rules, scoped team counts, and the F-12 search limit remain accurate. Backend role and ownership checks protect foreign records.
 - **AC-110:** Final-version evidence covers both roles, all screen-inventory rows and the viewport/accessibility checks, with captioned screenshots, commands/results and commit. An independent tester re-tests affected journeys after the refresh. Full required regression passes or failures/skips are explicitly disclosed before acceptance.
 
 Each AC maps to TEST-105 to TEST-110 in [STS](sts.md). These IDs follow the existing AC/TEST-104 without renumbering baseline criteria. All results are INCOMPLETE until observed.
@@ -57,6 +57,7 @@ Review F-13 independently on its feature branch against sprint-3-staging. Follow
 
 | Version | Date | Change |
 |---|---|---|
+| 1.2 | 2026-12-02 | Record the selected design, exclude the standalone Progress screen from F-13, and preserve released CR-01 behavior in the refresh. |
 | 1.1 | 2026-12-02 | F-13 optional/stretch outside final gate until design/schedule approval; clarify provenance and review records. |
 | 1.0 | 2026-12-02 | Proposal covers missing F-13; define whole-application UI refresh, screen coverage and AC/TEST-105 to 110. Reserve F-11 for Progress board and reports. |
 

@@ -44,7 +44,7 @@ Seed users (as in the [Sprint 1 STS](../sprint-1/sts.md)): Student A1, A2 (Team 
 | TEST-56 | AC-56 | API + DB | Open milestone | S1 patches title and description; reload | 200; values persisted and returned after reload |
 | TEST-57 | AC-57 | unit + API | Open milestone; clock fixed | S1 patches `dueAt` to the past, then to a later and an earlier future time | Past: 400. Future (either direction): 200 and status recomputed |
 | TEST-58 | AC-58 | API | Open milestone | A1 patches; S2 patches; no session; S1 patches with an unknown field | 403; uniform 404; 401; 400 |
-| TEST-98 | AC-98 | API + DB | S1 owns an open milestone with stored grace | PATCH grace alone and with a valid title | 400 `VALIDATION_ERROR`, no field changes. |
+| TEST-98 | AC-98 | API + DB regression guard | S1 owns an open milestone with stored grace | PATCH grace alone and with a valid title | 400 `VALIDATION_ERROR`, no field changes. |
 | TEST-59 | AC-59 | API + DB | Open milestone | S1 closes; S1 closes again | First: 200, returned `closedAt` equals the stored value. Second: 409 `ALREADY_CLOSED` |
 | TEST-60 | AC-60 | API + DB | Closed milestone | S1 patches; A1 submits the first version | Both 409 `MILESTONE_CLOSED`. Order of checks: 404, closed, duplicate, deadline |
 | TEST-61 | AC-61 | API | Closed milestone with a submission, feedback and a grade | A1 and S1 read it | 200; submission, feedback, grade and revisions all returned |

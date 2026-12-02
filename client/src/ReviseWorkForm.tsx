@@ -86,7 +86,7 @@ export function ReviseWorkForm({ milestoneId, onRevised }: { milestoneId: string
   }
 
   return (
-    <section aria-labelledby="revise-work">
+    <section className="form-panel inset-panel" aria-labelledby="revise-work">
       <h4 id="revise-work">Send a new version</h4>
       <form aria-labelledby="revise-work" onSubmit={submit} noValidate>
         <fieldset className="milestone-fields" disabled={pending}>

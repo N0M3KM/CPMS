@@ -31,8 +31,8 @@ export const submissionSchema = z.strictObject({
 
 export type SubmissionInput = z.output<typeof submissionSchema>;
 
-export function assertBeforeDeadline(dueAt: Date, now: Date): void {
-  if (isPastDue(dueAt, now)) {
+export function assertBeforeDeadline(cutoff: Date, now: Date): void {
+  if (isPastDue(cutoff, now)) {
     throw AppError.conflict('DEADLINE_PASSED', 'The deadline for this milestone has passed.');
   }
 }

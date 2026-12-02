@@ -87,7 +87,7 @@ BR-01 is revised in SRS 3.0 (unique revision numbers); AC-23 and TEST-23 stay va
 
 ## Version note
 
-3.1 proposed (2026-11-28). CR-01 changes and mappings are pending teammate review in PR #68.
+3.1 proposed (2026-11-28). Jinnakan approved CR-01 and renewed the D-16 cutoff decision on 28 November 2026 in PR #68.
 
 3.0 (2026-11-25): added FR-08 to FR-12 AC and planned tests, BR-08 to BR-11, cross-feature checks. BR-01 revised. 2.1 (2026-11-07): status text updated after implementation; no requirement, rule or acceptance-criteria change.
 

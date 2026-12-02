@@ -133,7 +133,7 @@ The spec says to resolve theme ambiguities and record decisions. Items marked Pr
 | D-04 | Another team's data and a nonexistent ID return the same 404 body. Wrong role returns 403. | Decided 2026-11-06 |
 | D-05 | Each student belongs to exactly one team; each team has exactly one supervisor; a supervisor may supervise several teams. | Proposed |
 | D-06 | A milestone belongs to one team and is created per team. | Proposed |
-| D-07 | Original deadline decision: accept submissions through `dueAt` inclusive. CR-01 specifies the final submission cutoff in BR-02. | Original Sprint 1 baseline |
+| D-07 | Original deadline decision: accept submissions through `dueAt` inclusive. CR-01 specifies the final submission cutoff in BR-02. | Proposed. Revised by CR-01. |
 | D-08 | Revision policy for Sprint 1: one submission per milestone, no edit or resubmit. Revisions with history move to Sprint 2 (F-08). | Proposed; superseded for Sprint 2 by D-16 |
 | D-09 | Supervision scope: a supervisor sees and acts only on teams assigned to them. | Decided (spec Theme 6) |
 | D-10 | Feedback visibility: the team's members and the team's supervisor only. No other team and no grades in Sprint 1. | Proposed |
@@ -142,7 +142,7 @@ The spec says to resolve theme ambiguities and record decisions. Items marked Pr
 | D-13 | Email is unique and compared case-insensitively. | Proposed |
 | D-14 | Password change is out of scope. | Decided |
 | D-15 | `group_work_specs_v1.pdf` was reviewed; the earlier proposal-approval slice is removed. | Decided 2026-11-06 |
-| D-16 | Revision policy: any team member may resubmit while the milestone is open and `now <= submissionClosesAt`; at most 5 versions in total (first submission is revision 1, so 4 resubmissions); current revision is the highest number. | Revised cutoff pending renewed teammate approval on PR #68. Original revision policy approved 2026-11-25 in PR #59. |
+| D-16 | Revision policy: any team member may resubmit while the milestone is open and `now <= submissionClosesAt`; at most 5 versions in total (first submission is revision 1, so 4 resubmissions); current revision is the highest number. | Revised cutoff approved by Jinnakan on 28 November 2026 in [PR #68](https://github.com/N0M3KM/CPMS/pull/68#pullrequestreview-6098743966). Original revision policy approved 2026-11-25 in PR #59. |
 | D-17 | Feedback attaches to one revision and only the current revision can receive it (409 `REVISION_SUPERSEDED`); older feedback stays visible. | Approved 2026-11-25 (Drarun, approving review on PR #59) |
 | D-18 | Milestone lifecycle: supervisor edits title, description and due date while open and may close at any time; closed blocks edits, first submissions and revisions; reads, feedback and grades stay allowed; closing is not reversible in Sprint 2. | Approved 2026-11-25 (Drarun, approving review on PR #60) |
 | D-19 | Deadline change: new `dueAt` must be in the future, earlier or later; status is recomputed, so extending an overdue milestone with no submission opens it again. | Approved 2026-11-25 (Drarun, approving review on PR #60) |

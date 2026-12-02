@@ -25,6 +25,7 @@ export function NewMilestoneForm({ teamId, onCreated }: { teamId: string; onCrea
     const title = String(fields.get('title') ?? '').trim();
     const description = String(fields.get('description') ?? '');
     const dueAt = new Date(String(fields.get('dueAt') ?? ''));
+    const gracePeriodMinutes = Number(fields.get('gracePeriodMinutes'));
     const nextErrors: FieldErrors = {};
     if (title.length < 5 || title.length > 100) nextErrors.title = 'Enter a title of 5 to 100 characters.';
     if (description.length > 1000) nextErrors.description = 'Use 1000 characters or fewer.';
@@ -38,7 +39,7 @@ export function NewMilestoneForm({ teamId, onCreated }: { teamId: string; onCrea
       const response = await fetch(`/api/teams/${encodeURIComponent(teamId)}/milestones`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ title, description, dueAt: dueAt.toISOString() }),
+        body: JSON.stringify({ title, description, dueAt: dueAt.toISOString(), gracePeriodMinutes }),
       });
       if (response.ok) {
         onCreated();
@@ -53,7 +54,7 @@ export function NewMilestoneForm({ teamId, onCreated }: { teamId: string; onCrea
   }
 
   return (
-    <section aria-labelledby="new-milestone">
+    <section className="card form-panel" aria-labelledby="new-milestone">
       <h3 id="new-milestone">New milestone</h3>
       <form aria-labelledby="new-milestone" onSubmit={submit} noValidate>
         <fieldset className="milestone-fields" disabled={pending}>
@@ -70,6 +71,13 @@ export function NewMilestoneForm({ teamId, onCreated }: { teamId: string; onCrea
           <input id="milestone-due" name="dueAt" type="datetime-local" required
             aria-invalid={Boolean(errors.dueAt)} aria-describedby={errors.dueAt ? 'milestone-due-error' : undefined} />
           {errors.dueAt && <p id="milestone-due-error" className="error" role="alert">{errors.dueAt}</p>}
+          <label htmlFor="milestone-grace">Submission grace period</label>
+          <select id="milestone-grace" name="gracePeriodMinutes" defaultValue="0">
+            <option value="0">None</option>
+            <option value="15">15 minutes</option>
+            <option value="30">30 minutes</option>
+            <option value="60">60 minutes</option>
+          </select>
           {apiError && <p className="error" role="alert">{apiError}</p>}
           <button type="submit">{pending ? 'Creating…' : 'Create milestone'}</button>
         </fieldset>

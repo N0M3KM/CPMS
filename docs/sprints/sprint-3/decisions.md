@@ -1,6 +1,6 @@
 # Sprint 3 review and decision register
 
-Version 1.0, 2026-12-02. No pending approval is inferred from a merge or from a proposal being documented.
+Version 1.1, 2026-12-02. Records from PR #72 and PR #74.
 
 | Decision | Owner / reviewer | Current state | Approval evidence to record here |
 |---|---|---|---|
@@ -8,6 +8,6 @@ Version 1.0, 2026-12-02. No pending approval is inferred from a merge or from a 
 | F-12 contract and final verification | Drarun authors; Jinnakan peer reviews | Implemented historically; final acceptance pending | Reviewer, date, exact commit and review URL; distinguish historical implementation from final acceptance |
 | D-21 bounded milestone-title search | Drarun records decision; Jinnakan reviews | Pending explicit interpretation/approval | Drarun's decision/date and teammate review URL; instructor/TA confirmation or recorded waiver where applicable |
 | D-22 Deliverable 2 deferral of F-11 | Drarun records decision; Jinnakan reviews | Historical deferral; does not waive final FR-11 | Dated decision/review reference; confirm F-11 remains required for final delivery |
-| F-13 UI improvement | Proposed Drarun owner; Jinnakan reviewer | Optional/stretch; design and schedule NOT APPROVED | Named approver/date, approved visual references, effort/schedule and explicit final-scope decision before adding FR-13 to required DoD/ledger |
+| F-13 UI improvement | Drarun (proposed owner), Jinnakan (reviewer) | The CPMS requester in Codex approved applying the reference layout on 2026-12-02 (Asia/Bangkok) with “Apply the design to the real app.” | [Reference and viewport evidence](evidence/F-13-ui.md). Approver identity is recorded as the requester because the chat does not verify a name. Schedule and peer approval remain pending in [draft PR #74](https://github.com/N0M3KM/CPMS/pull/74). F-13 remains stretch work. |
 
-Keep the SRS D-21/D-22 status cells and affected contracts in sync with this register when actual approvals arrive. Source review for this revision: PR #72, Jinnakan's requested changes at ce8093b. F-13 originated as a UI improvement discussion in Codex, with no named stakeholder request. The chat clarification does not establish design or schedule approval.
+Keep the SRS D-21/D-22 status cells and affected contracts in sync with this register when actual approvals arrive. The initial scope review is in PR #72 at `ce8093b`. Jinnakan's PR #74 review records that the standalone Progress screen is out of scope for F-13.

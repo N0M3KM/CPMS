@@ -53,8 +53,14 @@ test('TEST-64 supervisor extends a deadline, a student submits, the supervisor c
   await login(page, 'supervisor1@example.test', SUPERVISOR_PW);
   await page.getByRole('link', { name: 'Team B' }).click();
   await page.getByRole('link', { name: 'Project proposal draft' }).click();
-  await page.getByRole('button', { name: 'Close milestone' }).click();
+  const close = page.getByRole('button', { name: 'Close milestone', exact: true });
+  const cancel = page.getByRole('button', { name: 'Cancel', exact: true });
+  await close.click();
   await expect(page.getByText('Closing cannot be undone.')).toBeVisible();
+  await expect(cancel).toBeFocused();
+  await cancel.press('Enter');
+  await expect(close).toBeFocused();
+  await close.click();
   await page.getByRole('button', { name: 'Yes, close this milestone' }).click();
   await expect(page.getByText(/Closed on/)).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Edit milestone' })).toHaveCount(0);

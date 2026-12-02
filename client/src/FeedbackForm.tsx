@@ -68,7 +68,7 @@ export function FeedbackForm({ submissionId, onSaved, onStale }: { submissionId:
   }
 
   return (
-    <section aria-labelledby="give-feedback">
+    <section className="form-panel inset-panel" aria-labelledby="give-feedback">
       <h4 id="give-feedback">Give feedback</h4>
       <form aria-labelledby="give-feedback" onSubmit={submit} noValidate>
         <fieldset className="milestone-fields" disabled={pending}>

@@ -58,13 +58,14 @@ it('TEST-17 persists boundary-length milestones and lists them for the team', as
     const { body } = await create(supervisor).send(input).expect(201);
     expect(body).toEqual({
       id: expect.any(String), teamId, title: input.title, description: input.description ?? '',
-      dueAt: valid.dueAt, createdAt: expect.any(String), status: 'NOT_SUBMITTED',
+      dueAt: valid.dueAt, gracePeriodMinutes: 0, submissionClosesAt: valid.dueAt,
+      createdAt: expect.any(String), status: 'NOT_SUBMITTED',
     });
     expect(await prisma.milestone.findUnique({ where: { id: body.id } })).toMatchObject({
       teamId, createdById: id(1), title: input.title, description: input.description ?? '',
       dueAt: new Date(valid.dueAt),
     });
-    created.push({ id: body.id, title: input.title, dueAt: valid.dueAt, status: 'NOT_SUBMITTED' });
+    created.push({ id: body.id, title: input.title, dueAt: valid.dueAt, submissionClosesAt: valid.dueAt, status: 'NOT_SUBMITTED' });
   }
   const { body } = await api.get(`/api/teams/${teamId}`).set('Cookie', student).expect(200);
   expect(body.milestones).toEqual(expect.arrayContaining(created));
