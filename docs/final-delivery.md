@@ -1,6 +1,6 @@
 # CPMS final delivery and verification record
 
-**Version:** 1.1, 2026-12-02, documentation draft for review; user-requested F-13 UI refresh added.
+**Version:** 1.1, 2026-12-02, documentation draft for review; proposed F-13 UI refresh added.
 **Team:** Drarun Yookphan (67070501016); Jinnakan Chaviengpob (67070501010).
 **Repository:** https://github.com/N0M3KM/CPMS
 **Course deadline:** 13 December 2026, 23:59, Asia/Bangkok.
@@ -55,7 +55,6 @@ This ledger provides coverage targets. Every row is currently INCOMPLETE for fin
 | FR-10 | F-10 / 2 | AC-65 to 72, 87; feedback-first grades, immutability and scope | INCOMPLETE |
 | FR-11 | F-11 / 3 | AC-73 to 78, 102 to 104; full board/totals and browser flow | INCOMPLETE |
 | FR-12 | F-12 / 3 | AC-79 to 86, 96, 97, 99; bounded search/filter and cutoff | INCOMPLETE |
-| FR-13 (user-requested addition) | F-13 / 3 | AC-105 to 110; all-screen UI refresh, responsive/accessibility/workflow-state checks and regression | INCOMPLETE |
 | BR-01 | F-04, F-08 | AC-23, 44 to 50; duplicate first submission, unique versions, concurrency | INCOMPLETE |
 | BR-02 | F-04, F-08 + CR-01 | AC-24, 46, 101; all allowed grace values and exact cutoff boundaries | INCOMPLETE |
 | BR-03 | F-03, F-09 + CR-01 | AC-17 to 19, 98, 100; valid future dueAt and grace policy | INCOMPLETE |
@@ -100,7 +99,7 @@ Handoff includes current prerequisites, environment names with synthetic placeho
 |---|---|
 | 2026-12-02 documentation update | Requested by user; revised files await review |
 | Revised F-11 contract and implementation | Pending explicit implementation approval and teammate review |
-| F-13 UI refresh added 2026-12-02 | User requested the missing feature; contract added, visual references/design/implementation/acceptance pending; include it in final feature completion and regression evidence |
+| F-13 UI refresh added 2026-12-02 | Proposal covers the missing feature; contract added, visual references/design/implementation/acceptance pending; keep it outside the required final DoD and verification ledger until design and schedule are approved |
 | Bounded F-12 search and summary-only F-11 report | Confirm instructor/TA interpretation where required; record reviewer/date/reference |
 | Final verification and independent acceptance | Pending actual execution records |
 | Publication, release and deployment | Follow explicit authorization gates in AGENTS.md; no publication performed by this revision |

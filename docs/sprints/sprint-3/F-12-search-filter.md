@@ -5,7 +5,7 @@
 
 **Version:** 1.3 (final-delivery revision for review, 2026-12-02)
 
-**Approval status:** local implementation was authorized on 2026-11-26; PR #67 merged into Sprint 3 staging. User requested this documentation revision. Final acceptance, direct feature peer-review evidence and instructor or TA confirmation remain to be recorded. Historical results do not establish final acceptance.
+**Approval status:** local implementation was authorized on 2026-11-26; PR #67 merged into Sprint 3 staging. Proposal covers this documentation revision. Final acceptance, direct feature peer-review evidence and instructor or TA confirmation remain to be recorded. Historical results do not establish final acceptance.
 
 ## Behavior and workflow
 
@@ -122,3 +122,7 @@ Final release, independent UAT and evidence obligations: [final delivery](../../
 | 1.2 proposed | 2026-11-28 | CR-01 adds AC-99 and TEST-99. Integrate PR #67 before CR-01 implementation. |
 | 1.1 | 2026-11-26 | Added cap and browser acceptance criteria AC-96 and AC-97. Preserved endpoint and scope. |
 | 1.0 | 2026-11-25 | Initial contract for Deliverable 2. AC-79 to AC-86. States the in-memory status filter and the 1000-milestone scan cap as limits. |
+
+## Final review record
+
+Owner: Drarun (N0M3KM). Peer reviewer: Jinnakan. Final contract acceptance is pending. Record the reviewer, date, exact contract commit and substantive review URL in the [decision register](decisions.md). Record D-21/D-22 approvals there and update their SRS status cells; no pending decision is approved by this text.

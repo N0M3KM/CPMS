@@ -92,3 +92,7 @@ Report scope is the per-team counts and totals above; CSV/PDF exports and grade 
 | 1.2 | 2026-12-02 | Require F-11 for final delivery; align cutoff with released CR-01; add AC-102 to AC-104 for integration, browser workflow and security. No execution claimed. |
 | 1.1 | 2026-11-26 | STS now names the endpoint and assigns concrete fixtures and assertions. AC-73 to AC-78 remain planned. |
 | 1.0 | 2026-11-25 | Initial contract for F-11, status planned. No implementation in Deliverable 2. |
+
+## Final review record
+
+Owner: Drarun (N0M3KM). Peer reviewer: Jinnakan. Final contract acceptance is pending. Record the reviewer, date, exact contract commit and substantive review URL in the [decision register](decisions.md). Record D-21/D-22 approvals there and update their SRS status cells; no pending decision is approved by this text.

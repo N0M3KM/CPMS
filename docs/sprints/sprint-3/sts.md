@@ -1,6 +1,6 @@
 # CPMS Sprint 3 Software Test Specification and Definition of Done
 
-**Version:** 1.5 (F-13 UI refresh specification for review, 2026-12-02)
+**Version:** 1.6 (PR #72 review revision, 2026-12-02)
 
 
 **Approval status:** user requested this documentation revision. F-12 has historical local verification and staging integration. F-11 implementation approval and final integrated acceptance remain pending. The final-delivery section below governs final completion; earlier Deliverable 2 status tables are historical.
@@ -10,6 +10,7 @@
 
 | Version | Date | Change |
 |---|---|---|
+| 1.6 | 2026-12-02 | F-13 optional/stretch outside final gate until design/schedule approval; clarify provenance and review records. |
 | 1.5 | 2026-12-02 | Add F-13 AC/TEST-105 to 110; execution remains incomplete. |
 | 1.4 | 2026-12-02 | Add final F-11 integration/browser/security checks and final release DoD. Preserve earlier results as historical; no final pass claimed. |
 | 1.3 proposed | 2026-11-28 | Added planned TEST-99 for CR-01 shared status. |
@@ -165,7 +166,7 @@ See [final delivery](../../final-delivery.md) for the evidence matrix and PDF co
 
 ### F-13 UI refresh verification
 
-These are planned test targets for the [F-13 contract](F-13-ui-refresh.md). All final results are INCOMPLETE. Add the new feature to the final Product DoD: all F-01 to F-13 and approved changes must be accounted for.
+These are planned test targets for the [F-13 contract](F-13-ui-refresh.md). These optional test targets are outside the required final Product DoD and execution ledger until F-13 design and schedule are approved. Required final scope remains F-01 to F-12 plus approved changes. No F-13 absence blocks that gate.
 
 | Test / AC | Level and proposed file/record | Action and assertions | Final result |
 |---|---|---|---|

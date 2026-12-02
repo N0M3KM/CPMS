@@ -1,19 +1,20 @@
 # CPMS Software Requirements Specification (Part A)
 
+**Version:** 3.2 (PR #72 review revision, 2026-12-02)
+
 ## Final-delivery reconciliation addendum (2026-12-02)
 
-### User-requested scope addition: FR-13
+### Optional stretch proposal: FR-13 (outside required final scope)
 
-**FR-13:** Students and Supervisors use a consistent, responsive and accessible interface across all existing workflows: login/session, role homes, team/milestone detail, create/submit/revise, feedback/grades, edit/close, Progress and Search. Required loading/empty/error/success states and existing domain/permission rules are preserved. Owner feature: [F-13 UI refresh](sprints/sprint-3/F-13-ui-refresh.md), Sprint 3, AC/TEST-105 to 110. NFR-04 applies. User requested this addition on 2026-12-02; design approval, implementation and acceptance remain pending. This is additional user scope rather than a requirement inferred from the course rubric. Existing requirement IDs remain stable.
+**FR-13:** Students and Supervisors use a consistent, responsive and accessible interface across all existing workflows: login/session, role homes, team/milestone detail, create/submit/revise, feedback/grades, edit/close, Progress and Search. Required loading/empty/error/success states and existing domain/permission rules are preserved. Owner feature: [F-13 UI refresh](sprints/sprint-3/F-13-ui-refresh.md), Sprint 3, AC/TEST-105 to 110. NFR-04 applies. Proposal covers this addition on 2026-12-02; design approval, implementation and acceptance remain pending. This is optional stretch scope, outside the required final DoD and verification ledger until design and schedule approval. Existing requirement IDs remain stable.
 
-User-requested documentation revision: the baseline below must be reconciled with released Sprint 2 and CR-01 behavior before final publication. The reviewed Sprint 3 plan identifies exact source versions. F-11/FR-11 remains required for final delivery; its earlier deferral applied only to Deliverable 2. F-12 searches milestone titles with status/team filtering and the explicitly documented window, rather than all entity types. Revised contracts: [F-11](sprints/sprint-3/F-11-progress-board.md), [F-12](sprints/sprint-3/F-12-search-filter.md).
+Proposed documentation revision: the baseline below must be reconciled with released Sprint 2 and CR-01 behavior before final publication. The reviewed Sprint 3 plan identifies exact source versions. F-11/FR-11 remains required for final delivery; its earlier deferral applied only to Deliverable 2. F-12 searches milestone titles with status/team filtering and the explicitly documented window, rather than all entity types. Revised contracts: [F-11](sprints/sprint-3/F-11-progress-board.md), [F-12](sprints/sprint-3/F-12-search-filter.md).
 
 Final cutoff policy follows released CR-01: persisted gracePeriodMinutes is 0, 15, 30 or 60 (default 0), fixed at creation. submissionClosesAt is dueAt plus grace minutes. First submissions and revisions are accepted through the cutoff inclusive while open; an open unsubmitted milestone is OVERDUE only afterward. Closed and current-revision status precedence still applies. F-11 and F-12 must use the same helper as submission enforcement and detail views. Preserve the released BR-01/08 revision policy, BR-09 lifecycle and BR-10 grade policy when reconciling the older text below.
 
 Version history addition: 2026-12-02, final scope and cutoff reconciliation documented for review. Final verification targets for all FR/BR/NFR IDs are in the [final-delivery ledger](final-delivery.md). This addendum does not claim that this staging baseline implements the later baseline or that pending instructor decisions are approved.
 
 
-**Version:** 3.1 proposed (Lab 7 CR-01, 2026-11-28)
 **Product:** Course Project Management System (CPMS), CPE 334, Theme 6
 **Related:** [Features](features.md) · [Traceability](traceability.md) · [System SDS](system-sds.md) · [Sprint plan](sprints/plan.md) · [Security test plan](security-test-plan.md) · [Change register](sprints/sprint-2/change-register.md)
 
@@ -21,6 +22,7 @@ Version history addition: 2026-12-02, final scope and cutoff reconciliation docu
 
 | Version | Date | Change |
 |---|---|---|
+| 3.2 | 2026-12-02 | Address PR #72 review: F-13 optional pending design/schedule; clarify decision records. |
 | 3.1 proposed | 2026-11-28 | CR-01 revises BR-02, BR-03, BR-08 and D-16. Prior text is summarized in the [change record](labs/lab-07/CR-01-submission-grace-periods.md). |
 | 3.0 | 2026-11-25 | FR-08 to FR-10 approved for Sprint 2; FR-11 and FR-12 proposed for Sprint 3 (not yet approved). BR-01 revised (revision numbers unique per milestone, at most 5 versions). Added BR-08 to BR-11, decisions D-16 to D-23, and the terms Revision, Grade and Closed. Milestone status gains CLOSED. Sprint 2 approvals: D-16, D-17, D-23 and FR-08 (Drarun, PR #59 review), D-18, D-19 and FR-09 (PR #60 review), D-20 and FR-10 (PR #61 review), all 2026-11-25. D-21, D-22, FR-11 and FR-12 (Sprint 3) are still proposed. Instructor or TA confirmation was not received for any decision. No Sprint 1 requirement text removed. |
 | 2.1 | 2026-11-07 | Status updated after Sprint 1 implementation; no requirement, rule or acceptance-criteria change. |
@@ -148,3 +150,7 @@ The spec says to resolve theme ambiguities and record decisions. Items marked Pr
 | D-21 | Search (F-12): milestones only; `q` (title, max 100), `status`, `teamId`, `page`, `limit` (default 20, max 50); scope before filters and counts; at most 1000 in-scope milestones scanned. | Proposed; approval pending (Drarun, instructor or TA) |
 | D-22 | Sprint 3 rule implemented for Deliverable 2: F-12. F-11 has a contract only. | Proposed; approval pending (Drarun, instructor or TA) |
 | D-23 | API shape: `submission` in the milestone detail keeps its Sprint 1 key set; new data goes in `revisions[]` and `closedAt`; team `progress` gains `closed`. Proposed baseline change; one Sprint 1 assertion edited on purpose. | Approved 2026-11-25 (Drarun, approving review on PR #59) |
+
+## F-13 proposal status and provenance
+
+F-13 provenance: UI improvement proposal discussed in the Codex chat on 2026-12-02. The clarification was "No one requests. I want to improve the UI." No named stakeholder request or public design/schedule approval is claimed. F-13 is optional stretch work, outside the required final DoD and verification ledger until design and schedule are approved. The reviewable public record is PR #72; future acceptance must name the approver, date, visual references and schedule decision.

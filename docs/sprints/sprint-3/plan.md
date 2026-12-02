@@ -1,6 +1,6 @@
 # Sprint 3 Plan — Progress Visibility and Product Hardening
 
-**Version:** 1.4 (F-13 UI refresh added for review, 2026-12-02)
+**Version:** 1.5 (PR #72 review revision, 2026-12-02)
 **Product:** CPMS, Theme 6  
 **Team:** Drarun Yookphan (67070501016), Jinnakan Chaviengpob (67070501010)  
 **Related:** [Three-sprint plan](../plan.md) · [Feature inventory](../../features.md) · [SRS](../../srs.md) · [System SDS](../../system-sds.md) · [Traceability](../../traceability.md)
@@ -9,15 +9,16 @@
 
 | Version | Date | Change |
 |---|---|---|
-| 1.4 | 2026-12-02 | User requested missing F-13 UI refresh. Add its contract, requirement and verification scope; retain F-11 for Progress board and reports. |
-| 1.3 | 2026-12-02 | User requested final-delivery documentation. Require F-11 implementation, CR-01 integration, final verification and Parts A-E evidence. Preserve separate implementation/release gates. |
+| 1.5 | 2026-12-02 | F-13 optional/stretch outside final gate until design/schedule approval; clarify provenance and review records. |
+| 1.4 | 2026-12-02 | Proposal covers missing F-13 UI refresh. Add its contract, requirement and verification scope; retain F-11 for Progress board and reports. |
+| 1.3 | 2026-12-02 | Proposal covers final-delivery documentation. Require F-11 implementation, CR-01 integration, final verification and Parts A-E evidence. Preserve separate implementation/release gates. |
 | 1.2 | 2026-11-26 | Authorize the local F-12 increment and verification. Add AC-96 for the scan cap and AC-97 for the browser journey. F-11 stays contract-only. |
 | 1.1 | 2026-11-25 | Proposed F-11 and F-12 contracts and STS. Targeted F-12 for Deliverable 2 and planned remaining work through 13 December. |
 | 1.0 | 2026-11-06 | Initial plan aligned with the team's Theme 6 baseline. |
 
 ## Goal and scope
 
-Complete F-11, F-12 and the user-requested F-13 UI refresh, integrate the accepted Sprint 1/2 and Lab 7 behavior, verify and release the whole product. This request authorizes documentation updates. Implementation still follows the approval gates in AGENTS.md. Contracts: [F-11](F-11-progress-board.md), [F-12](F-12-search-filter.md), [F-13](F-13-ui-refresh.md); acceptance: [STS](sts.md); final submission: [final delivery](../../final-delivery.md).
+Complete F-11 and F-12, integrate the accepted Sprint 1/2 and Lab 7 behavior, verify and release the whole product. This request authorizes documentation updates. Implementation still follows the approval gates in AGENTS.md. Contracts: [F-11](F-11-progress-board.md), [F-12](F-12-search-filter.md), [F-13](F-13-ui-refresh.md); acceptance: [STS](sts.md); final submission: [final delivery](../../final-delivery.md).
 
 Reviewed baseline: remote sprint-3-staging at 4de11b41ecd17591cd4a3bacb68211b1d8948967. It contains F-12 but no F-11. The reviewed main release 35a5b1bd78447f549f6e1df26faa7df7e1d9659e includes seven newer commits and released CR-01 grace periods. Reconcile that accepted release into Sprint 3 through the repository review process before feature integration. These are historical reference versions, not a submitted final release.
 
@@ -25,8 +26,18 @@ Reviewed baseline: remote sprint-3-staging at 4de11b41ecd17591cd4a3bacb68211b1d8
 |---|---|---|---|
 | F-11 Progress board and reports | FR-11 | Team and milestone status views and useful summaries within authorized scope. | F-07 scoped views and progress; Sprint 2 milestone and revision semantics. |
 | F-12 Search and filter | FR-12, BR-06, BR-11 | Search permitted milestone titles; filter by status and team; paginate the documented bounded window. | F-07 scope; F-08/09; released CR-01 cutoff. |
-| F-13 Application UI refresh | FR-13 (user-requested addition), NFR-04 | Consistent responsive UI across all Student/Supervisor screens, accessible interactions and complete workflow states. | Existing F-01 to F-12 behavior and released CR-01; F-11 for final integration. |
+| F-13 Application UI refresh (optional/stretch) | FR-13 (proposed addition), NFR-04 | Consistent responsive UI across all Student/Supervisor screens, accessible interactions and complete workflow states. | Existing F-01 to F-12 behavior and released CR-01; F-11 for final integration. |
 | Integration and hardening | Applicable FR, BR and NFR | Resolve defects, improve failure handling and usability, run regression and demonstrate release readiness. | Integrated Sprint 1 and 2 increments; UAT and maintenance results. |
+
+## Feature ownership and approval records
+
+| Feature | Owner | Peer reviewer | Branch / PR base | Approval record |
+|---|---|---|---|---|
+| F-11 Progress board and reports | Drarun / N0M3KM | Jinnakan | feature/11-progress-board -> sprint-3-staging | decisions.md; exact contract commit and review URL pending |
+| F-12 Search and filter | Drarun / N0M3KM | Jinnakan | feature/12-search -> sprint-3-staging | decisions.md; D-21/D-22 pending explicit records |
+| F-13 UI refresh (optional/stretch) | Drarun (proposed) | Jinnakan (proposed) | feature/13-ui-refresh -> sprint-3-staging, only if authorized | Design and schedule NOT APPROVED; outside final DoD/ledger |
+
+Record D-21/D-22 decisions and review URLs in the [decision register](decisions.md), then update the SRS status cells and affected contracts. Do not infer approval from historical merges.
 
 ## Work packages and integration
 
@@ -67,3 +78,7 @@ These dates are proposed planning targets, not completion evidence. Final submis
 ## Historical F-12 integration update
 
 PR #67 merged F-12 into Sprint 3 staging at 4de11b4. The previous plan recorded only the local 1679d54 result; final integrated acceptance remains pending. F-11 owner is Drarun, reviewer Jinnakan; feature implementation remains planned.
+
+## F-13 proposal status and provenance
+
+F-13 provenance: UI improvement proposal discussed in the Codex chat on 2026-12-02. The clarification was "No one requests. I want to improve the UI." No named stakeholder request or public design/schedule approval is claimed. F-13 is optional stretch work, outside the required final DoD and verification ledger until design and schedule are approved. The reviewable public record is PR #72; future acceptance must name the approver, date, visual references and schedule decision.

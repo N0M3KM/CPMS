@@ -1,11 +1,11 @@
 # F-13 Application UI refresh
 
-**Version:** 1.0, 2026-12-02, documentation draft for review.
+**Version:** 1.1 (PR #72 review revision, 2026-12-02)
 **Owner:** Drarun 1016. **Reviewer:** Jinnakan 1010 (proposed assignments).
 **Requirements:** FR-13 (new UI requirement), NFR-04, FR-01 to FR-12 regression, NFR-01/03/11.
 **Depends on:** existing F-01 to F-12 contracts and released CR-01; F-11 board integration for final acceptance.
 **Branch:** feature/13-ui-refresh, based on sprint-3-staging.
-**Status:** specification only. User requested adding F-13; design review, implementation approval, execution and peer acceptance remain pending.
+**Status:** optional / stretch proposal; outside the required final DoD and ledger until design and schedule approval. Specification only. Proposal covers adding F-13; design review, implementation approval, execution and peer acceptance remain pending.
 
 ## Goal and boundaries
 
@@ -51,10 +51,15 @@ Each AC maps to TEST-105 to TEST-110 in [STS](sts.md). These IDs follow the exis
 
 No new endpoint, environment setting, database entity or migration is specified. F-11/F-12 and existing write contracts remain the sources of behavior. Component refactoring must stay within the existing client architecture and avoid speculative abstractions.
 
-Review F-13 independently on its feature branch against sprint-3-staging. Follow [AGENTS.md](../../../AGENTS.md) for Issues, approval, tests and integration; this contract does not authorize publication of Issues or a PR. Include FR-13 and actual verification in the [final-delivery matrix](../../final-delivery.md). F-13 is added scope requested by the user, not a claim that the course rubric specifically requires a redesign.
+Review F-13 independently on its feature branch against sprint-3-staging. Follow [AGENTS.md](../../../AGENTS.md) for Issues, approval, tests and integration; this contract does not authorize publication of Issues or a PR. Keep FR-13 outside the required [final-delivery matrix](../../final-delivery.md) until design and schedule approval; then record a visible scope revision and actual results. F-13 is added scope requested by the user, not a claim that the course rubric specifically requires a redesign.
 
 ## Version history
 
 | Version | Date | Change |
 |---|---|---|
-| 1.0 | 2026-12-02 | User requested missing F-13; define whole-application UI refresh, screen coverage and AC/TEST-105 to 110. Reserve F-11 for Progress board and reports. |
+| 1.1 | 2026-12-02 | F-13 optional/stretch outside final gate until design/schedule approval; clarify provenance and review records. |
+| 1.0 | 2026-12-02 | Proposal covers missing F-13; define whole-application UI refresh, screen coverage and AC/TEST-105 to 110. Reserve F-11 for Progress board and reports. |
+
+## F-13 proposal status and provenance
+
+F-13 provenance: UI improvement proposal discussed in the Codex chat on 2026-12-02. The clarification was "No one requests. I want to improve the UI." No named stakeholder request or public design/schedule approval is claimed. F-13 is optional stretch work, outside the required final DoD and verification ledger until design and schedule are approved. The reviewable public record is PR #72; future acceptance must name the approver, date, visual references and schedule decision.

@@ -1,19 +1,20 @@
 # CPMS Traceability (Part B)
 
+**Version:** 3.2 (PR #72 review revision, 2026-12-02)
+
 ## Final-delivery revision (2026-12-02)
 
 | Added requirement | Feature / sprint | AC | Planned verification | Final result |
 |---|---|---|---|---|
-| FR-13; NFR-04; regression of FR-01 to FR-12 | F-13 UI refresh / 3 | AC-105 to 110 | TEST-105 to 110; screen checklist, browser/viewport/accessibility checks and independent UAT; actual files/version pending | INCOMPLETE |
+| FR-13; NFR-04; regression of FR-01 to FR-12 | F-13 UI refresh / 3 | AC-105 to 110 | TEST-105 to 110; screen checklist, browser/viewport/accessibility checks and independent UAT; actual files/version pending | OPTIONAL / NOT APPROVED |
 
-Version addition (2026-12-02): user requested missing F-13. F-11 retains its Progress board and reports scope. Add the row above to the final matrix; preserve all earlier IDs.
+Version addition (2026-12-02): user requested missing F-13. F-11 retains its Progress board and reports scope. Keep this optional proposal outside the final matrix until design and schedule are approved; preserve all earlier IDs.
 
-This file's original table below is a historical planning map. The user-requested [final-delivery ledger](final-delivery.md#final-requirement-to-verification-ledger) extends it to every FR-01 to FR-12, BR-01 to BR-11 and NFR-01 to NFR-12, including released CR-01. Final execution results remain INCOMPLETE until an actual test/file or measurement, outcome and assessed commit are recorded. The [Sprint 3 STS](sprints/sprint-3/sts.md#final-delivery-acceptance-2026-12-02) maps F-11 AC/TEST-73 to 78 and 102 to 104, and F-12 AC/TEST-79 to 86, 96, 97 and 99. This revision supersedes the old coverage-gap statement that later features have no contracts.
+This file's original table below is a historical planning map. The proposed [final-delivery ledger](final-delivery.md#final-requirement-to-verification-ledger) extends it to every FR-01 to FR-12, BR-01 to BR-11 and NFR-01 to NFR-12, including released CR-01. Final execution results remain INCOMPLETE until an actual test/file or measurement, outcome and assessed commit are recorded. The [Sprint 3 STS](sprints/sprint-3/sts.md#final-delivery-acceptance-2026-12-02) maps F-11 AC/TEST-73 to 78 and 102 to 104, and F-12 AC/TEST-79 to 86, 96, 97 and 99. This revision supersedes the old coverage-gap statement that later features have no contracts.
 
 Version history addition: 2026-12-02, final assessment coverage and evidence fields added; no historical or final passing results invented. Confirm the released Sprint 2/CR-01 contracts against the remote baseline before assembling the final PDF.
 
 
-**Version:** 2.1 (Sprint 1 baseline)
 **Related:** [SRS](srs.md) · [Features](features.md) · [Sprint 1 STS](sprints/sprint-1/sts.md) · [Security test plan](security-test-plan.md)
 
 `TEST-nn` verifies `AC-nn` one to one for AC-01 to AC-41; TEST-42 and TEST-43 are end-to-end browser journeys. Test files exist for every row; observed results, the actual test names and any gaps are in Part F of the submission and in `docs/sprints/sprint-1/evidence/`.
@@ -97,3 +98,12 @@ BR-01 is revised in SRS 3.0 (unique revision numbers); AC-23 and TEST-23 stay va
 - 2026-11-06: Domain reworked from proposal approval to Theme 6 (teams, milestones, submissions, feedback). All FR, BR, AC and TEST IDs renumbered; recorded in each document's version history.
 
 Local verification update (2026-11-26). F-12 includes the browser workflow and the bounded search rule. Tested feature commit `1679d5484d67b178e6d1134e1e4231e5b9e76b7b`. Staging review and deployment remain pending.
+
+## Version history
+
+| Version | Date | Change |
+|---|---|---|
+| 3.2 | 2026-12-02 | PR #72 review; F-13 optional pending design/schedule. |
+| 3.1 proposed | 2026-11-28 | CR-01 mappings (previous version note). |
+| 3.0 | 2026-11-25 | Sprint 2/3 traceability (previous version note). |
+| 2.1 | 2026-11-07 | Historical Sprint 1 baseline. |

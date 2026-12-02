@@ -39,6 +39,6 @@ Each sprint has a staging branch; every feature branch comes from and returns to
 
 ## Final-delivery completion revision
 
-Scope addition (2026-12-02): the user requested F-13 Application UI refresh for Sprint 3. Include FR-13 and AC/TEST-105 to 110 in final acceptance, while retaining F-11 Progress board and reports and F-12 Search and filter. See the [F-13 contract](sprint-3/F-13-ui-refresh.md). Replan effort and record visual design/implementation approvals before starting; this revision is documentation only.
+Scope addition (2026-12-02): the UI improvement proposal covers F-13 Application UI refresh for Sprint 3. Keep FR-13 and AC/TEST-105 to 110 outside required final acceptance until design and schedule approval, while retaining F-11 Progress board and reports and F-12 Search and filter. See the [F-13 contract](sprint-3/F-13-ui-refresh.md). Replan effort and record visual design/implementation approvals before starting; this revision is documentation only.
 
 Together the allocations cover FR-01 to FR-12; allocation does not establish completion. The original table records planned checkpoints. The 2026-12-02 review found Sprint 2 implemented/released and F-12 integrated, while F-11 remains incomplete. Revised Sprint 3 [contracts and STS](sprint-3/plan.md) now define final completion. Reconcile released CR-01 into Sprint 3, complete F-11, and verify all three sprints on the final version against [final-delivery Parts A-E](../final-delivery.md). User authorization covers this documentation revision; implementation/release gates remain applicable.
