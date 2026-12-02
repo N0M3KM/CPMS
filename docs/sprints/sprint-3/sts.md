@@ -170,7 +170,7 @@ These are planned test targets for the [F-13 contract](F-13-ui-refresh.md). Thes
 
 | Test / AC | Level and proposed file/record | Action and assertions | Final result |
 |---|---|---|---|
-| TEST-105 / AC-105 | E2E, e2e/f13-ui-refresh.spec.ts; screen checklist | Both roles navigate Home/Search/Progress/team/milestone; every contract screen uses reviewed components with working links/actions | INCOMPLETE |
+| TEST-105 / AC-105 | Browser journeys and screen checklist | Both roles navigate Home, Search, team detail and milestone detail. Applicable F-13 screens use reviewed components and working links/actions. | INCOMPLETE |
 | TEST-106 / AC-106 | Browser + manual, same spec and UI review record | Inspect every screen at widths 360/768/1440 and 200% zoom; no overlap/page overflow; labelled scrollable tables permitted | INCOMPLETE |
 | TEST-107 / AC-107 | Browser/manual + contrast calculation | Keyboard through workflows; labels/headings/focus/announcements and retained invalid inputs; text contrast >=4.5:1; meaning without color | INCOMPLETE |
 | TEST-108 / AC-108 | E2E, same spec | Exercise loading/empty/success; intercept expected errors/401; retry works; pending prevents duplicate request; sign-out failure recoverable | INCOMPLETE |

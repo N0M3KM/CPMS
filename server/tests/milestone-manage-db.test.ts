@@ -37,7 +37,7 @@ describe('F-09 edit a milestone', () => {
       .send({ title: '  Prototype demo v2  ', description: 'Demo the working prototype to the supervisor.' }).expect(200);
     expect(res.body).toEqual({
       id: M, teamId: id(101), title: 'Prototype demo v2', description: 'Demo the working prototype to the supervisor.',
-      dueAt: before.dueAt.toISOString(), closedAt: null,
+      dueAt: before.dueAt.toISOString(), gracePeriodMinutes: 0, submissionClosesAt: before.dueAt.toISOString(), closedAt: null,
     });
     const after = await stored(M);
     expect(after).toMatchObject({ title: 'Prototype demo v2', description: 'Demo the working prototype to the supervisor.' });

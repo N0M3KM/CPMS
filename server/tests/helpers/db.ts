@@ -1,7 +1,6 @@
 import { PrismaClient } from '@prisma/client';
 
-export function createTestPrisma(): PrismaClient {
-  const url = process.env.DATABASE_URL ?? '';
+export function createTestPrisma(url = process.env.DATABASE_URL ?? ''): PrismaClient {
   const dbName = url ? new URL(url).pathname.replace(/^\//, '') : '';
   if (!dbName.endsWith('_test')) throw new Error('Test helper refuses non-test database');
   return new PrismaClient({ datasources: { db: { url } } });

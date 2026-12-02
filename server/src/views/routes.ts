@@ -1,5 +1,6 @@
 import type { Prisma, PrismaClient } from '@prisma/client';
 import type { Express } from 'express';
+import { submissionClosesAt } from '../domain/deadline.js';
 import type { Clock } from '../platform/clock.js';
 import { AppError } from '../platform/errors.js';
 import { pickFields } from '../security/dto.js';
@@ -11,7 +12,7 @@ import { noStore } from './no-store.js';
 import { milestoneStatus } from './status.js';
 
 const personFields = { id: true, name: true } as const;
-const milestoneFields = { id: true, title: true, dueAt: true } as const;
+const milestoneFields = { id: true, title: true, dueAt: true, gracePeriodMinutes: true } as const;
 const teamSelect = {
   id: true,
   name: true,
@@ -36,13 +37,12 @@ function teamDto({ id, name, supervisor, members }: TeamRow) {
   return { id, name, supervisor, members: members.map(({ student }) => student) };
 }
 
-// The team select loads only the newest revision of each milestone, so the first row is the current one.
-function statusOf(milestone: TeamRow['milestones'][number], now: Date) {
-  return milestoneStatus({ dueAt: milestone.dueAt, closedAt: milestone.closedAt, submission: milestone.submissions[0] ?? null }, now);
-}
-
 function milestoneDto(milestone: TeamRow['milestones'][number], now: Date) {
-  return { ...pickFields(milestone, ['id', 'title', 'dueAt']), status: statusOf(milestone, now) };
+  const cutoff = submissionClosesAt(milestone);
+  const status = milestoneStatus({
+    submissionClosesAt: cutoff, closedAt: milestone.closedAt, submission: milestone.submissions[0] ?? null,
+  }, now);
+  return { ...pickFields(milestone, ['id', 'title', 'dueAt']), submissionClosesAt: cutoff, status } as const;
 }
 
 const progressKey = {
@@ -62,12 +62,15 @@ export function mountScopedViews(
     const now = clock.now();
     const teams = rows.map(team => {
       const progress = { notSubmitted: 0, submitted: 0, reviewed: 0, overdue: 0, closed: 0 };
-      let nextDue: Pick<TeamRow['milestones'][number], 'id' | 'title' | 'dueAt'> | null = null;
+      let nextDue: Omit<ReturnType<typeof milestoneDto>, 'status'> | null = null;
       for (const milestone of team.milestones) {
-        const status = statusOf(milestone, now);
+        const { status, ...candidate } = milestoneDto(milestone, now);
         progress[progressKey[status]]++;
-        if (status === 'NOT_SUBMITTED' && nextDue === null) {
-          nextDue = pickFields(milestone, ['id', 'title', 'dueAt']);
+        if (status !== 'NOT_SUBMITTED') continue;
+        const cutoff = candidate.submissionClosesAt.getTime();
+        const nextCutoff = nextDue?.submissionClosesAt.getTime() ?? Infinity;
+        if (cutoff < nextCutoff || (cutoff === nextCutoff && nextDue && candidate.id < nextDue.id)) {
+          nextDue = candidate;
         }
       }
       return { ...teamDto(team), progress, nextDue };
@@ -107,14 +110,15 @@ export function mountScopedViews(
     if (!milestone) throw AppError.notFound();
 
     // `submission` keeps its six Sprint 1 keys and is the current (last) revision; F-08 adds `revisions[]`.
-    const { submissions, ...rest } = milestone;
+    const { submissions, gracePeriodMinutes, ...rest } = milestone;
+    const cutoff = submissionClosesAt({ dueAt: milestone.dueAt, gracePeriodMinutes });
     const revisions = submissions.map(({ id, revisionNo, title, description, link, submittedAt, feedback, grade }) =>
       ({ revisionNo, id, title, description, link, submittedAt, feedback, grade }));
     const current = currentOf(submissions);
     const submission = current && pickFields(current, ['id', 'title', 'description', 'link', 'submittedAt', 'feedback']);
     res.json({
-      ...rest, submission, revisions,
-      status: milestoneStatus({ dueAt: milestone.dueAt, closedAt: milestone.closedAt, submission }, clock.now()),
+      ...rest, submissionClosesAt: cutoff, submission, revisions,
+      status: milestoneStatus({ submissionClosesAt: cutoff, closedAt: milestone.closedAt, submission }, clock.now()),
     });
   });
 }

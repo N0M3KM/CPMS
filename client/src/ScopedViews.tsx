@@ -23,7 +23,7 @@ type TeamSummary = {
   id: string;
   name: string;
   progress: { notSubmitted: number; submitted: number; reviewed: number; overdue: number; closed: number };
-  nextDue: MilestoneLink | null;
+  nextDue: (MilestoneLink & { submissionClosesAt: string }) | null;
 };
 type Team = {
   id: string;
@@ -44,6 +44,7 @@ type Revision = {
 };
 const MAX_REVISIONS = 5;
 type Milestone = MilestoneSummary & {
+  submissionClosesAt: string;
   teamId: string;
   description: string;
   closedAt: string | null;
@@ -171,6 +172,7 @@ export function SearchView() {
         </div>
         <button type="submit">Search</button>
       </form>
+      <p className="muted">Search covers up to 1,000 matching milestones you can access.</p>
       <DataView<SearchResult> key={query} path={`/search?${query}`} failureMessage="Could not load search results.">
         {({ items, total, page, limit }) => {
           const lastPage = Math.max(1, Math.ceil(total / limit));
@@ -197,7 +199,6 @@ export function SearchView() {
           );
         }}
       </DataView>
-      <p className="muted">Search covers up to 1,000 matching milestones you can access.</p>
     </section>
   );
 }
@@ -217,7 +218,7 @@ export function ScopedHome({ role }: { role: User['role'] }) {
                 {teams.map(team => (
                   <li className="card flow" key={team.id}>
                     <h3><Link to={`/teams/${team.id}`}>{team.name}</Link></h3>
-                    <dl className="progress-list" aria-label={`${team.name} milestone counts`}>
+                    <dl className="progress-list" role="group" aria-label={`${team.name} milestone counts`}>
                       <div><dt>{statusLabels.NOT_SUBMITTED}</dt><dd>{team.progress.notSubmitted}</dd></div>
                       <div><dt>{statusLabels.SUBMITTED}</dt><dd>{team.progress.submitted}</dd></div>
                       <div><dt>{statusLabels.REVIEWED}</dt><dd>{team.progress.reviewed}</dd></div>
@@ -225,8 +226,15 @@ export function ScopedHome({ role }: { role: User['role'] }) {
                       <div><dt>{statusLabels.CLOSED}</dt><dd>{team.progress.closed}</dd></div>
                     </dl>
                     <div className="next-due">
-                      <h4>Next due</h4>
-                      {team.nextDue ? <MilestoneItem milestone={team.nextDue} /> : <p>No upcoming work.</p>}
+                      <h4>Next submission cutoff</h4>
+                      {team.nextDue ? (
+                        <div className="milestone-row">
+                          <div>
+                            <Link to={`/milestones/${team.nextDue.id}`}>{team.nextDue.title}</Link>
+                            <div className="muted"><DateTime value={team.nextDue.submissionClosesAt} /></div>
+                          </div>
+                        </div>
+                      ) : <p>No upcoming work.</p>}
                     </div>
                   </li>
                 ))}
@@ -333,8 +341,25 @@ export function MilestoneView({ canSubmit = false, canReview = false }: { canSub
               <p><span className="status-badge">{statusLabels[milestone.status]}</span></p>
               {milestone.description && <p className="view-description">{milestone.description}</p>}
             </header>
-            <div className="detail-grid">
-              <section className="card flow" aria-labelledby="submission-title">
+            <div className="detail-grid milestone-detail-grid">
+              <aside className="flow milestone-sidebar" aria-label="Milestone details and actions">
+                <section className="card flow" aria-labelledby="milestone-dates">
+                  <h3 id="milestone-dates">Milestone details</h3>
+                  <p>Due <DateTime value={milestone.dueAt} /></p>
+                  {milestone.submissionClosesAt !== milestone.dueAt && (
+                    <p>Submissions close <DateTime value={milestone.submissionClosesAt} /></p>
+                  )}
+                  {milestone.closedAt && (
+                    <p>
+                      {milestone.status !== 'CLOSED' && <><span className="status-badge">Closed</span>{' '}</>}
+                      Closed on <DateTime value={milestone.closedAt} />
+                    </p>
+                  )}
+                </section>
+                {/* The server checks team scope for every management request. */}
+                {canReview && !milestone.closedAt && <ManageMilestone milestone={milestone} onChanged={reload} />}
+              </aside>
+              <section className="card flow submission-panel" aria-labelledby="submission-title">
                 <h3 id="submission-title">Submission</h3>
                 {milestone.submission ? (
                   <>
@@ -354,7 +379,7 @@ export function MilestoneView({ canSubmit = false, canReview = false }: { canSub
                     ) : canReview ? <FeedbackForm submissionId={milestone.submission.id} onSaved={reload} onStale={refresh} />
                       : <p>No feedback yet.</p>}
                     {milestone.revisions.length > 1 && <RevisionHistory revisions={milestone.revisions} />}
-                    {canSubmit && !milestone.closedAt && Date.now() <= Date.parse(milestone.dueAt)
+                    {canSubmit && !milestone.closedAt && Date.now() <= Date.parse(milestone.submissionClosesAt)
                       && milestone.revisions.length < MAX_REVISIONS
                       && <ReviseWorkForm milestoneId={milestone.id} onRevised={reload} />}
                   </>
@@ -363,20 +388,6 @@ export function MilestoneView({ canSubmit = false, canReview = false }: { canSub
                   : canSubmit ? <SubmitWorkForm milestoneId={milestone.id} onSubmitted={reload} />
                   : <p>No submission yet.</p>}
               </section>
-              <aside className="flow" aria-label="Milestone details and actions">
-                <section className="card flow" aria-labelledby="milestone-dates">
-                  <h3 id="milestone-dates">Milestone details</h3>
-                  <div><h4>Due</h4><p><DateTime value={milestone.dueAt} /></p></div>
-                  {milestone.closedAt && (
-                    <p>
-                      {milestone.status !== 'CLOSED' && <><span className="status-badge">Closed</span>{' '}</>}
-                      Closed on <DateTime value={milestone.closedAt} />
-                    </p>
-                  )}
-                </section>
-                {/* The server checks team scope for every management request. */}
-                {canReview && !milestone.closedAt && <ManageMilestone milestone={milestone} onChanged={reload} />}
-              </aside>
             </div>
           </section>
         );

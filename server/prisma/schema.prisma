@@ -69,6 +69,7 @@ model Milestone {
   title       String
   description String   @default("")
   dueAt       DateTime
+  gracePeriodMinutes Int @default(0)
   createdById String   @db.Uuid
   createdAt   DateTime @default(now())
   // Set once when a supervisor closes the milestone (BR-09); null while it is open.
