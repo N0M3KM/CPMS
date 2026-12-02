@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { BrowserRouter, NavLink, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { currentUser, signOut, type User } from './auth-api';
 import { Login } from './Login';
+import { ProgressView } from './ProgressView';
 import { MilestoneView, ScopedHome, SearchView, SessionEndedContext, TeamView } from './ScopedViews';
 import './styles.css';
 
@@ -43,6 +44,7 @@ function SignedInView({ user, onSignOut, title, children }: {
           <span className="brand">CPMS</span>
           <nav className="workspace-nav" aria-label="Account">
             <NavLink to={homePath(user)} end>Home</NavLink>
+            <NavLink to="/progress">Progress</NavLink>
             <NavLink to="/search">Search milestones</NavLink>
           </nav>
           <div className="account-actions">
@@ -105,6 +107,7 @@ function App() {
         <Route path="/student" element={renderHome('/student')} />
         <Route path="/supervisor" element={renderHome('/supervisor')} />
         <Route path="/search" element={renderSignedIn('Search milestones', <SearchView />)} />
+        <Route path="/progress" element={renderSignedIn('Progress', <ProgressView />)} />
         <Route path="/teams/:teamId" element={renderSignedIn(
           'Team detail', <TeamView canCreate={user.role === 'SUPERVISOR'} />,
         )} />
