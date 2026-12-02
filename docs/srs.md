@@ -1,5 +1,14 @@
 # CPMS Software Requirements Specification (Part A)
 
+## Final-delivery reconciliation addendum (2026-12-02)
+
+User-requested documentation revision: the baseline below must be reconciled with released Sprint 2 and CR-01 behavior before final publication. The reviewed Sprint 3 plan identifies exact source versions. F-11/FR-11 remains required for final delivery; its earlier deferral applied only to Deliverable 2. F-12 searches milestone titles with status/team filtering and the explicitly documented window, rather than all entity types. Revised contracts: [F-11](sprints/sprint-3/F-11-progress-board.md), [F-12](sprints/sprint-3/F-12-search-filter.md).
+
+Final cutoff policy follows released CR-01: persisted gracePeriodMinutes is 0, 15, 30 or 60 (default 0), fixed at creation. submissionClosesAt is dueAt plus grace minutes. First submissions and revisions are accepted through the cutoff inclusive while open; an open unsubmitted milestone is OVERDUE only afterward. Closed and current-revision status precedence still applies. F-11 and F-12 must use the same helper as submission enforcement and detail views. Preserve the released BR-01/08 revision policy, BR-09 lifecycle and BR-10 grade policy when reconciling the older text below.
+
+Version history addition: 2026-12-02, final scope and cutoff reconciliation documented for review. Final verification targets for all FR/BR/NFR IDs are in the [final-delivery ledger](final-delivery.md). This addendum does not claim that this staging baseline implements the later baseline or that pending instructor decisions are approved.
+
+
 **Version:** 3.1 proposed (Lab 7 CR-01, 2026-11-28)
 **Product:** Course Project Management System (CPMS), CPE 334, Theme 6
 **Related:** [Features](features.md) · [Traceability](traceability.md) · [System SDS](system-sds.md) · [Sprint plan](sprints/plan.md) · [Security test plan](security-test-plan.md) · [Change register](sprints/sprint-2/change-register.md)

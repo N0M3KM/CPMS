@@ -1,12 +1,13 @@
 # CPMS Three-Sprint Plan (Part D)
 
-**Version:** 2.2 (Sprint 2 approved 2026-11-25; Sprint 3 proposed, approval pending)
+**Version:** 2.3 (final-delivery planning revision for review, 2026-12-02)
 **Related:** [Features](../features.md) · [Traceability](../traceability.md) · [Sprint 1 plan](sprint-1/plan.md)
 
 ## Version history
 
 | Version | Date | Change |
 |---|---|---|
+| 2.3 | 2026-12-02 | Require F-11 and released CR-01 integration, final verification and Parts A-E evidence. |
 | 2.2 | 2026-11-25 | Sprint 2 approved (2026-11-25, Drarun's approving reviews on PR #59, #60, #61) and Sprint 3 proposed, with detailed contracts (F-08 to F-12) and decisions D-16 to D-23; Sprint 3 approval from Drarun and the instructor or TA is pending. F-12 is the Sprint 3 feature implemented for Deliverable 2; F-11 has a contract only. Staging branches follow AGENTS.md: `sprint-3-staging` is cut after the Sprint 2 release. |
 | 2.1 | 2026-11-07 | Status updated after Sprint 1 implementation; no requirement, rule or acceptance-criteria change. |
 | 2.0 | 2026-11-06 | Reworked for Theme 6; Sprint 2 and 3 allocation follows the theme's later-sprint list. |
@@ -35,3 +36,7 @@ Out of scope: self-registration, password recovery, grades, revisions, milestone
 ## Branching
 
 Each sprint has a staging branch; every feature branch comes from and returns to it, per [AGENTS.md](../../AGENTS.md). Sprint 1 integrates on `sprint-1-staging`, then a reviewed release PR goes to `main` and is tagged.
+
+## Final-delivery completion revision
+
+Together the allocations cover FR-01 to FR-12; allocation does not establish completion. The original table records planned checkpoints. The 2026-12-02 review found Sprint 2 implemented/released and F-12 integrated, while F-11 remains incomplete. Revised Sprint 3 [contracts and STS](sprint-3/plan.md) now define final completion. Reconcile released CR-01 into Sprint 3, complete F-11, and verify all three sprints on the final version against [final-delivery Parts A-E](../final-delivery.md). User authorization covers this documentation revision; implementation/release gates remain applicable.

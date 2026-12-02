@@ -1,5 +1,12 @@
 # CPMS Traceability (Part B)
 
+## Final-delivery revision (2026-12-02)
+
+This file's original table below is a historical planning map. The user-requested [final-delivery ledger](final-delivery.md#final-requirement-to-verification-ledger) extends it to every FR-01 to FR-12, BR-01 to BR-11 and NFR-01 to NFR-12, including released CR-01. Final execution results remain INCOMPLETE until an actual test/file or measurement, outcome and assessed commit are recorded. The [Sprint 3 STS](sprints/sprint-3/sts.md#final-delivery-acceptance-2026-12-02) maps F-11 AC/TEST-73 to 78 and 102 to 104, and F-12 AC/TEST-79 to 86, 96, 97 and 99. This revision supersedes the old coverage-gap statement that later features have no contracts.
+
+Version history addition: 2026-12-02, final assessment coverage and evidence fields added; no historical or final passing results invented. Confirm the released Sprint 2/CR-01 contracts against the remote baseline before assembling the final PDF.
+
+
 **Version:** 2.1 (Sprint 1 baseline)
 **Related:** [SRS](srs.md) · [Features](features.md) · [Sprint 1 STS](sprints/sprint-1/sts.md) · [Security test plan](security-test-plan.md)
 

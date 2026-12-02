@@ -24,3 +24,11 @@ Repository-wide working, Git, security, and review rules are in [AGENTS.md](../A
 - [Sprint 3 plan](sprints/sprint-3/plan.md), contracts [F-11](sprints/sprint-3/F-11-progress-board.md) and [F-12](sprints/sprint-3/F-12-search-filter.md), [test specification](sprints/sprint-3/sts.md).
 
 Status words: planned, in progress, implemented, tested, accepted. Nothing is marked tested or accepted without a recorded result.
+
+## Sprint 3 and final delivery
+
+- [Sprint 3 plan](sprints/sprint-3/plan.md), [F-11 progress board/report contract](sprints/sprint-3/F-11-progress-board.md) and [F-12 search/filter contract](sprints/sprint-3/F-12-search-filter.md).
+- [Sprint 3 STS and final DoD](sprints/sprint-3/sts.md); [remaining work](sprints/sprint-3/remaining-work.md).
+- [Final-delivery record](final-delivery.md): final-assessment Parts A-E, submission checklist, complete FR/BR/NFR verification targets and evidence fields.
+
+Version note (2026-12-02): the user authorized these documentation revisions. Historical Deliverable 1 sections above retain their original purpose. Final acceptance uses the new final-delivery record; implementation, peer acceptance and publication retain the root approval gates. Historical remote source/evidence versions are identified in the Sprint 3 plan; the reviewed staging baseline is not a final release.

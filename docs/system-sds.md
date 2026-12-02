@@ -1,5 +1,18 @@
 # CPMS System-Level Software Design Specification (Part C)
 
+## Final Sprint 3 design addendum (2026-12-02)
+
+This user-requested revision adds the final design targets to the baseline below. Reconcile the complete SDS with released Sprint 2/CR-01 before embedding it in the final PDF; do not describe planned F-11 as deployed. Exact reviewed source versions are in the [Sprint 3 plan](sprints/sprint-3/plan.md).
+
+- F-11 adds authenticated GET /api/progress for both roles, a Progress navigation page, scoped team rows and report totals. Apply session-derived team scope in the database before aggregation. Count every scoped milestone once using the newest revision and shared status helper. No search-window cap and no new F-11 tables/migration. DTO/error shapes and query rejection are defined in the [contract](sprints/sprint-3/F-11-progress-board.md).
+- F-12 GET /api/search matches milestone titles only, filters by computed status/team, and pages within its documented 1,000-row window. Scope precedes filtering/counting/paging; no foreign counts. See its [contract](sprints/sprint-3/F-12-search-filter.md).
+- Released CR-01 persists gracePeriodMinutes with default zero and allowed values 0/15/30/60 through an additive migration. Share submissionClosesAt calculation across writes, detail, board and search. Use the server clock and strict greater-than cutoff for overdue; never let a client-provided identity/role determine scope.
+- Both read endpoints use whitelist DTOs, no-store and backend authentication. Anonymous/expired/revoked sessions return 401; both roles may read their scope. Existing write-role denials and uniform foreign/missing 404 remain required.
+- Release the reviewed final commit on main and deploy the same version with durable PostgreSQL; record image/revision/version and persisted retrieval before/after redeploy. Keep secrets in environment/private handoff and placeholders in examples.
+
+Version history addition: 2026-12-02, final board/search/cutoff/access/deployment targets added for review; final verification and complete-document reconciliation remain open in [final delivery](final-delivery.md).
+
+
 **Version:** 3.1 proposed (Lab 7 CR-01, 2026-11-28)
 **Related:** [SRS](srs.md) · [Architecture plan](architecture.md) · [Sprint 1 plan](sprints/sprint-1/plan.md) · [Sprint 2 plan](sprints/sprint-2/plan.md) · [Sprint 3 plan](sprints/sprint-3/plan.md) · [AGENTS.md](../AGENTS.md)
 
