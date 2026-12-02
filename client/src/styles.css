@@ -140,6 +140,19 @@ form :disabled { cursor: wait; }
 .filter-field { display: grid; gap: 0.3rem; min-width: 0; }
 .filter-field label, .search-filters button { margin: 0; }
 
+.progress-table-scroll { overflow: auto; }
+.progress-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.progress-table caption { text-align: start; font-weight: 750; padding-bottom: 0.75rem; }
+.progress-table th, .progress-table td {
+  border-bottom: 1px solid var(--border);
+  padding: 0.65rem 0.75rem;
+  text-align: end;
+  white-space: nowrap;
+}
+.progress-table th:first-child { text-align: start; white-space: normal; overflow-wrap: anywhere; min-width: 7rem; }
+.progress-table tfoot { font-weight: 750; background: var(--page); }
+.progress-table tfoot > tr > * { border-bottom: 0; }
+
 @media (max-width: 46rem) {
   .detail-grid { grid-template-columns: minmax(0, 1fr); }
   .milestone-detail-grid { grid-template-areas: "details" "submission"; }

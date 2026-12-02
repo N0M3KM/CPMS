@@ -20,7 +20,7 @@
 
 Complete F-11 and F-12, integrate the accepted Sprint 1/2 and Lab 7 behavior, verify and release the whole product. This request authorizes documentation updates. Implementation still follows the approval gates in AGENTS.md. Contracts: [F-11](F-11-progress-board.md), [F-12](F-12-search-filter.md), [F-13](F-13-ui-refresh.md); acceptance: [STS](sts.md); final submission: [final delivery](../../final-delivery.md).
 
-Reviewed baseline: remote sprint-3-staging at 4de11b41ecd17591cd4a3bacb68211b1d8948967. It contains F-12 but no F-11. The reviewed main release 35a5b1bd78447f549f6e1df26faa7df7e1d9659e includes seven newer commits and released CR-01 grace periods. Reconcile that accepted release into Sprint 3 through the repository review process before feature integration. These are historical reference versions, not a submitted final release.
+F-11 is based on Sprint 3 staging `49a63b3`, which integrated F-13 and released CR-01 through PR #74. F-12 uses the released cutoff rules at this baseline. See the [F-11 verification record](evidence/F-11-verification.md) for the local candidate results.
 
 | Feature | Requirement | Planned outcome | Dependencies |
 |---|---|---|---|
@@ -66,7 +66,7 @@ For Deliverable 2, record Sprint 3 contracts and actual working progress, a boun
 | Work | Owner | Reviewer | Proposed target | Current status |
 |---|---|---|---|---|
 | Reconcile released main/CR-01 with Sprint 3 | Drarun | Jinnakan | 2026-12-03 | Open |
-| F-11 API, board and tests | Drarun | Jinnakan | 2026-12-05 | Incomplete; approval before implementation |
+| F-11 API, board and tests | Drarun | Jinnakan | 2026-12-05 | Implemented and verified locally; peer review and CI pending |
 | F-12 regression, access, accessibility and timing | Jinnakan | Drarun | 2026-12-06 | Historical pass; final results pending |
 | F-13 visual references, UI refresh and cross-feature regression | Drarun (proposed) | Jinnakan (proposed) | Replan against Dec 13 deadline before implementation | Contract only; design and implementation approval pending |
 | Defect fixes and independent UAT/re-tests | Both; external tester identified in records | Teammate plus independent tester | 2026-12-09 | Pending |
@@ -77,7 +77,7 @@ These dates are proposed planning targets, not completion evidence. Final submis
 
 ## Historical F-12 integration update
 
-PR #67 merged F-12 into Sprint 3 staging at 4de11b4. The previous plan recorded only the local 1679d54 result; final integrated acceptance remains pending. F-11 owner is Drarun, reviewer Jinnakan; feature implementation remains planned.
+PR #67 merged F-12 into Sprint 3 staging at `4de11b4`. The local F-11 candidate passed F-12 API and browser regression after the Lab 7 integration. Final integrated acceptance remains pending.
 
 ## F-13 proposal status and provenance
 

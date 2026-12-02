@@ -9,6 +9,7 @@ import { scopeFor, teamWhere } from '../security/team-access.js';
 import { parse, uuidSchema } from '../security/validate.js';
 import { currentOf } from './current-revision.js';
 import { noStore } from './no-store.js';
+import { emptyProgressCounts, progressKey } from './progress-counts.js';
 import { milestoneStatus } from './status.js';
 
 const personFields = { id: true, name: true } as const;
@@ -45,14 +46,6 @@ function milestoneDto(milestone: TeamRow['milestones'][number], now: Date) {
   return { ...pickFields(milestone, ['id', 'title', 'dueAt']), submissionClosesAt: cutoff, status } as const;
 }
 
-const progressKey = {
-  NOT_SUBMITTED: 'notSubmitted',
-  SUBMITTED: 'submitted',
-  REVIEWED: 'reviewed',
-  OVERDUE: 'overdue',
-  CLOSED: 'closed',
-} as const;
-
 export function mountScopedViews(
   app: Express, security: SecurityKit, prisma: PrismaClient, clock: Clock,
 ): void {
@@ -61,7 +54,7 @@ export function mountScopedViews(
     const rows = await prisma.team.findMany({ where, select: teamSelect, orderBy: { name: 'asc' } });
     const now = clock.now();
     const teams = rows.map(team => {
-      const progress = { notSubmitted: 0, submitted: 0, reviewed: 0, overdue: 0, closed: 0 };
+      const progress = emptyProgressCounts();
       let nextDue: Omit<ReturnType<typeof milestoneDto>, 'status'> | null = null;
       for (const milestone of team.milestones) {
         const { status, ...candidate } = milestoneDto(milestone, now);

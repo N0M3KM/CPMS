@@ -3,7 +3,7 @@
 **Version:** 1.6 (PR #72 review revision, 2026-12-02)
 
 
-**Approval status:** user requested this documentation revision. F-12 has historical local verification and staging integration. F-11 implementation approval and final integrated acceptance remain pending. The final-delivery section below governs final completion; earlier Deliverable 2 status tables are historical.
+**Approval status:** F-11 implementation was authorized on 2026-12-02. The [local F-11 evidence](evidence/F-11-verification.md) records the new API/DB and browser results. Final integrated acceptance remains pending. Earlier Deliverable 2 status tables are historical.
 **Related:** [Sprint 3 plan](plan.md) · [F-11 contract](F-11-progress-board.md) · [F-12 contract](F-12-search-filter.md) · [Sprint 1 STS](../sprint-1/sts.md) · [Traceability](../../traceability.md) · [Security test plan](../../security-test-plan.md)
 
 ## Version history
@@ -131,8 +131,8 @@ This section supersedes the Deliverable 2 completion rules for final delivery. A
 |---|---|---|---|---|
 | TEST-73 / AC-73 | API/DB, progress-db.test.ts | Sign in S1 then S2; request /api/progress | S1 has Teams A/B only; S2 has C only; all five status counters present | INCOMPLETE |
 | TEST-74 / AC-74 | API/DB, progress-db.test.ts | Sign in A1 then B1 | Only own-team row; no foreign identifiers or counts | INCOMPLETE |
-| TEST-75 / AC-75 | Unit + API/DB, progress-policy.test.ts and progress-db.test.ts | Mixed statuses; more than 1,000 scoped milestones | Each milestone counted once; team totals equal five counters; summary equals sum of rows; no search cap | INCOMPLETE |
-| TEST-76 / AC-76 | Unit + API/DB, same files | Fixed clock, current revision, closed/past-due states | REVIEWED > SUBMITTED > CLOSED > OVERDUE > NOT_SUBMITTED; latest revision controls feedback status; use CR-01 cutoff | INCOMPLETE |
+| TEST-75 / AC-75 | API/DB, progress-db.test.ts | Mixed statuses; more than 1,000 scoped milestones | Each milestone counted once; team totals equal five counters; summary equals sum of rows; no search cap | INCOMPLETE |
+| TEST-76 / AC-76 | API/DB, progress-db.test.ts; existing milestone-status.test.ts | Fixed clock, current revision, closed/past-due states | REVIEWED > SUBMITTED > CLOSED > OVERDUE > NOT_SUBMITTED; latest revision controls feedback status; use CR-01 cutoff | INCOMPLETE |
 | TEST-77 / AC-77 | API/DB, progress-db.test.ts | Student with no team; supervisor with none; team with zero milestones | 200; empty collection/zero totals or zero-valued team row; no error | INCOMPLETE |
 | TEST-78 / AC-78 | API/DB, progress-db.test.ts | Create, submit, review and close foreign milestones between reads | Caller-visible board and totals unchanged; no foreign ID/name/count | INCOMPLETE |
 | TEST-99 / AC-99 | API/DB, search-db.test.ts | Grace 0/15/30/60; at dueAt, cutoff, cutoff+1 ms; foreign fixture | Open unsubmitted row stays NOT_SUBMITTED through cutoff then OVERDUE; scope/order/cap retained | INCOMPLETE |
@@ -140,7 +140,7 @@ This section supersedes the Deliverable 2 completion rules for final delivery. A
 | TEST-103 / AC-103 | E2E, e2e/f11-progress.spec.ts; manual contrast | Student and supervisor navigation; intercept read failure/401; keyboard | Correct rows/totals and team links; loading/empty/retry/sign-in states; labelled text counts; contrast >=4.5:1 | INCOMPLETE |
 | TEST-104 / AC-104 | API/DB + security matrix, progress-db.test.ts | Missing/expired/revoked cookie; invalid/repeated params; authenticated successful reads | 401 before 400; strict DTO/error fields; no-store; no SQL/stack/hash/session; protected route matrix includes GET /api/progress | INCOMPLETE |
 
-Proposed files above are test targets, not claims they exist. TEST-76's old dueAt equality fixture remains valid at zero grace; test nonzero grace through TEST-102. Run TEST-79 to 86, 96 and 97 against the final integrated version as well; retained historical green statuses do not replace these results.
+F-11's API and database cases run in `server/tests/progress-db.test.ts`, together with the existing status and security suites. TEST-103 runs in `e2e/f11-progress.spec.ts`. TEST-76's dueAt equality fixture is the zero-grace case. TEST-102 covers nonzero grace. The [local verification results](evidence/F-11-verification.md) include F-12 regression. The final execution column remains open until the assessed release has its own evidence.
 
 ### TDD and regression evidence
 

@@ -19,7 +19,7 @@ Source: CPE 334 Final Project Delivery, supplied as `project_final_delivery_v1 (
 | Independent UAT tester and retest version | PENDING |
 | Final PDF and joint YouTube video | PENDING |
 
-Reviewed reference versions: Sprint 3 `4de11b41ecd17591cd4a3bacb68211b1d8948967` and newer main release `35a5b1bd78447f549f6e1df26faa7df7e1d9659e`. Neither is designated the final submitted release here. F-01 to F-10 and F-12 have historical implementation/evidence; F-11 remains unimplemented. CR-01 is released on newer main and must be reconciled into Sprint 3. The older local checkout is not evidence that current remote source is absent.
+Sprint 3 staging `49a63b3` includes released Lab 7 behavior and F-13 through PR #74. F-11 is implemented and locally verified on its feature branch. Peer review, CI and acceptance on the final assessed release remain pending. See [F-11 verification](sprints/sprint-3/evidence/F-11-verification.md).
 
 ## Required final PDF
 

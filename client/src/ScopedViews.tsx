@@ -67,7 +67,7 @@ type LoadState<T> =
 // The app provides this so a view can tell it the server no longer knows the session (401).
 export const SessionEndedContext = createContext<() => void>(() => undefined);
 
-function DataView<T>({ path, children, failureMessage = 'Could not load this view.' }: {
+export function DataView<T>({ path, children, failureMessage = 'Could not load this view.' }: {
   path: string;
   children: (data: T, reload: () => void, refresh: () => void) => ReactNode;
   failureMessage?: string;
