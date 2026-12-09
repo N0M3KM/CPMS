@@ -4,6 +4,7 @@ import { prismaAuthStore } from '../src/auth/store.js';
 import { createApp } from '../src/platform/app.js';
 import { fixedClock } from '../src/platform/clock.js';
 import { mountFeatureRoutes } from '../src/routes.js';
+import { prismaTeamAccess } from '../src/security/team-access.js';
 import { seedDatabase } from '../src/seed/seed.js';
 import { createTestPrisma, resetDb } from './helpers/db.js';
 
@@ -17,6 +18,7 @@ const api = request(createApp({
   checkDb: async () => {},
   auth: { store: prismaAuthStore(prisma), clock, ttlHours: 1, secure: false, allowedOrigin: origin },
   requestLimitPerMinute: 5000,
+  teamAccess: prismaTeamAccess(prisma),
   mountRoutes: (app, security) => mountFeatureRoutes(app, security, prisma, clock),
 }));
 beforeAll(async () => {
@@ -71,4 +73,20 @@ it('TEST-119 rejects anonymous and out-of-scope callers without exposing project
   const student = await login('student.a1@example.test');
   await api.put(team(101) + '/project').set('Cookie', student).set('Origin', 'https://other.example.test')
     .send(project).expect(403);
+});
+
+it('TEST-119 denies project access after a Supervisor removes a team member', async () => {
+  const student = await login('student.a2@example.test');
+  const supervisor = await login('supervisor1@example.test');
+  const before = (await read(team(101), student).expect(200)).body;
+  await api.delete(team(101) + '/members/' + id(12)).set('Origin', origin)
+    .set('Cookie', supervisor).expect(204);
+
+  const missing = (await read(team(999), student).expect(404)).body;
+  expect((await read(team(101), student).expect(404)).body).toEqual(missing);
+  expect((await save(101, student, { ...project, projectName: 'Rejected edit' }).expect(404)).body).toEqual(missing);
+  expect((await read(team(101), supervisor).expect(200)).body).toMatchObject({
+    projectName: before.projectName,
+    projectDescription: before.projectDescription,
+  });
 });

@@ -252,7 +252,6 @@ export function ScopedHome({ role }: { role: User['role'] }) {
 }
 
 function TeamData({ teamId, canCreate = false }: { teamId: string; canCreate?: boolean }) {
-  const onProjectSessionEnded = useContext(SessionEndedContext);
   const [created, setCreated] = useState(false);
   const onSessionEnded = useContext(SessionEndedContext);
   return (
@@ -286,7 +285,7 @@ function TeamData({ teamId, canCreate = false }: { teamId: string; canCreate?: b
                 )}
               </aside>
             </div>
-            <ProjectDetails team={team} onSessionEnded={onProjectSessionEnded} />
+            <ProjectDetails team={team} onSessionEnded={onSessionEnded} />
             {canCreate && <NewMilestoneForm teamId={team.id} onCreated={() => {
               setCreated(true);
               reload();

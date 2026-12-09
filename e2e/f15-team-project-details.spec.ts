@@ -9,6 +9,8 @@ async function signIn(page: Page, email: string, password: string) {
 }
 const teamPath = '/teams/00000000-0000-4000-8000-000000000101';
 
+// The Playwright global setup resets and seeds the guarded _test database before the suite.
+// This test expects unset project fields and leaves its updates in that disposable database.
 test('TEST-120 Student creates project details and Supervisor edits them', async ({ page, browser }) => {
   const description = 'A small team project for managing milestone work.';
   await signIn(page, 'student.a1@example.test', process.env.SEED_STUDENT_PASSWORD ?? '');
