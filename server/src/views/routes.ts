@@ -74,11 +74,19 @@ export function mountScopedViews(
   app.get('/api/teams/:teamId', noStore, security.requireAuth, async (req, res) => {
     const id = parse(uuidSchema, req.params.teamId);
     const where = { ...teamWhere(scopeFor(req.principal!)), id };
-    const team = await prisma.team.findFirst({ where, select: teamSelect });
+    const team = await prisma.team.findFirst({
+      where,
+      select: { ...teamSelect, projectName: true, projectDescription: true },
+    });
     if (!team) throw AppError.notFound();
 
     const now = clock.now();
-    res.json({ ...teamDto(team), milestones: team.milestones.map(milestone => milestoneDto(milestone, now)) });
+    res.json({
+      ...teamDto(team),
+      projectName: team.projectName,
+      projectDescription: team.projectDescription,
+      milestones: team.milestones.map(milestone => milestoneDto(milestone, now)),
+    });
   });
 
   app.get('/api/milestones/:milestoneId', noStore, security.requireAuth, async (req, res) => {

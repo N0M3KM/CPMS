@@ -1,6 +1,6 @@
 # CPMS Software Requirements Specification (Part A)
 
-**Version:** 3.2 (PR #72 review revision, 2026-12-02)
+**Version:** 3.3 (F-15 PR #79 review, 2026-12-09)
 
 ## Final-delivery reconciliation addendum (2026-12-02)
 
@@ -22,6 +22,7 @@ Version history addition: 2026-12-02, final scope and cutoff reconciliation docu
 
 | Version | Date | Change |
 |---|---|---|
+| 3.3 | 2026-12-09 | Add FR-15 and BR-13 to the requirements and rules tables. Link AC-116 to AC-120 and the F-15 approval. |
 | 3.2 | 2026-12-02 | Address PR #72 review: F-13 optional pending design/schedule; clarify decision records. |
 | 3.1 proposed | 2026-11-28 | CR-01 revises BR-02, BR-03, BR-08 and D-16. Prior text is summarized in the [change record](labs/lab-07/CR-01-submission-grace-periods.md). |
 | 3.0 | 2026-11-25 | FR-08 to FR-10 approved for Sprint 2; FR-11 and FR-12 proposed for Sprint 3 (not yet approved). BR-01 revised (revision numbers unique per milestone, at most 5 versions). Added BR-08 to BR-11, decisions D-16 to D-23, and the terms Revision, Grade and Closed. Milestone status gains CLOSED. Sprint 2 approvals: D-16, D-17, D-23 and FR-08 (Drarun, PR #59 review), D-18, D-19 and FR-09 (PR #60 review), D-20 and FR-10 (PR #61 review), all 2026-11-25. D-21, D-22, FR-11 and FR-12 (Sprint 3) are still proposed. Instructor or TA confirmation was not received for any decision. No Sprint 1 requirement text removed. |
@@ -37,6 +38,12 @@ A course project program has teams working toward milestones. Supervisors set mi
 CPMS gives each team a private workspace: supervisors define milestones for their teams, team members submit a title, description and link, and supervisors record feedback tied to that submission.
 
 Context chosen: a single course with seeded teams, students and supervisors. The theme is assigned from the student IDs (`...016` and `...010`); the team chose Theme 6.
+
+### Sprint 3 follow-up — team management
+
+**FR-14.** Supervisors can rename a team they supervise and add or remove existing student accounts on its roster. See [F-14](sprints/sprint-3/F-14-team-management.md) and AC-111 to AC-115.
+
+**BR-12.** A student can have at most one active team membership. Only the supervising user can modify that team's roster. Removing a membership revokes team access while preserving past work, feedback and grades. Initial fixture rosters are seeded when a team is created.
 
 ## 2. Actors and responsibilities
 
@@ -81,6 +88,7 @@ No admin role in any sprint unless a later decision adds one. Teams and membersh
 | FR-10 | A Supervisor assigns a grade with feedback; visibility of grades is defined by rule. | F-10 | 2 | Approved 2026-11-25 (Drarun, approving review on PR #61) |
 | FR-11 | A progress board and summary reports show team and milestone status. | F-11 | 3 | Proposed, approval pending (contract only) |
 | FR-12 | Users search and filter only records they are entitled to see. | F-12 | 3 | Proposed, approval pending |
+| FR-15 | Student members and their assigned Supervisor can set and edit their team's shared project name and description from Team details. | [F-15](sprints/sprint-3/F-15-team-project-details.md) | 3 | Implementation approved by Drarun Yookphan on 2026-12-09. AC-116 to AC-120. |
 
 FR-08 to FR-12 now have contracts: [F-08](sprints/sprint-2/F-08-revisions.md), [F-09](sprints/sprint-2/F-09-milestone-management.md), [F-10](sprints/sprint-2/F-10-grades.md), [F-11](sprints/sprint-3/F-11-progress-board.md), [F-12](sprints/sprint-3/F-12-search-filter.md). FR-08 to FR-10 are approved (2026-11-25; sources in the status column). FR-11 and FR-12 are proposed: they are approved only when Drarun approves them in a review and the approval is recorded here with its date.
 
@@ -99,6 +107,7 @@ FR-08 to FR-12 now have contracts: [F-08](sprints/sprint-2/F-08-revisions.md), [
 | BR-09 Milestone lifecycle (3.0) | A supervisor edits or closes a milestone of a team they supervise. | Edit title (5 to 100), description (0 to 1000) and `dueAt` (must be in the future, earlier or later) only while open. Close sets `closedAt` once and is not reversible in Sprint 2. A closed milestone accepts no edits, first submissions or revisions; reads, feedback and grades stay allowed. | 409 `MILESTONE_CLOSED`, 409 `ALREADY_CLOSED`, 400 for a past `dueAt`; other team's milestone returns the uniform 404. |
 | BR-10 Grades (3.0) | A supervisor grades a revision. | Team's supervisor only; integer 0 to 100; feedback must already exist on that revision; the revision must be the current one; one grade per revision; immutable. Visible only to the team's members and supervisor. | 400 invalid score; 409 `FEEDBACK_REQUIRED`, `REVISION_SUPERSEDED`, `GRADE_EXISTS`; other team gets the uniform 404. |
 | BR-11 Scoped search (3.0) | A user searches or filters milestones. | The team scope is part of every query, including counts and pagination. At most 1000 in-scope milestones are scanned. `teamId` outside scope returns the uniform 404. | 400 for bad parameters; uniform 404 for an out-of-scope `teamId`; no cross-team data or counts. |
+| BR-13 Team project details | A Student or Supervisor reads or saves team project details. | Only current members and the assigned Supervisor have access. The project name and description are two nullable fields on `Team`. Both are required on save, and the last successful save determines both values. | 400 for invalid fields, 401 without a valid session, and uniform 404 for out-of-scope and missing teams. |
 
 **Precedence:** authentication (401), role (403), team ownership (uniform 404), validation (400), rule conflict (409).
 

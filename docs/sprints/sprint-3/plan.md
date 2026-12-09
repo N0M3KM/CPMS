@@ -39,6 +39,10 @@ F-11 is based on Sprint 3 staging `49a63b3`, which integrated F-13 and released 
 
 Record D-21/D-22 decisions and review URLs in the [decision register](decisions.md), then update the SRS status cells and affected contracts. Do not infer approval from historical merges.
 
+### F-14 post-release follow-up
+
+[F-14 Supervisor team management](F-14-team-management.md) was approved for implementation on 2026-12-09. The feature uses `feature/14-team-management` with PR base `sprint-3-staging`. Owner: Drarun. Reviewer: Jinnakan. [Issue #78](https://github.com/N0M3KM/CPMS/issues/78).
+
 ## Work packages and integration
 
 1. Review the Sprint 2 release, open defects, UAT findings, deployment and migration status. Agree report scope and search fields, filters, ordering and pagination.
@@ -46,6 +50,10 @@ Record D-21/D-22 decisions and review URLs in the [decision register](decisions.
 3. Plan F-11 using team-scoped progress data; establish its audience, reporting calculations and treatment of revisions and closed or overdue milestones.
 4. Plan F-12 using the same authorization boundary; apply team scope before search, filters, counts and pagination. F-11 and F-12 can proceed in parallel once shared decisions are settled.
 5. Integrate all sprint work, address accepted defects, verify usability and failure paths, and maintain a remaining-work and known-debt list. Both developers participate in requirements, design, testing, implementation and peer review; assign owners and reviewers with the Issues.
+### F-15 post-release follow-up
+
+[F-15 Team project name and description](F-15-team-project-details.md) was approved for implementation on 2026-12-09. The feature uses `feature/15-team-project-details` with PR base `sprint-3-staging`. Owner: Drarun. Reviewer: Jinnakan. [Issue #77](https://github.com/N0M3KM/CPMS/issues/77).
+
 ## Verification and completion
 
 Plan unit and API/database checks for status calculations, report accuracy, search/filter combinations, empty results, pagination and cross-team leakage including counts. Include Student and Supervisor browser journeys, accessibility checks, Sprint 1 and 2 regression, and applicable NFR-01 to NFR-12 security and performance checks. Record actual commands, results, tested commits, CI runs and defect status; detailed AC and test IDs are in the revised contracts and STS.

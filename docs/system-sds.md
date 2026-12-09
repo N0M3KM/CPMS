@@ -1,6 +1,6 @@
 # CPMS System-Level Software Design Specification (Part C)
 
-**Version:** 3.2 (PR #72 review revision, 2026-12-02)
+**Version:** 3.3 (F-15 PR #79 review, 2026-12-09)
 
 ## Final Sprint 3 design addendum (2026-12-02)
 
@@ -23,6 +23,7 @@ Version history addition: 2026-12-02, final board/search/cutoff/access/deploymen
 
 | Version | Date | Change |
 |---|---|---|
+| 3.3 | 2026-12-09 | Document the F-15 team fields, scoped route and role permissions. |
 | 3.2 | 2026-12-02 | Address PR #72 review: F-13 optional pending design/schedule; clarify decision records. |
 | 3.1 proposed | 2026-11-28 | CR-01 adds persisted grace minutes, the computed cutoff and its use in scoped views. |
 | 3.0 | 2026-11-25 | Data model gains `Submission.revisionNo`, `Milestone.closedAt` and `Grade`; status gains CLOSED; API and role matrix gain revisions, edit, close, grade and search routes. Design for F-08 to F-12; items are planned until built and verified. |
@@ -71,6 +72,8 @@ classDiagram
     UUID id
     string name
     UUID supervisorId
+    string projectName
+    string projectDescription
   }
   class TeamMember {
     UUID teamId
@@ -154,7 +157,7 @@ Theme tokens: background `#F8FAFC`, surface white, text `#0F172A`, muted `#47556
 ## 4. API conventions
 
 - JSON in and out. Zod validates body, params and query; unknown fields are rejected.
-- Success 200 or 201. Errors use `{ "error": { "code": "...", "message": "..." } }`.
+- Success 200, 201 or 204. Errors use `{ "error": { "code": "...", "message": "..." } }`.
 - Status codes: 400 validation, 401 unauthenticated, 403 wrong role, 404 not found or not yours (uniform), 409 rule conflict, 415 non-JSON body, 429 throttled.
 - Responses never include password hashes, session tokens, other teams' data, stack traces or SQL.
 
@@ -165,7 +168,8 @@ Theme tokens: background `#F8FAFC`, surface white, text `#0F172A`, muted `#47556
 | `POST /api/auth/logout` | Authenticated | Revoke session. |
 | `GET /api/auth/me` | Authenticated | `{id,email,name,role}`. |
 | `GET /api/teams` | Authenticated | Student: own team. Supervisor: assigned teams. Each with milestone progress summary. |
-| `GET /api/teams/:teamId` | Team member or team supervisor | Team, members, supervisor, milestones with status. |
+| `GET /api/teams/:teamId` | Team member or team supervisor | Team, members, supervisor, milestones with status and nullable `projectName` and `projectDescription`. |
+| `PUT /api/teams/:teamId/project` (F-15) | Current Team member or assigned Supervisor | Strict JSON `{projectName,projectDescription}`. Saves both fields together and returns 204. |
 | `POST /api/teams/:teamId/milestones` | Team supervisor | `{title,description?,dueAt,gracePeriodMinutes?}`. |
 | `GET /api/milestones/:milestoneId` | Team member or team supervisor | Milestone with `submissionClosesAt`, `closedAt`, `submission` (current revision, six Sprint 1 keys), `revisions[]` (each with `revisionNo`, feedback, grade). |
 | `POST /api/milestones/:milestoneId/submission` | Team student | `{title,description,link}`; first version only. |
@@ -189,6 +193,7 @@ Request and response shapes are in the [Sprint 1 feature contracts](sprints/spri
 | Logout, `me` | 401 | Own session | n/a | Own session | n/a |
 | List teams | 401 | Own team | n/a | Assigned teams | n/a |
 | Read team, milestone, submission, feedback | 401 | Allow | 404 | Allow | 404 |
+| Save team project details (F-15) | 401 | Allow for current members | 404 | Allow | 404 |
 | Create milestone | 401 | 403 | 403 | Allow | 404 |
 | Submit work | 401 | Allow (before deadline, once, milestone open) | 404 | 403 | 403 |
 | Revise work (F-08) | 401 | Allow (open milestone, before deadline, versions 2 to 5) | 404 | 403 | 403 |

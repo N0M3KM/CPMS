@@ -1,12 +1,17 @@
 # CPMS Traceability (Part B)
 
-**Version:** 3.2 (PR #72 review revision, 2026-12-02)
+**Version:** 3.3 (F-15 PR #79 review, 2026-12-09)
 
 ## Final-delivery revision (2026-12-02)
 
 | Added requirement | Feature / sprint | AC | Planned verification | Final result |
 |---|---|---|---|---|
 | FR-13; NFR-04; regression of FR-01 to FR-12 | F-13 UI refresh / 3 | AC-105 to 110 | TEST-105 to 110; screen checklist, browser/viewport/accessibility checks and independent UAT; actual files/version pending | OPTIONAL / NOT APPROVED |
+| FR-15; BR-06, BR-13 | F-15 / 3 | AC-116 | TEST-116. Student creates and updates project details, and the pair survives reload and re-login. API/database, `server/tests/team-project-db.test.ts`. | INCOMPLETE |
+| FR-15; BR-06, BR-13 | F-15 / 3 | AC-117 | TEST-117. Assigned Supervisor edits the project and members read the change with existing team and milestone data intact. API/database, `server/tests/team-project-db.test.ts`. | INCOMPLETE |
+| FR-15; BR-06, BR-13 | F-15 / 3 | AC-118 | TEST-118. Invalid or unexpected fields are rejected without changing saved project details. API/database, `server/tests/team-project-db.test.ts`. | INCOMPLETE |
+| FR-15; BR-06, BR-13 | F-15 / 3 | AC-119 | TEST-119. Unauthorized, foreign-team and removed-member requests are denied without exposing or changing project details. API/database, `server/tests/team-project-db.test.ts`. | INCOMPLETE |
+| FR-15; BR-06, BR-13 | F-15 / 3 | AC-120 | TEST-120. Student saves project details, Supervisor updates them, and Student reloads to see the change. Playwright, `e2e/f15-team-project-details.spec.ts`. | INCOMPLETE |
 
 Version addition (2026-12-02): user requested missing F-13. F-11 retains its Progress board and reports scope. Keep this optional proposal outside the final matrix until design and schedule are approved; preserve all earlier IDs.
 
@@ -103,6 +108,7 @@ Local verification update (2026-11-26). F-12 includes the browser workflow and t
 
 | Version | Date | Change |
 |---|---|---|
+| 3.3 | 2026-12-09 | Add F-15 and map FR-15, BR-13 and AC-116 to AC-120 to the assessed release ledger. |
 | 3.2 | 2026-12-02 | PR #72 review; F-13 optional pending design/schedule. |
 | 3.1 proposed | 2026-11-28 | CR-01 mappings (previous version note). |
 | 3.0 | 2026-11-25 | Sprint 2/3 traceability (previous version note). |

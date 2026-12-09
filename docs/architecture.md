@@ -1,12 +1,13 @@
 # CPMS Product Architecture Plan (all features)
 
-**Version:** 1.2 (Sprint 2 and Sprint 3 design, 2026-11-25)
+**Version:** 1.3 (F-15 PR #79 review, 2026-12-09)
 **Related:** [System SDS](system-sds.md) · [Sprint 1 pattern plan](sprints/sprint-1/architecture.md) · [Security test plan](security-test-plan.md) · [Features](features.md)
 
 ## Version history
 
 | Version | Date | Change |
 |---|---|---|
+| 1.3 | 2026-12-09 | Document the F-15 scoped project update and additive migration. |
 | 1.2 | 2026-11-25 | F-08 to F-12 updated from proposed directions to the design (Sprint 2 approved 2026-11-25, F-11 and F-12 proposed): versioned `Submission` rows, `closedAt`, a separate `Grade` table (replaces the nullable `Feedback.grade` idea), scoped search. See the [change register](sprints/sprint-2/change-register.md). |
 | 1.1 | 2026-11-07 | Status updated after Sprint 1 implementation; no requirement, rule or acceptance-criteria change. |
 | 1.0 | 2026-11-06 | Reworked for Theme 6 (F-01 to F-12, X-01). |
@@ -65,6 +66,7 @@ flowchart TB
 | F-10 Grades | `grades/` | Policy | `Grade` table | `POST /api/submissions/:id/grade` | Supervisor scope; feedback first; current revision only; unique index and CHECK | Rubrics |
 | F-11 Board and reports (planned, contract only) | `reports/` | Facade | read only aggregates | `GET /api/progress` | Scope applied before aggregation | Export |
 | F-12 Search | `search/` | Policy, Builder | none (read queries, 1000-row scan cap) | `GET /api/search?q=&status=&teamId=&page=&limit=` | Strict params, scope in every query, uniform 404 for foreign `teamId`, page cap | Database-side status filter, full-text index |
+| F-15 Team project details | `teams/project.ts`, `views/routes.ts` | Session-derived scope and strict Zod validation | Nullable `Team.projectName` and `Team.projectDescription` | `PUT /api/teams/:teamId/project`; reads via `GET /api/teams/:teamId` | Scope in the write query, uniform 404, allowlisted detail DTO | Both fields saved in one update |
 | X-01 Deployment (Lab 5) | Docker, CI, Cloud Run, Cloud SQL, Secret Manager | none | none | health, ready | Secret Manager, `Secure` cookie, HTTPS, audit in CI | Staging environment |
 
 Patterns skipped in Sprint 1 and still not needed: State in F-08 (revision number is derived, not a state machine), Observer in F-11, Iterator in F-12 (page and limit are enough at course scale).

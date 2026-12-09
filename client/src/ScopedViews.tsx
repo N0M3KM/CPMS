@@ -4,7 +4,9 @@ import type { User } from './auth-api';
 import { FeedbackForm } from './FeedbackForm';
 import { GradeForm } from './GradeForm';
 import { ManageMilestone } from './ManageMilestone';
+import { ManageTeam } from './ManageTeam';
 import { NewMilestoneForm } from './NewMilestoneForm';
+import { ProjectDetails } from './ProjectDetails';
 import { ReviseWorkForm } from './ReviseWorkForm';
 import { SubmitWorkForm } from './SubmitWorkForm';
 
@@ -30,6 +32,8 @@ type Team = {
   name: string;
   supervisor: Person;
   members: Person[];
+  projectName: string | null;
+  projectDescription: string | null;
   milestones: MilestoneSummary[];
 };
 type Revision = {
@@ -249,6 +253,7 @@ export function ScopedHome({ role }: { role: User['role'] }) {
 
 function TeamData({ teamId, canCreate = false }: { teamId: string; canCreate?: boolean }) {
   const [created, setCreated] = useState(false);
+  const onSessionEnded = useContext(SessionEndedContext);
   return (
     <>
       {canCreate && <div className={created ? 'card notice' : undefined} role="status">{created ? 'Milestone created.' : ''}</div>}
@@ -270,14 +275,17 @@ function TeamData({ teamId, canCreate = false }: { teamId: string; canCreate?: b
               <aside className="card flow" aria-labelledby="team-details">
                 <h3 id="team-details">Team details</h3>
                 <div><h4>Supervisor</h4><p>{team.supervisor.name}</p></div>
-                <div>
-                  <h4>Members</h4>
-                  {team.members.length === 0 ? <p>No members yet.</p> : (
-                    <ul className="member-list">{team.members.map(member => <li key={member.id}>{member.name}</li>)}</ul>
-                  )}
-                </div>
+                {canCreate ? <ManageTeam team={team} onChanged={reload} onSessionEnded={onSessionEnded} /> : (
+                  <div>
+                    <h4>Members</h4>
+                    {team.members.length === 0 ? <p>No members yet.</p> : (
+                      <ul className="member-list">{team.members.map(member => <li key={member.id}>{member.name}</li>)}</ul>
+                    )}
+                  </div>
+                )}
               </aside>
             </div>
+            <ProjectDetails team={team} onSessionEnded={onSessionEnded} />
             {canCreate && <NewMilestoneForm teamId={team.id} onCreated={() => {
               setCreated(true);
               reload();
