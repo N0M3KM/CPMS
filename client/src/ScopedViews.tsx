@@ -5,6 +5,7 @@ import { FeedbackForm } from './FeedbackForm';
 import { GradeForm } from './GradeForm';
 import { ManageMilestone } from './ManageMilestone';
 import { NewMilestoneForm } from './NewMilestoneForm';
+import { ProjectDetails } from './ProjectDetails';
 import { ReviseWorkForm } from './ReviseWorkForm';
 import { SubmitWorkForm } from './SubmitWorkForm';
 
@@ -30,6 +31,8 @@ type Team = {
   name: string;
   supervisor: Person;
   members: Person[];
+  projectName: string | null;
+  projectDescription: string | null;
   milestones: MilestoneSummary[];
 };
 type Revision = {
@@ -248,6 +251,7 @@ export function ScopedHome({ role }: { role: User['role'] }) {
 }
 
 function TeamData({ teamId, canCreate = false }: { teamId: string; canCreate?: boolean }) {
+  const onProjectSessionEnded = useContext(SessionEndedContext);
   const [created, setCreated] = useState(false);
   return (
     <>
@@ -278,6 +282,7 @@ function TeamData({ teamId, canCreate = false }: { teamId: string; canCreate?: b
                 </div>
               </aside>
             </div>
+            <ProjectDetails team={team} onSessionEnded={onProjectSessionEnded} />
             {canCreate && <NewMilestoneForm teamId={team.id} onCreated={() => {
               setCreated(true);
               reload();

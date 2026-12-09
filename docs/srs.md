@@ -84,6 +84,12 @@ No admin role in any sprint unless a later decision adds one. Teams and membersh
 
 FR-08 to FR-12 now have contracts: [F-08](sprints/sprint-2/F-08-revisions.md), [F-09](sprints/sprint-2/F-09-milestone-management.md), [F-10](sprints/sprint-2/F-10-grades.md), [F-11](sprints/sprint-3/F-11-progress-board.md), [F-12](sprints/sprint-3/F-12-search-filter.md). FR-08 to FR-10 are approved (2026-11-25; sources in the status column). FR-11 and FR-12 are proposed: they are approved only when Drarun approves them in a review and the approval is recorded here with its date.
 
+### Sprint 3 follow-up — team project details
+
+**FR-15.** Student team members and their assigned Supervisor can set and edit their team's shared project name and description through Team details. See [F-15](sprints/sprint-3/F-15-team-project-details.md) and AC-116 to AC-120.
+
+**BR-13.** The current roster and supervisory assignment govern project detail read and write access. Each team has at most one project details record. Both a project name and description are required on save.
+
 ## 5. Business rules
 
 | ID | Applies when | Required enforcement | Outcome when violated |

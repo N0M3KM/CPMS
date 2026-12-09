@@ -46,6 +46,10 @@ Record D-21/D-22 decisions and review URLs in the [decision register](decisions.
 3. Plan F-11 using team-scoped progress data; establish its audience, reporting calculations and treatment of revisions and closed or overdue milestones.
 4. Plan F-12 using the same authorization boundary; apply team scope before search, filters, counts and pagination. F-11 and F-12 can proceed in parallel once shared decisions are settled.
 5. Integrate all sprint work, address accepted defects, verify usability and failure paths, and maintain a remaining-work and known-debt list. Both developers participate in requirements, design, testing, implementation and peer review; assign owners and reviewers with the Issues.
+### F-15 post-release follow-up
+
+[F-15 Team project name and description](F-15-team-project-details.md) was approved for implementation on 2026-12-09. The feature uses `feature/15-team-project-details` with PR base `sprint-3-staging`. Owner: Drarun. Reviewer: Jinnakan. [Issue #77](https://github.com/N0M3KM/CPMS/issues/77).
+
 ## Verification and completion
 
 Plan unit and API/database checks for status calculations, report accuracy, search/filter combinations, empty results, pagination and cross-team leakage including counts. Include Student and Supervisor browser journeys, accessibility checks, Sprint 1 and 2 regression, and applicable NFR-01 to NFR-12 security and performance checks. Record actual commands, results, tested commits, CI runs and defect status; detailed AC and test IDs are in the revised contracts and STS.

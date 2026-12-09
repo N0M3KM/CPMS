@@ -9,6 +9,7 @@ import type { SecurityKit } from './security/kit.js';
 import { mountSubmissionWrites } from './submissions/routes.js';
 import { mountScopedViews } from './views/routes.js';
 import { mountProgress } from './views/progress.js';
+import { mountTeamProject } from './teams/project.js';
 
 // Single list of feature routes. server.ts and the tests both use it, so the route matrix
 // test sees exactly the routes that production serves.
@@ -16,6 +17,7 @@ export function mountFeatureRoutes(app: Express, security: SecurityKit, prisma: 
   mountScopedViews(app, security, prisma, clock);
   mountProgress(app, security, prisma, clock);
   mountSearch(app, security, prisma, clock);
+  mountTeamProject(app, security, prisma);
   mountMilestoneWrites(app, security, prisma, clock);
   mountSubmissionWrites(app, security, prisma, clock);
   mountFeedbackWrites(app, security, prisma);
