@@ -7,6 +7,7 @@ import type { Clock } from './platform/clock.js';
 import { mountSearch } from './search/routes.js';
 import type { SecurityKit } from './security/kit.js';
 import { mountSubmissionWrites } from './submissions/routes.js';
+import { mountTeamManagement } from './teams/manage.js';
 import { mountScopedViews } from './views/routes.js';
 import { mountProgress } from './views/progress.js';
 
@@ -18,6 +19,7 @@ export function mountFeatureRoutes(app: Express, security: SecurityKit, prisma: 
   mountSearch(app, security, prisma, clock);
   mountMilestoneWrites(app, security, prisma, clock);
   mountSubmissionWrites(app, security, prisma, clock);
+  mountTeamManagement(app, security, prisma);
   mountFeedbackWrites(app, security, prisma);
   mountGradeWrites(app, security, prisma);
 }
