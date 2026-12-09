@@ -6,7 +6,7 @@ import { fixedClock } from '../src/platform/clock.js';
 import { mountFeatureRoutes } from '../src/routes.js';
 import { prismaTeamAccess } from '../src/security/team-access.js';
 import { seedDatabase } from '../src/seed/seed.js';
-import { createTestPrisma } from './helpers/db.js';
+import { createTestPrisma, resetDb } from './helpers/db.js';
 
 const prisma = createTestPrisma();
 const clock = fixedClock(new Date('2026-12-09T12:00:00Z'));
@@ -22,6 +22,7 @@ const api = request(createApp({
   mountRoutes: (app, security) => mountFeatureRoutes(app, security, prisma, clock),
 }));
 beforeAll(async () => {
+  await resetDb(prisma);
   await seedDatabase(prisma, {
     studentPassword: password, supervisorPassword: password, clock, logger: { log() {} },
   });

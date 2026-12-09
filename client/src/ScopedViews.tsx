@@ -6,6 +6,7 @@ import { GradeForm } from './GradeForm';
 import { ManageMilestone } from './ManageMilestone';
 import { ManageTeam } from './ManageTeam';
 import { NewMilestoneForm } from './NewMilestoneForm';
+import { ProjectDetails } from './ProjectDetails';
 import { ReviseWorkForm } from './ReviseWorkForm';
 import { SubmitWorkForm } from './SubmitWorkForm';
 
@@ -31,6 +32,8 @@ type Team = {
   name: string;
   supervisor: Person;
   members: Person[];
+  projectName: string | null;
+  projectDescription: string | null;
   milestones: MilestoneSummary[];
 };
 type Revision = {
@@ -282,6 +285,7 @@ function TeamData({ teamId, canCreate = false }: { teamId: string; canCreate?: b
                 )}
               </aside>
             </div>
+            <ProjectDetails team={team} onSessionEnded={onSessionEnded} />
             {canCreate && <NewMilestoneForm teamId={team.id} onCreated={() => {
               setCreated(true);
               reload();

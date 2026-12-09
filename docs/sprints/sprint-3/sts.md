@@ -168,6 +168,10 @@ Run final typecheck/build, unit/API/DB suite, browser journeys, dependency audit
 
 See [final delivery](../../final-delivery.md) for the evidence matrix and PDF contents. Editing this document does not close a gate.
 
+### F-15 follow-up verification
+
+[AC-116 to AC-120](F-15-team-project-details.md#acceptance-and-verification) are exercised by `server/tests/team-project-db.test.ts` and `e2e/f15-team-project-details.spec.ts`. Verify both authorized roles, persistence, validation, foreign-team denial and the migration for existing teams.
+
 ### F-13 UI refresh verification
 
 These are planned test targets for the [F-13 contract](F-13-ui-refresh.md). These optional test targets are outside the required final Product DoD and execution ledger until F-13 design and schedule are approved. Required final scope remains F-01 to F-12 plus approved changes. No F-13 absence blocks that gate.

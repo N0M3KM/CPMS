@@ -41,9 +41,11 @@ model Session {
 }
 
 model Team {
-  id           String @id @default(uuid()) @db.Uuid
-  name         String @unique
-  supervisorId String @db.Uuid
+  id                 String  @id @default(uuid()) @db.Uuid
+  name               String  @unique
+  supervisorId       String  @db.Uuid
+  projectName        String?
+  projectDescription String?
 
   supervisor User         @relation(fields: [supervisorId], references: [id])
   members    TeamMember[]

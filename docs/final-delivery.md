@@ -1,6 +1,6 @@
 # CPMS final delivery and verification record
 
-**Version:** 1.1, 2026-12-02, documentation draft for review; proposed F-13 UI refresh added.
+**Version:** 1.2, 2026-12-09, documentation draft for review with F-15 verification targets.
 **Team:** Drarun Yookphan (67070501016); Jinnakan Chaviengpob (67070501010).
 **Repository:** https://github.com/N0M3KM/CPMS
 **Course deadline:** 13 December 2026, 23:59, Asia/Bangkok.
@@ -55,6 +55,11 @@ This ledger provides coverage targets. Every row is currently INCOMPLETE for fin
 | FR-10 | F-10 / 2 | AC-65 to 72, 87; feedback-first grades, immutability and scope | INCOMPLETE |
 | FR-11 | F-11 / 3 | AC-73 to 78, 102 to 104; full board/totals and browser flow | INCOMPLETE |
 | FR-12 | F-12 / 3 | AC-79 to 86, 96, 97, 99; bounded search/filter and cutoff | INCOMPLETE |
+| FR-15 | F-15 / 3 | AC-116 / TEST-116. Student creates and updates project details, and the pair survives reload and re-login. API/database, `server/tests/team-project-db.test.ts`. | INCOMPLETE |
+| FR-15 | F-15 / 3 | AC-117 / TEST-117. Assigned Supervisor edits the project and members read the change with existing team and milestone data intact. API/database, `server/tests/team-project-db.test.ts`. | INCOMPLETE |
+| FR-15 | F-15 / 3 | AC-118 / TEST-118. Invalid or unexpected fields are rejected without changing saved project details. API/database, `server/tests/team-project-db.test.ts`. | INCOMPLETE |
+| FR-15 | F-15 / 3 | AC-119 / TEST-119. Unauthorized, foreign-team and removed-member requests are denied without exposing or changing project details. API/database, `server/tests/team-project-db.test.ts`. | INCOMPLETE |
+| FR-15 | F-15 / 3 | AC-120 / TEST-120. Student saves project details, Supervisor updates them, and Student reloads to see the change. Playwright, `e2e/f15-team-project-details.spec.ts`. | INCOMPLETE |
 | BR-01 | F-04, F-08 | AC-23, 44 to 50; duplicate first submission, unique versions, concurrency | INCOMPLETE |
 | BR-02 | F-04, F-08 + CR-01 | AC-24, 46, 101; all allowed grace values and exact cutoff boundaries | INCOMPLETE |
 | BR-03 | F-03, F-09 + CR-01 | AC-17 to 19, 98, 100; valid future dueAt and grace policy | INCOMPLETE |
@@ -66,6 +71,7 @@ This ledger provides coverage targets. Every row is currently INCOMPLETE for fin
 | BR-09 | F-09 | AC-56 to 63, 88, 89; closed blocks writes, review remains permitted | INCOMPLETE |
 | BR-10 | F-10 | AC-65 to 72, 87; grade range, feedback prerequisite, one current grade | INCOMPLETE |
 | BR-11 | F-12 | AC-79 to 86, 96, 99; scope, counts and stated window | INCOMPLETE |
+| BR-13 | F-15 | AC-116 to AC-120. Scoped access to the shared fields, validation, persistence and revocation after roster removal. | INCOMPLETE |
 | NFR-01 | Protected routes | API: no-session/expired/revoked 401; no private data | INCOMPLETE |
 | NFR-02 | Auth/DB | bcrypt hashes only; no persisted plaintext passwords | INCOMPLETE |
 | NFR-03 | All error paths | Validation/conflict/unexpected errors expose no SQL/stack | INCOMPLETE |
