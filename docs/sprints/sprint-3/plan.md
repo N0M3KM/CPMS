@@ -39,6 +39,10 @@ F-11 is based on Sprint 3 staging `49a63b3`, which integrated F-13 and released 
 
 Record D-21/D-22 decisions and review URLs in the [decision register](decisions.md), then update the SRS status cells and affected contracts. Do not infer approval from historical merges.
 
+### F-14 post-release follow-up
+
+[F-14 Supervisor team management](F-14-team-management.md) was approved for implementation on 2026-12-09. The feature uses `feature/14-team-management` with PR base `sprint-3-staging`. Owner: Drarun. Reviewer: Jinnakan. [Issue #78](https://github.com/N0M3KM/CPMS/issues/78).
+
 ## Work packages and integration
 
 1. Review the Sprint 2 release, open defects, UAT findings, deployment and migration status. Agree report scope and search fields, filters, ordering and pagination.

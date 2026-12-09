@@ -38,6 +38,12 @@ CPMS gives each team a private workspace: supervisors define milestones for thei
 
 Context chosen: a single course with seeded teams, students and supervisors. The theme is assigned from the student IDs (`...016` and `...010`); the team chose Theme 6.
 
+### Sprint 3 follow-up — team management
+
+**FR-14.** Supervisors can rename a team they supervise and add or remove existing student accounts on its roster. See [F-14](sprints/sprint-3/F-14-team-management.md) and AC-111 to AC-115.
+
+**BR-12.** A student can have at most one active team membership. Only the supervising user can modify that team's roster. Removing a membership revokes team access while preserving past work, feedback and grades. Initial fixture rosters are seeded when a team is created.
+
 ## 2. Actors and responsibilities
 
 | Actor | Responsibility | Data boundary |
