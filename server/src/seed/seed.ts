@@ -105,15 +105,13 @@ export async function seedDatabase(prisma: PrismaClient, options: SeedOptions): 
     await prisma.team.upsert({
       where: { id: team.id },
       update: {},
-      create: { id: team.id, name: team.name, supervisorId: team.supervisorId },
+      // Seed the initial roster only when creating the team. A later seed run must
+      // preserve roster changes made by supervisors.
+      create: {
+        id: team.id, name: team.name, supervisorId: team.supervisorId,
+        members: { create: team.students.map(student => ({ studentId: student.id })) },
+      },
     });
-    for (const stu of team.students) {
-      await prisma.teamMember.upsert({
-        where: { teamId_studentId: { teamId: team.id, studentId: stu.id } },
-        update: {},
-        create: { teamId: team.id, studentId: stu.id },
-      });
-    }
   }
 
   for (const m of MILESTONES) {

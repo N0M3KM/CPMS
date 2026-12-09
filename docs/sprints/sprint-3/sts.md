@@ -84,6 +84,10 @@ AC-79 to AC-86 and AC-96 to AC-97 each map to one named test group above. AC-73 
 - NFR-05 (response time) for the search route is not covered by TEST-79 to TEST-86. A timing record on seeded data is planned after the release candidate (see Remaining work).
 - Sprint 2 tests are in the Sprint 2 STS, not here.
 
+### F-14 follow-up verification
+
+[AC-111 to AC-115](F-14-team-management.md#acceptance-and-verification) are exercised by `server/tests/team-management-db.test.ts` and `e2e/f14-team-management.spec.ts`. Verify supervised-team rename, roster edits, competing assignments, removal and continued access to historical work by the supervisor, and authorization failures.
+
 ## TDD expectations
 
 For the scope rule (BR-06 and BR-11: TEST-79, TEST-80, TEST-81, TEST-83), the filter and ordering rule (TEST-82), the input rules (TEST-84, TEST-85) and the access rule (TEST-86), write the test first and run it before any search code exists. The expected red failure is a missing route (404 from the router, not a wrong body from a built route). Save the output as `F-12-red.txt`, then implement, then save the passing output as `F-12-green.txt`. Record both commits. Never weaken or skip a test to get a pass, and never edit a test to match code that leaks. If a test fails for a reason other than the intended one, fix the test setup and rerun the red step.
